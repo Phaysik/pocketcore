@@ -1,8 +1,8 @@
 /*! @file pokemonMeta.test.cpp
 	@brief C++ file for running tests for the PokemonMeta.
-	@date 11/20/2026
+	@date 11/24/2026
 	@since 0.12.51
-	@version 0.12.56
+	@version 0.12.57
 	@author Matthew Moore
 */
 
@@ -58,9 +58,9 @@ SCENARIO("PokemonMeta")
 			}
 		}
 
-		GIVEN("for mName modified in one meta")
+		GIVEN("for mEncounters modified in one meta")
 		{
-			PokemonMeta other{.mName = "Test"};
+			PokemonMeta other{.mEncounters = {{{.mOrigin = PokemonOrigin::Egg}}}};
 
 			THEN("they are not equal")
 			{
@@ -78,16 +78,6 @@ SCENARIO("PokemonMeta")
 			}
 		}
 
-		GIVEN("for mAbilityPool modified in one meta")
-		{
-			PokemonMeta other{.mAbilityPool = {{{.mAbilityID = toAbilityID(BuiltinAbilityID::AirLock)}}}};
-
-			THEN("they are not equal")
-			{
-				CHECK((meta != other));
-			}
-		}
-
 		GIVEN("for mGenderPool modified in one meta")
 		{
 			PokemonMeta other{.mGenderPool = {{{.mGender = PokemonGender::Female}}}};
@@ -98,9 +88,29 @@ SCENARIO("PokemonMeta")
 			}
 		}
 
-		GIVEN("for mEncounters modified in one meta")
+		GIVEN("for mAbilityPool modified in one meta")
 		{
-			PokemonMeta other{.mEncounters = {{{.mOrigin = PokemonOrigin::Egg}}}};
+			PokemonMeta other{.mAbilityPool = {{{.mAbilityID = toAbilityID(BuiltinAbilityID::AirLock)}}}};
+
+			THEN("they are not equal")
+			{
+				CHECK((meta != other));
+			}
+		}
+
+		GIVEN("for mName modified in one meta")
+		{
+			PokemonMeta other{.mName = "Test"};
+
+			THEN("they are not equal")
+			{
+				CHECK((meta != other));
+			}
+		}
+
+		GIVEN("for mFixedStats modified in one meta")
+		{
+			PokemonMeta other{.mFixedStats = {1, 2, 5}};
 
 			THEN("they are not equal")
 			{
