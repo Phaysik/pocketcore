@@ -1,6 +1,6 @@
 /*! @file pokemonHelpers.h
 	@brief Houses free functions that aide in handling pokemon.
-	@date 11/23/2026
+	@date 11/28/2026
 	@since 0.12.28
 	@version 0.12.57
 	@author Matthew Moore
@@ -274,7 +274,8 @@ namespace PocketCore::Pokemon
 		 must be within the supported Pokemon level range.
 		@param[in] pokemonLevel Optional explicit level; an absent value requests selection from @p encounterData.
 		@param[in] encounterData Encounter level policy used when @p pokemonLevel is absent.
-		@param[in] randomSources Random sources used to select a level for variable-level encounters; not used for an explicit or fixed level.
+		@param[in] randomSources Random sources used to select a level for variable-level encounters; not used for an explicit or fixed
+	   level.
 		@return The validated or selected level on success; otherwise, @ref PokemonError::INVALID_LEVEL.
 		@since 0.12.57
 		@version 0.12.57
