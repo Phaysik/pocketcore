@@ -1,6 +1,6 @@
 /*! @file pokemonError.h
 	@brief Contains the error codes for the Pokemon validation results.
-	@date 11/23/2026
+	@date 11/24/2026
 	@since 0.12.48
 	@version 0.12.57
 	@author Matthew Moore
@@ -52,6 +52,10 @@ namespace PocketCore::Validation::Pokemon
 		NO_VALID_GENDER_ENTRY_WEIGHTS,
 		/*! @brief Indicates that the chosen Pokemon has an invalid level. */
 		INVALID_LEVEL,
+		/*! @brief Indicates that the chosen move slot holds no move. */
+		EMPTY_MOVE_SLOT,
+		/*! @brief Indicates that the requested maximum PP is invalid for the move slot. */
+		INVALID_MAX_PP,
 	};
 } // namespace PocketCore::Validation::Pokemon
 
