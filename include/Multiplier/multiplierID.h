@@ -1,8 +1,8 @@
 /*! @file multiplierID.h
 	@brief Defines the open identifier used for built-in and user-defined multipliers.
-	@date 10/09/2026
+	@date 11/30/2026
 	@since 0.8.1
-	@version 0.12.51
+	@version 0.12.58
 	@author Matthew Moore
 */
 
@@ -26,9 +26,6 @@ namespace PocketCore::Multiplier
 	   domains.
 	*/
 	using MultiplierID = PocketCore::ID::IDInterface<Detail::MultiplierIDTag, 0>;
-
-	/*! @brief The stable identifier representing no multiplier. */
-	inline constexpr MultiplierID NO_MULTIPLIER_ID{};
 } // namespace PocketCore::Multiplier
 
 #endif

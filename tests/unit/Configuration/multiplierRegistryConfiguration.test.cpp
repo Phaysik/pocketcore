@@ -1,8 +1,8 @@
 /*! @file multiplierRegistryConfiguration.test.cpp
 	@brief C++ file for running tests for the MultiplierRegistryConfiguration.
-	@date 11/03/2026
+	@date 11/30/2026
 	@since 0.8.7
-	@version 0.12.53
+	@version 0.12.58
 	@author Matthew Moore
 */
 
@@ -35,11 +35,11 @@ using PocketCore::Configuration::RegistryError;
 using PocketCore::Core::ub;
 using PocketCore::Core::us;
 using PocketCore::Multiplier::BuiltinMultiplierID;
+using PocketCore::Multiplier::EMPTY_MULTIPLIER_ID;
 using PocketCore::Multiplier::MULTIPLIER_NAME_CRITICAL;
 using PocketCore::Multiplier::MULTIPLIER_NAME_NONE;
 using PocketCore::Multiplier::MultiplierID;
 using PocketCore::Multiplier::MultiplierMeta;
-using PocketCore::Multiplier::NO_MULTIPLIER_ID;
 using PocketCore::Multiplier::toMultiplierID;
 using PocketCore::Registry::Multiplier::MultiplierRegistry;
 using PocketCore::Testing::ensureLoggerInitialized;
@@ -87,7 +87,7 @@ SCENARIO("MultiplierRegistryConfiguration")
 				.mMultiplierID = toMultiplierID(BuiltinMultiplierID::None),
 			};
 
-			CHECK((expected == *config.getMultiplierMetadata(NO_MULTIPLIER_ID)));
+			CHECK((expected == *config.getMultiplierMetadata(EMPTY_MULTIPLIER_ID)));
 		}
 	}
 
@@ -159,7 +159,7 @@ SCENARIO("MultiplierRegistryConfiguration")
 
 			THEN("a known multiplier ID has an entry")
 			{
-				CHECK(config.hasMultiplier(NO_MULTIPLIER_ID));
+				CHECK(config.hasMultiplier(EMPTY_MULTIPLIER_ID));
 			}
 		}
 	}
@@ -498,7 +498,7 @@ SCENARIO("MultiplierRegistryConfiguration")
 				CHECK(config.getRegisteredMultipliers().empty());
 				CHECK_FALSE(config.hasMultiplier(MULTIPLIER_NAME_NONE));
 				CHECK_FALSE(config.hasMultiplier(added.value()));
-				CHECK((config.getMultiplierMetadata(NO_MULTIPLIER_ID) == nullptr));
+				CHECK((config.getMultiplierMetadata(EMPTY_MULTIPLIER_ID) == nullptr));
 			}
 
 			THEN("subsequent additions do not reuse stable IDs")

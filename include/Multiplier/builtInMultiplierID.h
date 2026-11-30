@@ -1,8 +1,8 @@
 /*! @file builtinMultiplierID.h
 	@brief Defines identifiers for multipliers compiled into PocketCore.
-	@date 10/09/2026
+	@date 11/30/2026
 	@since 0.8.1
-	@version 0.12.51
+	@version 0.12.58
 	@author Matthew Moore
 */
 
@@ -57,6 +57,9 @@ namespace PocketCore::Multiplier
 	{
 		return MultiplierID{std::to_underlying(builtinMultiplierID)};
 	}
+
+	/*! @brief The stable identifier representing no multiplier. */
+	inline constexpr MultiplierID EMPTY_MULTIPLIER_ID{toMultiplierID(BuiltinMultiplierID::None)};
 } // namespace PocketCore::Multiplier
 
 #endif
