@@ -1,8 +1,8 @@
 /*! @file effectRegistryConfiguration.test.cpp
 	@brief C++ file for running tests for the EffectRegistryConfiguration.
-	@date 11/03/2026
+	@date 11/30/2026
 	@since 0.12.20
-	@version 0.12.53
+	@version 0.12.58
 	@author Matthew Moore
 */
 
@@ -39,7 +39,7 @@ using PocketCore::Effect::EFFECT_NAME_ACCURACY_CHECK;
 using PocketCore::Effect::EFFECT_NAME_NONE;
 using PocketCore::Effect::EffectID;
 using PocketCore::Effect::EffectMeta;
-using PocketCore::Effect::NO_EFFECT_ID;
+using PocketCore::Effect::EMPTY_EFFECT_ID;
 using PocketCore::Effect::toEffectID;
 using PocketCore::Registry::Effect::EffectRegistry;
 using PocketCore::Testing::ensureLoggerInitialized;
@@ -87,7 +87,7 @@ SCENARIO("EffectRegistryConfiguration")
 				.mEffectID = toEffectID(BuiltinEffectID::None),
 			};
 
-			CHECK((expected == *config.getEffectMetadata(NO_EFFECT_ID)));
+			CHECK((expected == *config.getEffectMetadata(EMPTY_EFFECT_ID)));
 		}
 	}
 
@@ -159,7 +159,7 @@ SCENARIO("EffectRegistryConfiguration")
 
 			THEN("a known effect ID has an entry")
 			{
-				CHECK(config.hasEffect(NO_EFFECT_ID));
+				CHECK(config.hasEffect(EMPTY_EFFECT_ID));
 			}
 		}
 	}
@@ -496,7 +496,7 @@ SCENARIO("EffectRegistryConfiguration")
 				CHECK(config.getRegisteredEffects().empty());
 				CHECK_FALSE(config.hasEffect(EFFECT_NAME_NONE));
 				CHECK_FALSE(config.hasEffect(added.value()));
-				CHECK((config.getEffectMetadata(NO_EFFECT_ID) == nullptr));
+				CHECK((config.getEffectMetadata(EMPTY_EFFECT_ID) == nullptr));
 			}
 
 			THEN("subsequent additions do not reuse stable IDs")

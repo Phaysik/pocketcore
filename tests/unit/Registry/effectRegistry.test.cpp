@@ -1,8 +1,8 @@
 /*! @file effectRegistry.test.cpp
 	@brief C++ file for running tests for the EffectRegistry.
-	@date 10/28/2026
+	@date 11/30/2026
 	@since 0.12.20
-	@version 0.12.53
+	@version 0.12.58
 	@author Matthew Moore
 */
 
@@ -105,7 +105,7 @@ using PocketCore::Effect::EFFECT_NAME_TYPE_EFFECTIVENESS;
 using PocketCore::Effect::EFFECT_NAME_WEATHER;
 using PocketCore::Effect::EffectID;
 using PocketCore::Effect::EffectMeta;
-using PocketCore::Effect::NO_EFFECT_ID;
+using PocketCore::Effect::EMPTY_EFFECT_ID;
 using PocketCore::Effect::toEffectID;
 using PocketCore::Registry::Effect::EffectRegistry;
 using PocketCore::Validation::Registry::RegistryError;
@@ -474,7 +474,7 @@ SCENARIO("EffectRegistry")
 				.mEffectID = toEffectID(BuiltinEffectID::None),
 			};
 
-			CHECK((expected == *registry.getEffectMetadata(NO_EFFECT_ID)));
+			CHECK((expected == *registry.getEffectMetadata(EMPTY_EFFECT_ID)));
 		}
 	}
 
@@ -569,7 +569,7 @@ SCENARIO("EffectRegistry")
 
 		THEN("the internal array index is retrieved by valid Effect ID")
 		{
-			std::optional<ub> effectIndex{registry.findIndexByEffectID(NO_EFFECT_ID)};
+			std::optional<ub> effectIndex{registry.findIndexByEffectID(EMPTY_EFFECT_ID)};
 
 			REQUIRE(effectIndex.has_value());
 			// NOLINTNEXTLINE(bugprone-unchecked-optional-access)
@@ -601,7 +601,7 @@ SCENARIO("EffectRegistry")
 
 			THEN("a known effect ID has an entry")
 			{
-				CHECK(registry.hasEffect(NO_EFFECT_ID));
+				CHECK(registry.hasEffect(EMPTY_EFFECT_ID));
 			}
 		}
 	}
