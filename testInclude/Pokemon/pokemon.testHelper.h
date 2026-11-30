@@ -14,7 +14,7 @@
 #include "Core/typedefs.h"
 #include "EggGroup/builtInEggGroupID.h"
 #include "Item/builtInItemID.h"
-#include "Learnset/learnsetID.h"
+#include "Learnset/builtInLearnsetID.h"
 #include "Move/builtInMoveID.h"
 #include "Move/moveID.h"
 #include "Move/moveMeta.h"
@@ -44,8 +44,8 @@ namespace PocketCore::Testing
 	using PocketCore::EggGroup::EMPTY_EGG_GROUP_ID;
 	using PocketCore::Item::EMPTY_ITEM_ID;
 	using PocketCore::Item::ItemID;
+	using PocketCore::Learnset::EMPTY_LEARNSET_ID;
 	using PocketCore::Learnset::LearnsetID;
-	using PocketCore::Learnset::NO_LEARNSET_ID;
 	using PocketCore::Move::EMPTY_MOVE_ID;
 	using PocketCore::Move::MoveID;
 	using PocketCore::Move::MoveMeta;
@@ -76,7 +76,7 @@ namespace PocketCore::Testing
 				.mBaseStats = {},
 				.mEggGroupIDs = {EMPTY_EGG_GROUP_ID},
 				.mPokemonID = NO_POKEMON_ID,
-				.mLearnsetID = NO_LEARNSET_ID,
+				.mLearnsetID = EMPTY_LEARNSET_ID,
 			};
 
 			std::array<MoveMeta, MAX_MOVES_PER_POKEMON> mMoveMetas{

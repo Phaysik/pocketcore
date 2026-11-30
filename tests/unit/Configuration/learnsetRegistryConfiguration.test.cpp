@@ -1,8 +1,8 @@
 /*! @file learnsetRegistryConfiguration.test.cpp
 	@brief C++ file for running tests for the LearnsetRegistryConfiguration.
-	@date 11/03/2026
+	@date 11/30/2026
 	@since 0.12.50
-	@version 0.12.53
+	@version 0.12.58
 	@author Matthew Moore
 */
 
@@ -37,11 +37,11 @@ using PocketCore::Core::ub;
 using PocketCore::Core::us;
 using PocketCore::Learnset::AcquisitionMethod;
 using PocketCore::Learnset::BuiltinLearnsetID;
+using PocketCore::Learnset::EMPTY_LEARNSET_ID;
 using PocketCore::Learnset::LEARNSET_NAME_BULBASAUR;
 using PocketCore::Learnset::LEARNSET_NAME_NONE;
 using PocketCore::Learnset::LearnsetID;
 using PocketCore::Learnset::LearnsetMeta;
-using PocketCore::Learnset::NO_LEARNSET_ID;
 using PocketCore::Learnset::toLearnsetID;
 using PocketCore::Move::BuiltinMoveID;
 using PocketCore::Move::toMoveID;
@@ -91,7 +91,7 @@ SCENARIO("LearnsetRegistryConfiguration")
 				.mLearnsetID = toLearnsetID(BuiltinLearnsetID::None),
 			};
 
-			CHECK((expected == *config.getLearnsetMetadata(NO_LEARNSET_ID)));
+			CHECK((expected == *config.getLearnsetMetadata(EMPTY_LEARNSET_ID)));
 		}
 	}
 
@@ -163,7 +163,7 @@ SCENARIO("LearnsetRegistryConfiguration")
 
 			THEN("a known learnset ID has an entry")
 			{
-				CHECK(config.hasLearnset(NO_LEARNSET_ID));
+				CHECK(config.hasLearnset(EMPTY_LEARNSET_ID));
 			}
 		}
 	}
@@ -505,7 +505,7 @@ SCENARIO("LearnsetRegistryConfiguration")
 				CHECK(config.getRegisteredLearnsets().empty());
 				CHECK_FALSE(config.hasLearnset(LEARNSET_NAME_NONE));
 				CHECK_FALSE(config.hasLearnset(added.value()));
-				CHECK((config.getLearnsetMetadata(NO_LEARNSET_ID) == nullptr));
+				CHECK((config.getLearnsetMetadata(EMPTY_LEARNSET_ID) == nullptr));
 			}
 
 			THEN("subsequent additions do not reuse stable IDs")

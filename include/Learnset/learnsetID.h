@@ -1,8 +1,8 @@
 /*! @file learnsetID.h
 	@brief Defines the open identifier used for built-in and user-defined learnsets.
-	@date 10/09/2026
+	@date 11/30/2026
 	@since 0.12.24
-	@version 0.12.51
+	@version 0.12.58
 	@author Matthew Moore
 */
 
@@ -26,9 +26,6 @@ namespace PocketCore::Learnset
 	   domains.
 	*/
 	using LearnsetID = PocketCore::ID::IDInterface<Detail::LearnsetIDTag, 0>;
-
-	/*! @brief The stable identifier representing no learnset. */
-	inline constexpr LearnsetID NO_LEARNSET_ID{};
 } // namespace PocketCore::Learnset
 
 #endif
