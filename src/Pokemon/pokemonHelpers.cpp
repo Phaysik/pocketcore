@@ -1,6 +1,6 @@
 /*! @file pokemonHelpers.cpp
 	@brief Contains the function definitions for creating a Pokemon
-	@date 11/23/2026
+	@date 11/30/2026
 	@since 0.12.28
 	@version 0.12.57
 	@author Matthew Moore
@@ -944,33 +944,39 @@ namespace PocketCore::Pokemon
 			return pokemonLevel.value();
 		}
 
-		const us encounterLevel{
+		const std::expected<us, PokemonError> encounterLevel{
 			std::visit(
 				[&randomSources](const auto &policy) {
 					using Policy = std::decay_t<decltype(policy)>;
+					using LevelResult = std::expected<us, PokemonError>;
 
 					if constexpr (std::is_same_v<Policy, SetLevelEncounter>)
 					{
-
-						return policy.mLevel;
+						return LevelResult{policy.mLevel};
 					}
 					else
 					{
-						const auto randomLevelValue = [&randomSources](us minimum, us maximum) -> us {
-							return static_cast<us>(randomSources.mIndex.get()(minimum, maximum));
-						};
+						if (policy.mMinLevel > policy.mMaxLevel)
+						{
+							return LevelResult{std::unexpected{PokemonError::INVALID_LEVEL}};
+						}
 
-						return randomLevelValue(policy.mMinLevel, policy.mMaxLevel);
+						return LevelResult{static_cast<us>(randomSources.mIndex.get()(policy.mMinLevel, policy.mMaxLevel))};
 					}
 				},
 				encounterData.mLevel),
 		};
 
-		if (isInvalidLevel(encounterLevel))
+		if (!encounterLevel.has_value())
+		{
+			return std::unexpected{encounterLevel.error()};
+		}
+
+		if (isInvalidLevel(encounterLevel.value()))
 		{
 			return std::unexpected{PokemonError::INVALID_LEVEL};
 		}
 
-		return encounterLevel;
+		return encounterLevel.value();
 	}
 } // namespace PocketCore::Pokemon

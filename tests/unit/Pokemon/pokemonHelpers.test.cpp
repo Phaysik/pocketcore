@@ -1,6 +1,6 @@
 /*! @file pokemonHelpers.test.cpp
 	@brief C++ file for running tests for the Pokemon helper functions.
-	@date 11/23/2026
+	@date 11/30/2026
 	@since 0.12.28
 	@version 0.12.57
 	@author Matthew Moore
@@ -2875,7 +2875,7 @@ SCENARIO("Pokemon free function")
 			{
 				WHEN("calling with a level at 0")
 				{
-					encounterData.mLevel = VariableLevelEncounter{0, 0};
+					encounterData.mLevel = VariableLevelEncounter{.mMinLevel = 0, .mMaxLevel = 0};
 
 					std::expected<us, PokemonError> result{getPokemonLevel(pokemonLevel, encounterData, randomSources)};
 
@@ -2888,7 +2888,20 @@ SCENARIO("Pokemon free function")
 
 				WHEN("calling with a level at 101")
 				{
-					encounterData.mLevel = VariableLevelEncounter{101, 101};
+					encounterData.mLevel = VariableLevelEncounter{.mMinLevel = 101, .mMaxLevel = 101};
+
+					std::expected<us, PokemonError> result{getPokemonLevel(pokemonLevel, encounterData, randomSources)};
+
+					THEN("it returns INVALID_LEVEL")
+					{
+						REQUIRE_FALSE(result.has_value());
+						CHECK((result.error() == PokemonError::INVALID_LEVEL));
+					}
+				}
+
+				WHEN("calling with a level where the minimum value is greater than the maximum value")
+				{
+					encounterData.mLevel = VariableLevelEncounter{.mMinLevel = 51, .mMaxLevel = 50};
 
 					std::expected<us, PokemonError> result{getPokemonLevel(pokemonLevel, encounterData, randomSources)};
 
@@ -2901,7 +2914,7 @@ SCENARIO("Pokemon free function")
 
 				WHEN("calling with a level at in bounds")
 				{
-					encounterData.mLevel = VariableLevelEncounter{50, 50};
+					encounterData.mLevel = VariableLevelEncounter{.mMinLevel = 50, .mMaxLevel = 50};
 
 					std::expected<us, PokemonError> result{getPokemonLevel(pokemonLevel, encounterData, randomSources)};
 
