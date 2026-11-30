@@ -93,7 +93,7 @@ jobs:
       - name: Build & run coverage
         run: |
             cmake --preset coverage
-            cmake --build --preset coverage
+            cmake --build --preset coverage --parallel 2
 
       # Optional HMTL report for humans (won't fail the job)
       - name: Generate HTML report

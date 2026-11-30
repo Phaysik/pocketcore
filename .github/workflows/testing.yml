@@ -89,11 +89,11 @@ jobs:
       - name: Run GCC Tests
         run: |
             cmake --preset gcc-tests
-            cmake --build --preset gcc-tests
+            cmake --build --preset gcc-tests --parallel 2
             ./build/gcc-tests/tests
 
       - name: Run Clang Tests
         run: |
             cmake --preset clang-tests
-            cmake --build --preset clang-tests
+            cmake --build --preset clang-tests --parallel 2
             ./build/clang-tests/tests
