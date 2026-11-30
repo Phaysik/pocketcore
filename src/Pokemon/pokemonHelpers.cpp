@@ -91,10 +91,10 @@ namespace PocketCore::Pokemon
 	using PocketCore::Learnset::LearnsetMeta;
 	using PocketCore::Learnset::MoveLearnEntry;
 	using PocketCore::Move::EMPTY_MOVE_ID;
+	using PocketCore::Nature::EMPTY_NATURE_ID;
 	using PocketCore::Nature::getRandomNatureIDFromConfiguration;
 	using PocketCore::Nature::NatureID;
 	using PocketCore::Nature::NatureMeta;
-	using PocketCore::Nature::NO_NATURE_ID;
 	using PocketCore::Registry::Nature::NatureRegistry;
 	using PocketCore::Registry::RegistryProvider;
 	using PocketCore::Validation::Ability::AbilityError;
@@ -310,8 +310,9 @@ namespace PocketCore::Pokemon
 		else
 		{
 			const auto eligibleNatureCount{
-				static_cast<std::size_t>(std::ranges::count_if(
-					natureRegistry.getRegisteredNatures(), [](const NatureMeta &meta) noexcept { return meta.mNatureID != NO_NATURE_ID; })),
+				static_cast<std::size_t>(
+					std::ranges::count_if(natureRegistry.getRegisteredNatures(),
+										  [](const NatureMeta &meta) noexcept { return meta.mNatureID != EMPTY_NATURE_ID; })),
 			};
 
 			if (eligibleNatureCount < MAX_NATURES_PER_POKEMON)

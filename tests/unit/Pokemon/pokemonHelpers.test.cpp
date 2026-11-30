@@ -79,8 +79,8 @@ using PocketCore::Core::us;
 using PocketCore::EggGroup::BuiltinEggGroupID;
 using PocketCore::EggGroup::toEggGroupID;
 using PocketCore::Item::BuiltinItemID;
-using PocketCore::Item::ItemID;
 using PocketCore::Item::EMPTY_ITEM_ID;
+using PocketCore::Item::ItemID;
 using PocketCore::Item::toItemID;
 using PocketCore::Learnset::AcquisitionMethod;
 using PocketCore::Learnset::LearnsetMeta;
@@ -90,9 +90,9 @@ using PocketCore::Move::EMPTY_MOVE_ID;
 using PocketCore::Move::MoveID;
 using PocketCore::Move::toMoveID;
 using PocketCore::Nature::BuiltinNatureID;
+using PocketCore::Nature::EMPTY_NATURE_ID;
 using PocketCore::Nature::NatureID;
 using PocketCore::Nature::NatureMeta;
-using PocketCore::Nature::NO_NATURE_ID;
 using PocketCore::Nature::toNatureID;
 using PocketCore::Pokemon::fillWithValidMoves;
 using PocketCore::Pokemon::getAbilitiesFromAbilityPool;
@@ -193,9 +193,9 @@ SCENARIO("Pokemon free function")
 				}
 			}
 
-			WHEN("calling with NO_NATURE_ID")
+			WHEN("calling with EMPTY_NATURE_ID")
 			{
-				std::array<NatureID, MAX_NATURES_PER_POKEMON> natureIDs{NO_NATURE_ID};
+				std::array<NatureID, MAX_NATURES_PER_POKEMON> natureIDs{EMPTY_NATURE_ID};
 
 				std::expected<void, NatureError> result{
 					getValidPokemonNatures(natureIDs, validNatureIDs, natureRegistry, randomSources, encounterData),
@@ -220,7 +220,7 @@ SCENARIO("Pokemon free function")
 				{
 					REQUIRE_FALSE(result.has_value());
 					CHECK((result.error() == NatureError::MISSING_NATURE_METADATA));
-					CHECK((validNatureIDs.at(0) == NO_NATURE_ID));
+					CHECK((validNatureIDs.at(0) == EMPTY_NATURE_ID));
 				}
 			}
 		}
@@ -262,9 +262,9 @@ SCENARIO("Pokemon free function")
 				}
 			}
 
-			WHEN("calling with NO_NATURE_ID")
+			WHEN("calling with EMPTY_NATURE_ID")
 			{
-				std::array<NatureID, MAX_NATURES_PER_POKEMON> natureIDs{NO_NATURE_ID};
+				std::array<NatureID, MAX_NATURES_PER_POKEMON> natureIDs{EMPTY_NATURE_ID};
 				encounterData.mNatureIDs = natureIDs;
 
 				std::expected<void, NatureError> result{
@@ -291,7 +291,7 @@ SCENARIO("Pokemon free function")
 				{
 					REQUIRE_FALSE(result.has_value());
 					CHECK((result.error() == NatureError::MISSING_NATURE_METADATA));
-					CHECK((validNatureIDs.at(0) == NO_NATURE_ID));
+					CHECK((validNatureIDs.at(0) == EMPTY_NATURE_ID));
 				}
 			}
 		}
@@ -339,7 +339,7 @@ SCENARIO("Pokemon free function")
 
 				REQUIRE(metadata != nullptr);
 
-				// Eligible natures are sorted by ID and exclude NO_NATURE_ID (0), so ID N maps to index N - 1.
+				// Eligible natures are sorted by ID and exclude EMPTY_NATURE_ID (0), so ID N maps to index N - 1.
 				const std::size_t nextID{static_cast<std::size_t>(metadata->mNatureID.getValue()) - 1};
 
 				CallableRandomSource<std::size_t, SequenceRandom<std::size_t>> indexSource{SequenceRandom<std::size_t>{1, nextID}};

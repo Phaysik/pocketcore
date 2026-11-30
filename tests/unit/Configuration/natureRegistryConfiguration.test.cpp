@@ -1,8 +1,8 @@
 /*! @file natureRegistryConfiguration.test.cpp
 	@brief C++ file for running tests for the NatureRegistryConfiguration.
-	@date 11/03/2026
+	@date 11/30/2026
 	@since 0.12.20
-	@version 0.12.53
+	@version 0.12.58
 	@author Matthew Moore
 */
 
@@ -35,11 +35,11 @@ using PocketCore::Configuration::RegistryError;
 using PocketCore::Core::ub;
 using PocketCore::Core::us;
 using PocketCore::Nature::BuiltinNatureID;
+using PocketCore::Nature::EMPTY_NATURE_ID;
 using PocketCore::Nature::NATURE_NAME_HASTY;
 using PocketCore::Nature::NATURE_NAME_NONE;
 using PocketCore::Nature::NatureID;
 using PocketCore::Nature::NatureMeta;
-using PocketCore::Nature::NO_NATURE_ID;
 using PocketCore::Nature::toNatureID;
 using PocketCore::Registry::Nature::NatureRegistry;
 using PocketCore::Testing::ensureLoggerInitialized;
@@ -87,7 +87,7 @@ SCENARIO("NatureRegistryConfiguration")
 				.mNatureID = toNatureID(BuiltinNatureID::None),
 			};
 
-			CHECK((expected == *config.getNatureMetadata(NO_NATURE_ID)));
+			CHECK((expected == *config.getNatureMetadata(EMPTY_NATURE_ID)));
 		}
 	}
 
@@ -159,7 +159,7 @@ SCENARIO("NatureRegistryConfiguration")
 
 			THEN("a known nature ID has an entry")
 			{
-				CHECK(config.hasNature(NO_NATURE_ID));
+				CHECK(config.hasNature(EMPTY_NATURE_ID));
 			}
 		}
 	}
@@ -496,7 +496,7 @@ SCENARIO("NatureRegistryConfiguration")
 				CHECK(config.getRegisteredNatures().empty());
 				CHECK_FALSE(config.hasNature(NATURE_NAME_NONE));
 				CHECK_FALSE(config.hasNature(added.value()));
-				CHECK((config.getNatureMetadata(NO_NATURE_ID) == nullptr));
+				CHECK((config.getNatureMetadata(EMPTY_NATURE_ID) == nullptr));
 			}
 
 			THEN("subsequent additions do not reuse stable IDs")

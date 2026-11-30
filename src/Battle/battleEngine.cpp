@@ -75,7 +75,7 @@ namespace PocketCore::Battle
 	using PocketCore::Move::MoveMeta;
 	using PocketCore::Nature::NatureID;
 	using PocketCore::Nature::NatureMeta;
-	using PocketCore::Nature::NO_NATURE_ID;
+	using PocketCore::Nature::EMPTY_NATURE_ID;
 	using PocketCore::Pokemon::Pokemon;
 	using PocketCore::Pokemon::PokemonAbilityEntry;
 	using PocketCore::Ruleset::RulesetPolicy;
@@ -945,7 +945,7 @@ namespace PocketCore::Battle
 		const std::span<const NatureID> natureIDs{pokemon->getNatureIDsArray()};
 		std::array<const NatureMeta *, MAX_NATURES_PER_POKEMON> natureMetas{};
 		std::ranges::transform(natureIDs, natureMetas.begin(), [this](const NatureID natureID) {
-			return natureID != NO_NATURE_ID ? mProvider->mNatureRegistry->getNatureMetadata(natureID) : nullptr;
+			return natureID != EMPTY_NATURE_ID ? mProvider->mNatureRegistry->getNatureMetadata(natureID) : nullptr;
 		});
 
 		// Activate all relevant suppression rules before executing either source's effects.

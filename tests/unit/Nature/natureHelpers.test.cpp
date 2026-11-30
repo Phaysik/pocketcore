@@ -1,8 +1,8 @@
 /*! @file natureHelpers.test.cpp
 	@brief C++ file for running tests for the free function Nature helpers.
-	@date 11/05/2026
+	@date 11/30/2026
 	@since 0.12.53
-	@version 0.12.53
+	@version 0.12.58
 	@author Matthew Moore
 */
 
@@ -23,9 +23,9 @@
 using PocketCore::Configuration::NatureRegistryConfiguration;
 using PocketCore::Core::us;
 using PocketCore::Nature::BuiltinNatureID;
+using PocketCore::Nature::EMPTY_NATURE_ID;
 using PocketCore::Nature::getRandomNatureIDFromConfiguration;
 using PocketCore::Nature::NatureID;
-using PocketCore::Nature::NO_NATURE_ID;
 using PocketCore::Nature::toNatureID;
 using PocketCore::Registry::Nature::NatureRegistry;
 using PocketCore::Testing::FixedRandom;
@@ -44,9 +44,9 @@ SCENARIO("getRandomNatureIDFromConfiguration")
 		FixedRandom<us> randomValue{0};
 		NatureID result{getRandomNatureIDFromConfiguration(natureRegistry, std::ref(randomValue))};
 
-		THEN("it returns NO_NATURE_ID")
+		THEN("it returns EMPTY_NATURE_ID")
 		{
-			CHECK((result == NO_NATURE_ID));
+			CHECK((result == EMPTY_NATURE_ID));
 		}
 	}
 

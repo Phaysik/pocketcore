@@ -57,8 +57,8 @@ namespace PocketCore::Pokemon
 	using PocketCore::Learnset::LearnsetMeta;
 	using PocketCore::Move::EMPTY_MOVE_ID;
 	using PocketCore::Move::MoveID;
+	using PocketCore::Nature::EMPTY_NATURE_ID;
 	using PocketCore::Nature::NatureID;
-	using PocketCore::Nature::NO_NATURE_ID;
 	using PocketCore::Registry::Ability::AbilityRegistry;
 	using PocketCore::Registry::Item::ItemRegistry;
 	using PocketCore::Registry::Move::MoveRegistry;
@@ -114,12 +114,12 @@ namespace PocketCore::Pokemon
 	/*! @brief Validates supplied nature IDs and removes duplicates from the destination slots.
 		@details Nonempty input is validated against @p natureRegistry before being copied to the destination prefix. Remaining slots
 		 retain their previous contents before @ref replaceDuplicatesWithNoID removes duplicates and compacts empty slots. Empty input
-		 fills every destination slot with a distinct registered ID other than @ref PocketCore::Nature::NO_NATURE_ID using
+		 fills every destination slot with a distinct registered ID other than @ref PocketCore::Nature::EMPTY_NATURE_ID using
 		 @ref PocketCore::Nature::getRandomNatureIDFromConfiguration, excluding IDs selected for earlier slots.
 		@pre natureIDs.size() <= MAX_NATURES_PER_POKEMON; the caller enforces this bound.
 		@param[in] natureIDs Read-only, non-owning span borrowed for this call; no reference is retained.
 		@param[in,out] validNatureIDs Caller-owned destination array; unused slots should initially contain
-		 @ref PocketCore::Nature::NO_NATURE_ID. No reference is retained.
+		 @ref PocketCore::Nature::EMPTY_NATURE_ID. No reference is retained.
 		@param[in] natureRegistry Registry borrowed for metadata validation; no reference is retained.
 		@param[in] randomSources The random sources used for battle-related numeric types.
 		@param[in] encounterData Encounter origin borrowed only for generation; egg encounters permit egg moves. No reference is retained.
@@ -129,14 +129,14 @@ namespace PocketCore::Pokemon
 		 @ref NatureError::NO_REGISTERED_NATURES, or @ref NatureError::NOT_ENOUGH_REGISTERED_NATURES.
 		 Validation and candidate-count failures leave the array unchanged.
 		@since 0.12.51
-		@version 0.12.54
+		@version 0.12.58
 	*/
 	ATTR_NODISCARD std::expected<void, NatureError> getValidPokemonNatures(const std::span<const NatureID> natureIDs,
 																		   std::array<NatureID, MAX_NATURES_PER_POKEMON> &validNatureIDs,
 																		   const NatureRegistry &natureRegistry,
 																		   const BattleRandomSources &randomSources,
 																		   const PokemonEncounter &encounterData,
-																		   const NatureID duplicateEntryNatureReplacer = NO_NATURE_ID);
+																		   const NatureID duplicateEntryNatureReplacer = EMPTY_NATURE_ID);
 
 	/*! @brief Validates supplied ability entries or generates abilities from an encounter, ability pool, and breeding context.
 		@details Ability entries are resolved from the first available source:

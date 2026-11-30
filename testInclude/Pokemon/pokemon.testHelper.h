@@ -49,8 +49,8 @@ namespace PocketCore::Testing
 	using PocketCore::Move::EMPTY_MOVE_ID;
 	using PocketCore::Move::MoveID;
 	using PocketCore::Move::MoveMeta;
+	using PocketCore::Nature::EMPTY_NATURE_ID;
 	using PocketCore::Nature::NatureID;
-	using PocketCore::Nature::NO_NATURE_ID;
 	using PocketCore::Pokemon::NO_POKEMON_ID;
 	using PocketCore::Pokemon::Pokemon;
 	using PocketCore::Pokemon::POKEMON_NAME_BULBASAUR;
@@ -100,7 +100,7 @@ namespace PocketCore::Testing
 
 			std::array<PokemonAbilityEntry, MAX_ABILITIES_PER_POKEMON> mAbilityEntries{};
 			std::array<ItemID, MAX_ITEMS_PER_POKEMON> mItemIDs{EMPTY_ITEM_ID};
-			std::array<NatureID, MAX_NATURES_PER_POKEMON> mNatureIDs{NO_NATURE_ID};
+			std::array<NatureID, MAX_NATURES_PER_POKEMON> mNatureIDs{EMPTY_NATURE_ID};
 
 			us mHealth{0};
 

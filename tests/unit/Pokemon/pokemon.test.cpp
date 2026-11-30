@@ -80,7 +80,6 @@ using PocketCore::Move::MoveMeta;
 using PocketCore::Move::toMoveID;
 using PocketCore::Nature::BuiltinNatureID;
 using PocketCore::Nature::NatureID;
-using PocketCore::Nature::NO_NATURE_ID;
 using PocketCore::Nature::toNatureID;
 using PocketCore::Pokemon::BuiltinPokemonID;
 using PocketCore::Pokemon::Pokemon;
