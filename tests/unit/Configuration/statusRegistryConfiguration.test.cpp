@@ -1,8 +1,8 @@
 /*! @file statusRegistryConfiguration.test.cpp
 	@brief C++ file for running tests for the StatusRegistryConfiguration.
-	@date 11/03/2026
+	@date 11/30/2026
 	@since 0.8.7
-	@version 0.12.53
+	@version 0.12.58
 	@author Matthew Moore
 */
 
@@ -36,7 +36,7 @@ using PocketCore::Core::ub;
 using PocketCore::Core::us;
 using PocketCore::Registry::Status::StatusRegistry;
 using PocketCore::Status::BuiltinStatusID;
-using PocketCore::Status::NO_STATUS_ID;
+using PocketCore::Status::EMPTY_STATUS_ID;
 using PocketCore::Status::STATUS_NAME_BURN;
 using PocketCore::Status::STATUS_NAME_NONE;
 using PocketCore::Status::StatusID;
@@ -87,7 +87,7 @@ SCENARIO("StatusRegistryConfiguration")
 				.mStatusID = toStatusID(BuiltinStatusID::None),
 			};
 
-			CHECK((expected == *config.getStatusMetadata(NO_STATUS_ID)));
+			CHECK((expected == *config.getStatusMetadata(EMPTY_STATUS_ID)));
 		}
 	}
 
@@ -159,7 +159,7 @@ SCENARIO("StatusRegistryConfiguration")
 
 			THEN("a known status ID has an entry")
 			{
-				CHECK(config.hasStatus(NO_STATUS_ID));
+				CHECK(config.hasStatus(EMPTY_STATUS_ID));
 			}
 		}
 	}
@@ -494,7 +494,7 @@ SCENARIO("StatusRegistryConfiguration")
 				CHECK(config.getRegisteredStatuses().empty());
 				CHECK_FALSE(config.hasStatus(STATUS_NAME_NONE));
 				CHECK_FALSE(config.hasStatus(added.value()));
-				CHECK((config.getStatusMetadata(NO_STATUS_ID) == nullptr));
+				CHECK((config.getStatusMetadata(EMPTY_STATUS_ID) == nullptr));
 			}
 
 			THEN("subsequent additions do not reuse stable IDs")

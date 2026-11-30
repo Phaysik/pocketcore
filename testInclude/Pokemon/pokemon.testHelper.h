@@ -62,7 +62,7 @@ namespace PocketCore::Testing
 	using PocketCore::Pokemon::PokemonMeta;
 	using PocketCore::Pokemon::PokemonStats;
 	using PocketCore::Registry::Nature::NatureRegistry;
-	using PocketCore::Status::NO_STATUS_ID;
+	using PocketCore::Status::EMPTY_STATUS_ID;
 	using PocketCore::Status::StatusID;
 	using PocketCore::Type::NO_TYPE_ID;
 	using PocketCore::Type::TypeID;
@@ -90,7 +90,7 @@ namespace PocketCore::Testing
 				},
 			};
 
-			std::array<StatusID, MAX_NON_VOLATILE_STATUSES_PER_POKEMON> mNonVolatileStatusIDs{NO_STATUS_ID};
+			std::array<StatusID, MAX_NON_VOLATILE_STATUSES_PER_POKEMON> mNonVolatileStatusIDs{EMPTY_STATUS_ID};
 
 			std::array<us, POKEMON_STAT_COUNT> mPokemonIVs{
 				MIN_IV_STAT_VALUE, MIN_IV_STAT_VALUE, MIN_IV_STAT_VALUE,

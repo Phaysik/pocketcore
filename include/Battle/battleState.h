@@ -1,8 +1,8 @@
 /*! @file battleState.h
 	@brief Contains the battle state
-	@date 10/23/2026
+	@date 11/30/2026
 	@since 0.3.0
-	@version 0.12.52
+	@version 0.12.58
 	@author Matthew Moore
 */
 
@@ -43,7 +43,7 @@ namespace PocketCore::Battle
 	using PocketCore::Pokemon::Pokemon;
 	using PocketCore::Registry::Status::StatusRegistry;
 	using PocketCore::Ruleset::RulesetPolicy;
-	using PocketCore::Status::NO_STATUS_ID;
+	using PocketCore::Status::EMPTY_STATUS_ID;
 	using PocketCore::Status::StatusClassification;
 	using PocketCore::Status::StatusID;
 	using PocketCore::Status::StatusMeta;
@@ -171,9 +171,9 @@ namespace PocketCore::Battle
 		 mutable current PP, and maximum-PP snapshots derived from @ref PocketCore::Move::MoveMeta when moves are assigned. Battle code
 		 accesses PP through that Pokemon rather than duplicating it in battle state.
 		@warning The owner of the referenced @ref Pokemon is responsible for keeping it alive while mPokemon is in use.
-		@date 10/23/2026
+		@date 11/30/2026
 		@since 0.3.0
-		@version 0.12.52
+		@version 0.12.58
 		@author Matthew Moore
 	*/
 	struct BattleSlot
@@ -197,14 +197,14 @@ namespace PocketCore::Battle
 			   removal interactions clear matching statuses and compact the remaining active statuses before insertion. A status whose
 			   registry metadata classifies it as @ref PocketCore::Status::StatusClassification::NonVolatile is Pokemon-owned and is
 			   rejected here, leaving the battle-slot array unchanged.
-				@param[in] statusID The registered status identifier to apply. @ref NO_STATUS_ID is ignored.
+				@param[in] statusID The registered status identifier to apply. @ref EMPTY_STATUS_ID is ignored.
 				@param[in] statusRegistry The registry used to resolve the incoming status metadata.
 				@param[in] policy The ruleset policy governing status interactions, including the maximum number of active statuses and
 			   replacement behavior when full.
 				@return An empty result when the status is applied or is a benign no-op; otherwise the @ref
 			   PocketCore::Interaction::InteractionApplicationError describing the rejection.
 				@since 0.12.46
-				@version 0.12.46
+				@version 0.12.58
 			*/
 			constexpr std::expected<void, InteractionApplicationError> addVolatileStatus(const StatusID statusID,
 																						 const StatusRegistry &statusRegistry,
@@ -223,7 +223,7 @@ namespace PocketCore::Battle
 									   [](const VolatileStatus &volatileStatus) { return volatileStatus.mStatusID; });
 
 				const std::expected<void, InteractionApplicationError> result{
-					applyInteractions(statusID, NO_STATUS_ID, statusRegistry, volatileStatusIDs, &StatusMeta::mStatusInteractions,
+					applyInteractions(statusID, EMPTY_STATUS_ID, statusRegistry, volatileStatusIDs, &StatusMeta::mStatusInteractions,
 									  policy.mMaxVolatileStatuses, policy.mReplaceVolatileStatusWhenFull),
 				};
 

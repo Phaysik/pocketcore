@@ -1,8 +1,8 @@
 /*! @file battleState.test.cpp
 	@brief C++ file for running tests for the BattleState.
-	@date 11/23/2026
+	@date 11/30/2026
 	@since 0.12.45
-	@version 0.12.57
+	@version 0.12.58
 	@author Matthew Moore
 */
 
@@ -52,7 +52,7 @@ using PocketCore::Pokemon::Pokemon;
 using PocketCore::Registry::Status::StatusRegistry;
 using PocketCore::Ruleset::RulesetPolicy;
 using PocketCore::Status::BuiltinStatusID;
-using PocketCore::Status::NO_STATUS_ID;
+using PocketCore::Status::EMPTY_STATUS_ID;
 using PocketCore::Status::StatusClassification;
 using PocketCore::Status::StatusID;
 using PocketCore::Status::toStatusID;
@@ -621,7 +621,7 @@ SCENARIO("BattleSlot")
 			std::ranges::transform(statusIDs, slot.mVolatileStatuses.begin(),
 								   [](const StatusID volatileStatusID) { return VolatileStatus{volatileStatusID}; });
 
-			StatusID volatileStatusID{NO_STATUS_ID};
+			StatusID volatileStatusID{EMPTY_STATUS_ID};
 			std::expected<void, RegistryError> updateResult{
 				statusConfiguration.updateStatus(volatileStatusID,
 												 {
@@ -786,7 +786,7 @@ SCENARIO("BattleSlot")
 				{
 					REQUIRE(result.has_value());
 					CHECK((slot.mVolatileStatuses.at(0).mStatusID == toStatusID(BuiltinStatusID::Toxic)));
-					CHECK((slot.mVolatileStatuses.at(1).mStatusID == NO_STATUS_ID));
+					CHECK((slot.mVolatileStatuses.at(1).mStatusID == EMPTY_STATUS_ID));
 				}
 			}
 		}
@@ -872,8 +872,8 @@ SCENARIO("BattleSlot")
 					REQUIRE(result.has_value());
 					CHECK((slot.mVolatileStatuses.at(0).mStatusID == toStatusID(BuiltinStatusID::Toxic)));
 					CHECK((slot.mVolatileStatuses.at(1).mStatusID == toStatusID(BuiltinStatusID::Freeze)));
-					CHECK((slot.mVolatileStatuses.at(2).mStatusID == NO_STATUS_ID));
-					CHECK((slot.mVolatileStatuses.at(3).mStatusID == NO_STATUS_ID));
+					CHECK((slot.mVolatileStatuses.at(2).mStatusID == EMPTY_STATUS_ID));
+					CHECK((slot.mVolatileStatuses.at(3).mStatusID == EMPTY_STATUS_ID));
 				}
 			}
 		}

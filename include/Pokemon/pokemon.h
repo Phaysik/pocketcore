@@ -86,7 +86,7 @@ namespace PocketCore::Pokemon
 	using PocketCore::Registry::Nature::NatureRegistry;
 	using PocketCore::Registry::Status::StatusRegistry;
 	using PocketCore::Ruleset::RulesetPolicy;
-	using PocketCore::Status::NO_STATUS_ID;
+	using PocketCore::Status::EMPTY_STATUS_ID;
 	using PocketCore::Status::StatusClassification;
 	using PocketCore::Status::StatusID;
 	using PocketCore::Status::StatusMeta;
@@ -1139,14 +1139,14 @@ namespace PocketCore::Pokemon
 			   removal interactions clear matching statuses and compact the remaining active statuses before insertion. A status whose
 			   registry metadata classifies it as @ref PocketCore::Status::StatusClassification::Volatile is battle-slot-owned and is
 			   rejected here, leaving the non-volatile array unchanged.
-				@param[in] statusID The registered status identifier to apply. @ref NO_STATUS_ID is ignored.
+				@param[in] statusID The registered status identifier to apply. @ref EMPTY_STATUS_ID is ignored.
 				@param[in] statusRegistry The registry used to resolve the incoming status metadata.
 				@param[in] policy The ruleset policy governing status interactions, including the maximum number of active statuses and
 			   replacement behavior when full.
 				@return An empty result when the status is applied or is a benign no-op; otherwise the @ref
 			   PocketCore::Interaction::InteractionApplicationError describing the rejection.
 				@since 0.9.11
-				@version 0.12.46
+				@version 0.12.58
 			*/
 			constexpr std::expected<void, InteractionApplicationError> addNonVolatileStatus(const StatusID statusID,
 																							const StatusRegistry &statusRegistry,
@@ -1160,7 +1160,7 @@ namespace PocketCore::Pokemon
 					return std::unexpected(InteractionApplicationError::WrongClassification);
 				}
 
-				return applyInteractions(statusID, NO_STATUS_ID, statusRegistry, mNonVolatileStatusIDs, &StatusMeta::mStatusInteractions,
+				return applyInteractions(statusID, EMPTY_STATUS_ID, statusRegistry, mNonVolatileStatusIDs, &StatusMeta::mStatusInteractions,
 										 policy.mMaxNonVolatileStatuses, policy.mReplaceNonVolatileStatusWhenFull);
 			}
 

@@ -1,8 +1,8 @@
 /*! @file burnDamageHandler.test.cpp
 	@brief C++ file for running tests for the BurnDamageHandler.
-	@date 11/06/2026
+	@date 11/30/2026
 	@since 0.12.53
-	@version 0.12.54
+	@version 0.12.58
 	@author Matthew Moore
 */
 
@@ -22,7 +22,6 @@
 #include "Registry/registryProvider.h"
 #include "Registry/registryProvider.testHelper.h"
 #include "Status/builtInStatusID.h"
-#include "Status/statusID.h"
 #include "Utility/Debug/Logging/logging.testHelper.h"
 
 #include <catch2/catch_test_macros.hpp>
@@ -41,7 +40,7 @@ using PocketCore::Move::toMoveID;
 using PocketCore::Pokemon::Pokemon;
 using PocketCore::Registry::RegistryProvider;
 using PocketCore::Status::BuiltinStatusID;
-using PocketCore::Status::NO_STATUS_ID;
+using PocketCore::Status::EMPTY_STATUS_ID;
 using PocketCore::Status::toStatusID;
 using PocketCore::Testing::ensureLoggerInitialized;
 using PocketCore::Testing::getDefaultInitializedRegistryProvider;
@@ -91,7 +90,7 @@ SCENARIO("BurnDamageHandler")
 
 	WHEN("calling without a burned Pokemon")
 	{
-		sideA.setNonVolatileStatusID(0, NO_STATUS_ID);
+		sideA.setNonVolatileStatusID(0, EMPTY_STATUS_ID);
 		burnDamageHandler.apply(handlerState, handlerContext, provider, randomSources);
 		applyBurnDamage(freeFunctionState, freeFunctionContext, provider, randomSources);
 

@@ -94,7 +94,7 @@ using PocketCore::Registry::RegistryProvider;
 using PocketCore::Registry::Status::StatusRegistry;
 using PocketCore::Ruleset::RulesetPolicy;
 using PocketCore::Status::BuiltinStatusID;
-using PocketCore::Status::NO_STATUS_ID;
+using PocketCore::Status::EMPTY_STATUS_ID;
 using PocketCore::Status::StatusClassification;
 using PocketCore::Status::StatusID;
 using PocketCore::Status::toStatusID;
@@ -2205,7 +2205,7 @@ SCENARIO("Pokemon")
 			WHEN("the id is applied")
 			{
 				const std::expected<void, InteractionApplicationError> result{
-					pokemon.addNonVolatileStatus(NO_STATUS_ID, registry, policy),
+					pokemon.addNonVolatileStatus(EMPTY_STATUS_ID, registry, policy),
 				};
 
 				THEN("the non-volatile status array is left unchanged")
@@ -2295,7 +2295,7 @@ SCENARIO("Pokemon")
 				{
 					REQUIRE(result.has_value());
 					CHECK((pokemon.getStatusID(0) == toStatusID(BuiltinStatusID::Toxic)));
-					CHECK((pokemon.getStatusID(1) == NO_STATUS_ID));
+					CHECK((pokemon.getStatusID(1) == EMPTY_STATUS_ID));
 				}
 			}
 		}
@@ -2358,8 +2358,8 @@ SCENARIO("Pokemon")
 					REQUIRE(result.has_value());
 					CHECK((pokemon.getStatusID(0) == toStatusID(BuiltinStatusID::Toxic)));
 					CHECK((pokemon.getStatusID(1) == toStatusID(BuiltinStatusID::Freeze)));
-					CHECK((pokemon.getStatusID(2) == NO_STATUS_ID));
-					CHECK((pokemon.getStatusID(3) == NO_STATUS_ID));
+					CHECK((pokemon.getStatusID(2) == EMPTY_STATUS_ID));
+					CHECK((pokemon.getStatusID(3) == EMPTY_STATUS_ID));
 				}
 			}
 		}
