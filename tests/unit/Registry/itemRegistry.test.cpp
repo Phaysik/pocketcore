@@ -1,8 +1,8 @@
 /*! @file itemRegistry.test.cpp
 	@brief C++ file for running tests for the ItemRegistry.
-	@date 10/28/2026
+	@date 11/30/2026
 	@since 0.5.0
-	@version 0.12.53
+	@version 0.12.58
 	@author Matthew Moore
 */
 
@@ -36,13 +36,13 @@ using PocketCore::Core::ub;
 using PocketCore::Effect::BuiltinEffectID;
 using PocketCore::Effect::toEffectID;
 using PocketCore::Item::BuiltinItemID;
+using PocketCore::Item::EMPTY_ITEM_ID;
 using PocketCore::Item::ITEM_NAME_ABILITY_CAPSULE;
 using PocketCore::Item::ITEM_NAME_CHERI_BERRY;
 using PocketCore::Item::ITEM_NAME_CHESTO_BERRY;
 using PocketCore::Item::ITEM_NAME_NONE;
 using PocketCore::Item::ItemID;
 using PocketCore::Item::ItemMeta;
-using PocketCore::Item::NO_ITEM_ID;
 using PocketCore::Item::toItemID;
 using PocketCore::Registry::Item::ItemRegistry;
 using PocketCore::Validation::Registry::RegistryError;
@@ -129,7 +129,7 @@ SCENARIO("ItemRegistry")
 				.mItemID = toItemID(BuiltinItemID::None),
 			};
 
-			CHECK((expected == *registry.getItemMetadata(NO_ITEM_ID)));
+			CHECK((expected == *registry.getItemMetadata(EMPTY_ITEM_ID)));
 		}
 	}
 
@@ -225,7 +225,7 @@ SCENARIO("ItemRegistry")
 
 		THEN("the internal array index is retrieved by valid Item ID")
 		{
-			std::optional<ub> itemIndex{registry.findIndexByItemID(NO_ITEM_ID)};
+			std::optional<ub> itemIndex{registry.findIndexByItemID(EMPTY_ITEM_ID)};
 
 			REQUIRE(itemIndex.has_value());
 			// NOLINTNEXTLINE(bugprone-unchecked-optional-access)
@@ -257,7 +257,7 @@ SCENARIO("ItemRegistry")
 
 			THEN("a known item ID has an entry")
 			{
-				CHECK(registry.hasItem(NO_ITEM_ID));
+				CHECK(registry.hasItem(EMPTY_ITEM_ID));
 			}
 		}
 	}

@@ -80,7 +80,7 @@ using PocketCore::EggGroup::BuiltinEggGroupID;
 using PocketCore::EggGroup::toEggGroupID;
 using PocketCore::Item::BuiltinItemID;
 using PocketCore::Item::ItemID;
-using PocketCore::Item::NO_ITEM_ID;
+using PocketCore::Item::EMPTY_ITEM_ID;
 using PocketCore::Item::toItemID;
 using PocketCore::Learnset::AcquisitionMethod;
 using PocketCore::Learnset::LearnsetMeta;
@@ -1106,9 +1106,9 @@ SCENARIO("Pokemon free function")
 				}
 			}
 
-			WHEN("calling with NO_ITEM_ID")
+			WHEN("calling with EMPTY_ITEM_ID")
 			{
-				std::array<ItemID, MAX_ITEMS_PER_POKEMON> itemIDs{NO_ITEM_ID};
+				std::array<ItemID, MAX_ITEMS_PER_POKEMON> itemIDs{EMPTY_ITEM_ID};
 
 				std::expected<void, ItemError> result{
 					getValidPokemonItems(itemIDs, validItemIDs, itemPool, itemRegistry, randomSources, encounterData),
@@ -1133,7 +1133,7 @@ SCENARIO("Pokemon free function")
 				{
 					REQUIRE_FALSE(result.has_value());
 					CHECK((result.error() == ItemError::MISSING_ITEM_METADATA));
-					CHECK((validItemIDs.at(0) == NO_ITEM_ID));
+					CHECK((validItemIDs.at(0) == EMPTY_ITEM_ID));
 				}
 			}
 		}
@@ -1175,9 +1175,9 @@ SCENARIO("Pokemon free function")
 				}
 			}
 
-			WHEN("calling with NO_ITEM_ID")
+			WHEN("calling with EMPTY_ITEM_ID")
 			{
-				std::array<ItemID, MAX_ITEMS_PER_POKEMON> itemIDs{NO_ITEM_ID};
+				std::array<ItemID, MAX_ITEMS_PER_POKEMON> itemIDs{EMPTY_ITEM_ID};
 				encounterData.mItemIDs = itemIDs;
 
 				std::expected<void, ItemError> result{
@@ -1204,7 +1204,7 @@ SCENARIO("Pokemon free function")
 				{
 					REQUIRE_FALSE(result.has_value());
 					CHECK((result.error() == ItemError::MISSING_ITEM_METADATA));
-					CHECK((validItemIDs.at(0) == NO_ITEM_ID));
+					CHECK((validItemIDs.at(0) == EMPTY_ITEM_ID));
 				}
 			}
 		}
@@ -1269,7 +1269,7 @@ SCENARIO("Pokemon free function")
 		std::unique_ptr<ItemRegistryConfiguration> configRegistryStorage{std::make_unique<ItemRegistryConfiguration>()};
 		const ItemRegistry &itemRegistry{configRegistryStorage->getRuntimeRegistry()};
 		std::vector<PokemonItemEntry> itemPool{
-			{.mItemID = NO_ITEM_ID},
+			{.mItemID = EMPTY_ITEM_ID},
 			{.mItemID = toItemID(BuiltinItemID::AbilityCapsule), .mChance = 0.1},
 			{.mItemID = toItemID(BuiltinItemID::CheriBerry), .mChance = 0.5},
 			{.mItemID = toItemID(BuiltinItemID::ChestoBerry), .mChance = 0.7},
@@ -1315,7 +1315,7 @@ SCENARIO("Pokemon free function")
 			THEN("no items from item pool are added")
 			{
 				REQUIRE(result.has_value());
-				CHECK(std::ranges::all_of(validItemIDs, [](const ItemID itemID) { return itemID == NO_ITEM_ID; }));
+				CHECK(std::ranges::all_of(validItemIDs, [](const ItemID itemID) { return itemID == EMPTY_ITEM_ID; }));
 			}
 		}
 

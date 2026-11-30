@@ -70,7 +70,6 @@ using PocketCore::Interaction::InteractionAction;
 using PocketCore::Interaction::InteractionApplicationError;
 using PocketCore::Item::BuiltinItemID;
 using PocketCore::Item::ItemID;
-using PocketCore::Item::NO_ITEM_ID;
 using PocketCore::Item::toItemID;
 using PocketCore::Learnset::BuiltinLearnsetID;
 using PocketCore::Learnset::toLearnsetID;

@@ -13,7 +13,7 @@
 #include "Configuration/constants.h"
 #include "Core/typedefs.h"
 #include "EggGroup/builtInEggGroupID.h"
-#include "Item/itemID.h"
+#include "Item/builtInItemID.h"
 #include "Learnset/learnsetID.h"
 #include "Move/builtInMoveID.h"
 #include "Move/moveID.h"
@@ -42,8 +42,8 @@ namespace PocketCore::Testing
 	using PocketCore::Core::ub;
 	using PocketCore::Core::us;
 	using PocketCore::EggGroup::EMPTY_EGG_GROUP_ID;
+	using PocketCore::Item::EMPTY_ITEM_ID;
 	using PocketCore::Item::ItemID;
-	using PocketCore::Item::NO_ITEM_ID;
 	using PocketCore::Learnset::LearnsetID;
 	using PocketCore::Learnset::NO_LEARNSET_ID;
 	using PocketCore::Move::EMPTY_MOVE_ID;
@@ -99,7 +99,7 @@ namespace PocketCore::Testing
 			std::array<us, POKEMON_STAT_COUNT> mPokemonEVs{};
 
 			std::array<PokemonAbilityEntry, MAX_ABILITIES_PER_POKEMON> mAbilityEntries{};
-			std::array<ItemID, MAX_ITEMS_PER_POKEMON> mItemIDs{NO_ITEM_ID};
+			std::array<ItemID, MAX_ITEMS_PER_POKEMON> mItemIDs{EMPTY_ITEM_ID};
 			std::array<NatureID, MAX_NATURES_PER_POKEMON> mNatureIDs{NO_NATURE_ID};
 
 			us mHealth{0};

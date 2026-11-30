@@ -69,7 +69,7 @@ namespace PocketCore::Battle
 	using PocketCore::Effect::EffectTrigger;
 	using PocketCore::Item::ItemID;
 	using PocketCore::Item::ItemMeta;
-	using PocketCore::Item::NO_ITEM_ID;
+	using PocketCore::Item::EMPTY_ITEM_ID;
 	using PocketCore::Move::FixedHitCount;
 	using PocketCore::Move::MoveID;
 	using PocketCore::Move::MoveMeta;
@@ -939,7 +939,7 @@ namespace PocketCore::Battle
 		const std::span<const ItemID> itemIDs{pokemon->getItemsIDsArray()};
 		std::array<const ItemMeta *, MAX_ITEMS_PER_POKEMON> itemMetas{};
 		std::ranges::transform(itemIDs, itemMetas.begin(), [this](const ItemID itemID) {
-			return itemID != NO_ITEM_ID ? mProvider->mItemRegistry->getItemMetadata(itemID) : nullptr;
+			return itemID != EMPTY_ITEM_ID ? mProvider->mItemRegistry->getItemMetadata(itemID) : nullptr;
 		});
 
 		const std::span<const NatureID> natureIDs{pokemon->getNatureIDsArray()};

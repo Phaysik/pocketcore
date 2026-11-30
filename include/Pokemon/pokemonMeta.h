@@ -1,8 +1,8 @@
 /*! @file pokemonMeta.h
 	@brief Defines the metadata stored for built-in and user-defined pokemons.
-	@date 11/23/2026
+	@date 11/30/2026
 	@since 0.11.6
-	@version 0.12.56
+	@version 0.12.58
 	@author Matthew Moore
 */
 
@@ -18,7 +18,6 @@
 #include "Configuration/constants.h"
 #include "Core/typedefs.h"
 #include "EggGroup/eggGroupID.h"
-#include "Item/itemID.h"
 #include "Learnset/learnsetID.h"
 #include "Location/locationID.h"
 #include "Move/moveID.h"
@@ -44,7 +43,6 @@ namespace PocketCore::Pokemon
 	using PocketCore::Core::us;
 	using PocketCore::EggGroup::EggGroupID;
 	using PocketCore::Item::ItemID;
-	using PocketCore::Item::NO_ITEM_ID;
 	using PocketCore::Learnset::LearnsetID;
 	using PocketCore::Location::LocationID;
 	using PocketCore::Move::MoveID;

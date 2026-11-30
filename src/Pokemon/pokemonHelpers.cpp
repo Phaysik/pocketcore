@@ -22,8 +22,8 @@
 #include <variant>
 #include <vector>
 
-#include "Ability/abilityID.h"
 #include "Ability/abilityMeta.h"
+#include "Ability/builtInAbilityID.h"
 #include "Ability/constants.h"
 #include "Battle/battleRandomSources.h"
 #include "Configuration/constants.h"
@@ -31,7 +31,7 @@
 #include "Core/typedefs.h"
 #include "EggGroup/builtInEggGroupID.h"
 #include "EggGroup/eggGroupID.h"
-#include "Item/itemID.h"
+#include "Item/builtInItemID.h"
 #include "Item/itemMeta.h"
 #include "Learnset/learnsetMeta.h"
 #include "Move/builtInMoveID.h"
@@ -85,8 +85,8 @@ namespace PocketCore::Pokemon
 	using PocketCore::EggGroup::BuiltinEggGroupID;
 	using PocketCore::EggGroup::EggGroupID;
 	using PocketCore::EggGroup::toEggGroupID;
+	using PocketCore::Item::EMPTY_ITEM_ID;
 	using PocketCore::Item::ItemMeta;
-	using PocketCore::Item::NO_ITEM_ID;
 	using PocketCore::Learnset::AcquisitionMethod;
 	using PocketCore::Learnset::LearnsetMeta;
 	using PocketCore::Learnset::MoveLearnEntry;
@@ -482,8 +482,8 @@ namespace PocketCore::Pokemon
 		else
 		{
 			const auto eligibleItemCount{
-				static_cast<std::size_t>(std::ranges::count_if(itemRegistry.getRegisteredItems(),
-															   [](const ItemMeta &meta) noexcept { return meta.mItemID != NO_ITEM_ID; })),
+				static_cast<std::size_t>(std::ranges::count_if(
+					itemRegistry.getRegisteredItems(), [](const ItemMeta &meta) noexcept { return meta.mItemID != EMPTY_ITEM_ID; })),
 			};
 
 			if (eligibleItemCount < MAX_ITEMS_PER_POKEMON)
@@ -767,7 +767,7 @@ namespace PocketCore::Pokemon
 
 		for (const PokemonItemEntry &entry : itemPool)
 		{
-			if (entry.mItemID == NO_ITEM_ID)
+			if (entry.mItemID == EMPTY_ITEM_ID)
 			{
 				continue;
 			}

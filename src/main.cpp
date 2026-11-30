@@ -31,7 +31,6 @@
 #include "Configuration/weatherRegistryConfiguration.h"
 #include "Effect/effectContext.h"
 #include "Item/builtInItemID.h"
-#include "Item/itemID.h"
 #include "Learnset/builtInLearnsetID.h"
 #include "Move/builtInMoveID.h"
 #include "Nature/builtInNatureID.h"
@@ -55,7 +54,6 @@
 int main()
 {
 	using PocketCore::Ability::BuiltinAbilityID;
-	using PocketCore::Ability::EMPTY_ABILITY_ID;
 	using PocketCore::Ability::toAbilityID;
 	using PocketCore::Battle::BattleAction;
 	using PocketCore::Battle::BattleEngine;
@@ -78,7 +76,6 @@ int main()
 	using PocketCore::Configuration::WeatherRegistryConfiguration;
 	using PocketCore::Effect::Side;
 	using PocketCore::Item::BuiltinItemID;
-	using PocketCore::Item::NO_ITEM_ID;
 	using PocketCore::Item::toItemID;
 	using PocketCore::Learnset::BuiltinLearnsetID;
 	using PocketCore::Learnset::toLearnsetID;

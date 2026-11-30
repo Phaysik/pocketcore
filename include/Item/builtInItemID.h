@@ -1,8 +1,8 @@
 /*! @file builtinItemID.h
 	@brief Defines identifiers for items compiled into PocketCore.
-	@date 10/28/2026
+	@date 11/30/2026
 	@since 0.4.1
-	@version 0.12.53
+	@version 0.12.58
 	@author Matthew Moore
 */
 
@@ -56,6 +56,9 @@ namespace PocketCore::Item
 	{
 		return ItemID{std::to_underlying(builtinItemID)};
 	}
+
+	/*! @brief The stable identifier representing no item. */
+	inline constexpr ItemID EMPTY_ITEM_ID{toItemID(BuiltinItemID::None)};
 } // namespace PocketCore::Item
 
 #endif
