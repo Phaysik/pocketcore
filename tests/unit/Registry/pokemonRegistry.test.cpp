@@ -1114,7 +1114,8 @@ SCENARIO("PokemonRegistry")
 				randomSources.mIndex = indexSource;
 
 				std::expected<Pokemon, PokemonInstantiationError> result{
-					registry.instantiate(newSpec, instantiateDependencies, randomSources)};
+					registry.instantiate(newSpec, instantiateDependencies, randomSources),
+				};
 
 				THEN("it returns a custom built Pokemon with no item")
 				{
