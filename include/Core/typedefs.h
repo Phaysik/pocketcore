@@ -1,13 +1,13 @@
 /*! @file typedefs.h
 	@brief C++ file for creating type aliases.
-	@date 07/26/2026
+	@date 11/30/2026
 	@since 0.1.0
-	@version 0.3.0
+	@version 0.12.57
 	@author Matthew Moore
 */
 
-#ifndef INCLUDE_TYPEDEFS_H
-#define INCLUDE_TYPEDEFS_H
+#ifndef INCLUDE_CORE_TYPEDEFS_H
+#define INCLUDE_CORE_TYPEDEFS_H
 
 // WHEN clang supports reflection then we can uncomment this. It will compile will g++, but since clangd is the linter, it will error on
 // everything due to the flag `-freflection`

@@ -1,13 +1,13 @@
 /*! @file concepts.h
 	@brief Contains the declarations of common concepts that might be used in multiple files.
-	@date 10/19/2026
+	@date 11/30/2026
 	@since 0.1.0
-	@version 0.12.51
+	@version 0.12.57
 	@author Matthew Moore
 */
 
-#ifndef BASE_INCLUDE_CCONCEPTS_H
-#define BASE_INCLUDE_CCONCEPTS_H
+#ifndef INCLUDE_CORE_CCONCEPTS_H
+#define INCLUDE_CORE_CCONCEPTS_H
 
 #include <ratio>
 #include <string>
