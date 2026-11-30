@@ -1,8 +1,8 @@
 /*! @file eggGroupRegistryConfiguration.test.cpp
 	@brief C++ file for running tests for the EggGroupRegistryConfiguration.
-	@date 11/03/2026
+	@date 11/30/2026
 	@since 0.12.53
-	@version 0.12.53
+	@version 0.12.58
 	@author Matthew Moore
 */
 
@@ -39,7 +39,7 @@ using PocketCore::EggGroup::EGG_GROUP_NAME_NONE;
 using PocketCore::EggGroup::EGG_GROUP_NAME_WATER1;
 using PocketCore::EggGroup::EggGroupID;
 using PocketCore::EggGroup::EggGroupMeta;
-using PocketCore::EggGroup::NO_EGG_GROUP_ID;
+using PocketCore::EggGroup::EMPTY_EGG_GROUP_ID;
 using PocketCore::EggGroup::toEggGroupID;
 using PocketCore::Registry::EggGroup::EggGroupRegistry;
 using PocketCore::Testing::ensureLoggerInitialized;
@@ -87,7 +87,7 @@ SCENARIO("EggGroupRegistryConfiguration")
 				.mEggGroupID = toEggGroupID(BuiltinEggGroupID::None),
 			};
 
-			CHECK((expected == *config.getEggGroupMetadata(NO_EGG_GROUP_ID)));
+			CHECK((expected == *config.getEggGroupMetadata(EMPTY_EGG_GROUP_ID)));
 		}
 	}
 
@@ -159,7 +159,7 @@ SCENARIO("EggGroupRegistryConfiguration")
 
 			THEN("a known eggGroup ID has an entry")
 			{
-				CHECK(config.hasEggGroup(NO_EGG_GROUP_ID));
+				CHECK(config.hasEggGroup(EMPTY_EGG_GROUP_ID));
 			}
 		}
 	}
@@ -497,7 +497,7 @@ SCENARIO("EggGroupRegistryConfiguration")
 				CHECK(config.getRegisteredEggGroups().empty());
 				CHECK_FALSE(config.hasEggGroup(EGG_GROUP_NAME_NONE));
 				CHECK_FALSE(config.hasEggGroup(added.value()));
-				CHECK((config.getEggGroupMetadata(NO_EGG_GROUP_ID) == nullptr));
+				CHECK((config.getEggGroupMetadata(EMPTY_EGG_GROUP_ID) == nullptr));
 			}
 
 			THEN("subsequent additions do not reuse stable IDs")

@@ -1,8 +1,8 @@
 /*! @file abilityValidation.test.cpp
 	@brief C++ file for running tests for the Ability validation functions.
-	@date 11/05/2026
+	@date 11/30/2026
 	@since 0.12.51
-	@version 0.12.53
+	@version 0.12.58
 	@author Matthew Moore
 */
 
@@ -20,7 +20,6 @@
 #include "Pokemon/builtInPokemonID.h"
 #include "Pokemon/pokemon.h"
 #include "Pokemon/pokemon.testHelper.h"
-#include "Pokemon/pokemonMeta.h"
 #include "Registry/abilityRegistry.h"
 #include "Validation/Ability/abilityError.h"
 
@@ -32,7 +31,7 @@ using PocketCore::Ability::toAbilityID;
 using PocketCore::Configuration::MAX_ABILITIES_PER_POKEMON;
 using PocketCore::Core::us;
 using PocketCore::EggGroup::BuiltinEggGroupID;
-using PocketCore::EggGroup::NO_EGG_GROUP_ID;
+using PocketCore::EggGroup::EMPTY_EGG_GROUP_ID;
 using PocketCore::EggGroup::toEggGroupID;
 using PocketCore::Pokemon::BuiltinPokemonID;
 using PocketCore::Pokemon::Pokemon;
@@ -148,7 +147,7 @@ SCENARIO("hasValidEggGroup")
 
 		WHEN("calling when parent2 has no Egg Group ID")
 		{
-			parent2 = makePokemon({.mMetadata = {.mEggGroupIDs = {NO_EGG_GROUP_ID}}});
+			parent2 = makePokemon({.mMetadata = {.mEggGroupIDs = {EMPTY_EGG_GROUP_ID}}});
 
 			THEN("it returns PARENT_HAS_NO_VALID_EGG_GROUP")
 			{
@@ -177,7 +176,7 @@ SCENARIO("hasValidEggGroup")
 
 		WHEN("calling when parent1 has no Egg Group ID")
 		{
-			parent1 = makePokemon({.mMetadata = {.mEggGroupIDs = {NO_EGG_GROUP_ID}}});
+			parent1 = makePokemon({.mMetadata = {.mEggGroupIDs = {EMPTY_EGG_GROUP_ID}}});
 
 			THEN("it returns PARENT_HAS_NO_VALID_EGG_GROUP")
 			{

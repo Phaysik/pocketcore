@@ -41,7 +41,7 @@ namespace PocketCore::Testing
 	using PocketCore::Configuration::NATURE_STAT_BASE_MULTIPLIER;
 	using PocketCore::Core::ub;
 	using PocketCore::Core::us;
-	using PocketCore::EggGroup::NO_EGG_GROUP_ID;
+	using PocketCore::EggGroup::EMPTY_EGG_GROUP_ID;
 	using PocketCore::Item::ItemID;
 	using PocketCore::Item::NO_ITEM_ID;
 	using PocketCore::Learnset::LearnsetID;
@@ -74,7 +74,7 @@ namespace PocketCore::Testing
 			PokemonMeta mMetadata{
 				.mName = std::string(POKEMON_NAME_BULBASAUR),
 				.mBaseStats = {},
-				.mEggGroupIDs = {NO_EGG_GROUP_ID},
+				.mEggGroupIDs = {EMPTY_EGG_GROUP_ID},
 				.mPokemonID = NO_POKEMON_ID,
 				.mLearnsetID = NO_LEARNSET_ID,
 			};

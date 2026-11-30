@@ -1,8 +1,8 @@
 /*! @file abilityValidation.h
 	@brief Defines validation functions that help with Ability.
-	@date 11/09/2026
+	@date 11/30/2026
 	@since 0.12.51
-	@version 0.12.54
+	@version 0.12.58
 	@author Matthew Moore
 */
 
@@ -31,7 +31,7 @@ namespace PocketCore::Validation::Ability
 	using PocketCore::Core::us;
 	using PocketCore::EggGroup::BuiltinEggGroupID;
 	using PocketCore::EggGroup::EggGroupID;
-	using PocketCore::EggGroup::NO_EGG_GROUP_ID;
+	using PocketCore::EggGroup::EMPTY_EGG_GROUP_ID;
 	using PocketCore::EggGroup::toEggGroupID;
 	using PocketCore::Pokemon::Pokemon;
 	using PocketCore::Pokemon::PokemonGender;
@@ -69,20 +69,20 @@ namespace PocketCore::Validation::Ability
 		@param[in] parent2 The second parent to validate.
 		@return An empty value when the pair passes validation, or the applicable @ref AbilityError.
 		@since 0.12.53
-		@version 0.12.53
+		@version 0.12.58
 	 */
 	ATTR_NODISCARD constexpr std::expected<void, AbilityError> hasValidEggGroup(const Pokemon &parent1, const Pokemon &parent2)
 	{
 		constexpr auto hasMatchingEggGroup{
 			[](const Pokemon &pokemon, const EggGroupID eggGroupID) -> bool {
-				return eggGroupID != NO_EGG_GROUP_ID && std::ranges::contains(pokemon.getEggGroupIDsArray(), eggGroupID);
+				return eggGroupID != EMPTY_EGG_GROUP_ID && std::ranges::contains(pokemon.getEggGroupIDsArray(), eggGroupID);
 			},
 		};
 
 		constexpr auto allHasNoEggGroupIDs{
 			[](const Pokemon &pokemon) {
 				return std::ranges::all_of(pokemon.getEggGroupIDsArray(),
-										   [](const EggGroupID eggGroupID) noexcept -> bool { return eggGroupID == NO_EGG_GROUP_ID; });
+										   [](const EggGroupID eggGroupID) noexcept -> bool { return eggGroupID == EMPTY_EGG_GROUP_ID; });
 			},
 		};
 
