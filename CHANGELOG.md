@@ -4,7 +4,30 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/2.0.0/), and this project adheres to _vX.Y.Z_ versioning where _X_ represents an _edition_, _Y_ represents an _update_, and _Z_ represents an _addendum_.
 
-## [0.12.57] - 2026-11-xx
+## [0.12.57] - 2026-11-30
+
+### Added
+
+- Added `Core/precondition.h` with `precondition()`, `preconditionFailure()`, and the `PC_PRECONDITION(...)` macro. A failed precondition prints the expression, function, file, and line to stderr and calls `std::abort()`; during constant evaluation it makes the expression non-constant.
+- Added `ATTR_ONLY_LINUX`, `ATTR_ONLY_MACOS`, and `ATTR_ONLY_WINDOWS` target-OS macros, and Doxygen for the existing `ATTR_DELETE_REASON`, `ATTR_ONLY_GCC`, `ATTR_ONLY_CLANG`, and `ATTR_ONLY_MSVC` macros.
+- Added `Pokemon::setMaxPP()` and `setMaxPPArray()`, which return `std::expected<void, PokemonError>` and lower current PP to any reduced maximum. Occupied slots require a maximum of at least 1 and empty slots require 0; on error, all PP is unchanged. No upper bound is applied, so callers such as PP Up effects must enforce the move's `mPPMaxAmount` cap.
+- Added `getPokemonLevel()`, which validates a supplied level or resolves the encounter level and rejects results outside 1–100, as well as variable-level encounters whose minimum exceeds their maximum.
+- Added `PokemonError::INVALID_LEVEL`, `EMPTY_MOVE_SLOT`, and `INVALID_MAX_PP`.
+- Added a `PC_COVERAGE=1` compile definition to the coverage interface target.
+- Added `runInChild()` (`testInclude/Core/precondition.testHelper.h`), a POSIX test helper that runs a callable in a forked child, captures its stderr, and reports its exit code or terminating signal. Under coverage it resets inherited gcov counters and flushes them before an abort.
+- Added precondition coverage, including aborting child-process cases, and coverage for `setMaxPP()`, `setMaxPPArray()`, `getPokemonLevel()`, `PokemonID::None` and invalid-level instantiation, short or empty IV/EV arrays, and `PokemonMeta::mFixedStats` equality.
+
+### Changed
+
+- Changed move-slot PP initialization to model a move with no PP Ups. Construction with moves, `setMove()`, and `setMovesArrays()` now set both maximum and current PP to the move's `mPPDefaultAmount`, capped at `mPPMaxAmount`, instead of using `mPPMaxAmount` as the slot maximum. `MoveMeta::mPPMaxAmount` is now documented as the PP-Up cap.
+- Changed `PokemonRegistry::instantiate()` to resolve the level through `getPokemonLevel()`, returning `INVALID_LEVEL` for supplied or encounter levels outside 1–100 instead of passing them to the clamping constructor. It also rejects `NO_POKEMON_ID` with `RegistryError::PokemonNotFound`.
+- Changed `isValidPokemonIVArray()` and `isValidPokemonEVArray()` to require exactly six values; shorter spans, including empty ones, are now rejected.
+- Added preconditions to `Random::get()`: the integral overload requires `min <= max`, and the floating-point overload also requires finite bounds and a range that does not overflow.
+- Renamed the `attributeMacros.h`, `concepts.h`, `typedefs.h`, and random test-helper include guards to match their directory paths.
+
+### Fixed
+
+- Fixed variable-level encounters with a minimum level above their maximum being passed to `std::uniform_int_distribution`, which is undefined behavior. They now return `INVALID_LEVEL`.
 
 ## [0.12.56] - 2026-11-23
 
