@@ -1,8 +1,8 @@
 /*! @file pokemonHelpers.test.cpp
 	@brief C++ file for running tests for the Pokemon helper functions.
-	@date 11/20/2026
+	@date 11/30/2026
 	@since 0.12.28
-	@version 0.12.56
+	@version 0.12.57
 	@author Matthew Moore
 */
 
@@ -98,6 +98,7 @@ using PocketCore::Pokemon::fillWithValidMoves;
 using PocketCore::Pokemon::getAbilitiesFromAbilityPool;
 using PocketCore::Pokemon::getEggAbilities;
 using PocketCore::Pokemon::getItemsFromItemPool;
+using PocketCore::Pokemon::getPokemonLevel;
 using PocketCore::Pokemon::getValidPokemonAbilities;
 using PocketCore::Pokemon::getValidPokemonEVs;
 using PocketCore::Pokemon::getValidPokemonItems;
@@ -114,6 +115,8 @@ using PocketCore::Pokemon::PokemonGenderEntry;
 using PocketCore::Pokemon::PokemonItemEntry;
 using PocketCore::Pokemon::PokemonOrigin;
 using PocketCore::Pokemon::selectRandomGender;
+using PocketCore::Pokemon::SetLevelEncounter;
+using PocketCore::Pokemon::VariableLevelEncounter;
 using PocketCore::Registry::Ability::AbilityRegistry;
 using PocketCore::Registry::Item::ItemRegistry;
 using PocketCore::Registry::Move::MoveRegistry;
@@ -2777,6 +2780,154 @@ SCENARIO("Pokemon free function")
 		}
 	}
 
+	GIVEN("getPokemonLevel")
+	{
+		std::optional<us> pokemonLevel{std::nullopt};
+		PokemonEncounter encounterData{};
+
+		GIVEN("calling with a set level")
+		{
+			WHEN("calling with a level at 0")
+			{
+				pokemonLevel = 0;
+
+				std::expected<us, PokemonError> result{getPokemonLevel(pokemonLevel, encounterData, randomSources)};
+
+				THEN("it returns INVALID_LEVEL")
+				{
+					REQUIRE_FALSE(result.has_value());
+					CHECK((result.error() == PokemonError::INVALID_LEVEL));
+				}
+			}
+
+			WHEN("calling with a level at 101")
+			{
+				pokemonLevel = 101;
+
+				std::expected<us, PokemonError> result{getPokemonLevel(pokemonLevel, encounterData, randomSources)};
+
+				THEN("it returns INVALID_LEVEL")
+				{
+					REQUIRE_FALSE(result.has_value());
+					CHECK((result.error() == PokemonError::INVALID_LEVEL));
+				}
+			}
+
+			WHEN("calling with a level at in bounds")
+			{
+				pokemonLevel = 50;
+
+				std::expected<us, PokemonError> result{getPokemonLevel(pokemonLevel, encounterData, randomSources)};
+
+				THEN("it returns the level")
+				{
+					REQUIRE(result.has_value());
+					CHECK((result.value() == 50));
+				}
+			}
+		}
+
+		GIVEN("calling with an encounter level")
+		{
+			GIVEN("SetLevelEncounter")
+			{
+				WHEN("calling with a level at 0")
+				{
+					encounterData.mLevel = SetLevelEncounter{0};
+
+					std::expected<us, PokemonError> result{getPokemonLevel(pokemonLevel, encounterData, randomSources)};
+
+					THEN("it returns INVALID_LEVEL")
+					{
+						REQUIRE_FALSE(result.has_value());
+						CHECK((result.error() == PokemonError::INVALID_LEVEL));
+					}
+				}
+
+				WHEN("calling with a level at 101")
+				{
+					encounterData.mLevel = SetLevelEncounter{101};
+
+					std::expected<us, PokemonError> result{getPokemonLevel(pokemonLevel, encounterData, randomSources)};
+
+					THEN("it returns INVALID_LEVEL")
+					{
+						REQUIRE_FALSE(result.has_value());
+						CHECK((result.error() == PokemonError::INVALID_LEVEL));
+					}
+				}
+
+				WHEN("calling with a level at in bounds")
+				{
+					encounterData.mLevel = SetLevelEncounter{50};
+
+					std::expected<us, PokemonError> result{getPokemonLevel(pokemonLevel, encounterData, randomSources)};
+
+					THEN("it returns the level")
+					{
+						REQUIRE(result.has_value());
+						CHECK((result.value() == 50));
+					}
+				}
+			}
+
+			GIVEN("VariableLevelEncounter")
+			{
+				WHEN("calling with a level at 0")
+				{
+					encounterData.mLevel = VariableLevelEncounter{.mMinLevel = 0, .mMaxLevel = 0};
+
+					std::expected<us, PokemonError> result{getPokemonLevel(pokemonLevel, encounterData, randomSources)};
+
+					THEN("it returns INVALID_LEVEL")
+					{
+						REQUIRE_FALSE(result.has_value());
+						CHECK((result.error() == PokemonError::INVALID_LEVEL));
+					}
+				}
+
+				WHEN("calling with a level at 101")
+				{
+					encounterData.mLevel = VariableLevelEncounter{.mMinLevel = 101, .mMaxLevel = 101};
+
+					std::expected<us, PokemonError> result{getPokemonLevel(pokemonLevel, encounterData, randomSources)};
+
+					THEN("it returns INVALID_LEVEL")
+					{
+						REQUIRE_FALSE(result.has_value());
+						CHECK((result.error() == PokemonError::INVALID_LEVEL));
+					}
+				}
+
+				WHEN("calling with a level where the minimum value is greater than the maximum value")
+				{
+					encounterData.mLevel = VariableLevelEncounter{.mMinLevel = 51, .mMaxLevel = 50};
+
+					std::expected<us, PokemonError> result{getPokemonLevel(pokemonLevel, encounterData, randomSources)};
+
+					THEN("it returns INVALID_LEVEL")
+					{
+						REQUIRE_FALSE(result.has_value());
+						CHECK((result.error() == PokemonError::INVALID_LEVEL));
+					}
+				}
+
+				WHEN("calling with a level at in bounds")
+				{
+					encounterData.mLevel = VariableLevelEncounter{.mMinLevel = 50, .mMaxLevel = 50};
+
+					std::expected<us, PokemonError> result{getPokemonLevel(pokemonLevel, encounterData, randomSources)};
+
+					THEN("it returns the level")
+					{
+						REQUIRE(result.has_value());
+						CHECK((result.value() == 50));
+					}
+				}
+			}
+		}
+	}
+
 	GIVEN("printPokemonWithNames")
 	{
 		GIVEN("valid registries")
@@ -2899,19 +3050,19 @@ SCENARIO("Pokemon free function")
 						"    [0]:\n"
 						"      ID: 1\n"
 						"      Name: Pound\n"
-						"      PP: 5/15\n"
+						"      PP: 5/5\n"
 						"    [1]:\n"
 						"      ID: 2\n"
 						"      Name: Karate Chop\n"
-						"      PP: 10/20\n"
+						"      PP: 10/10\n"
 						"    [2]:\n"
 						"      ID: 14\n"
 						"      Name: Facade\n"
-						"      PP: 15/25\n"
+						"      PP: 15/15\n"
 						"    [3]:\n"
 						"      ID: 15\n"
 						"      Name: Hydro Steam\n"
-						"      PP: 20/30\n"
+						"      PP: 20/20\n"
 						"}",
 					};
 
@@ -3043,19 +3194,19 @@ SCENARIO("Pokemon free function")
 						"    [0]:\n"
 						"      ID: 1\n"
 						"      Name: Pound\n"
-						"      PP: 5/15\n"
+						"      PP: 5/5\n"
 						"    [1]:\n"
 						"      ID: 2\n"
 						"      Name: Karate Chop\n"
-						"      PP: 10/20\n"
+						"      PP: 10/10\n"
 						"    [2]:\n"
 						"      ID: 14\n"
 						"      Name: Facade\n"
-						"      PP: 15/25\n"
+						"      PP: 15/15\n"
 						"    [3]:\n"
 						"      ID: 15\n"
 						"      Name: Hydro Steam\n"
-						"      PP: 20/30\n"
+						"      PP: 20/20\n"
 						"}",
 					};
 
@@ -3187,19 +3338,19 @@ SCENARIO("Pokemon free function")
 						"    [0]:\n"
 						"      ID: 1\n"
 						"      Name: Pound\n"
-						"      PP: 5/15\n"
+						"      PP: 5/5\n"
 						"    [1]:\n"
 						"      ID: 2\n"
 						"      Name: Karate Chop\n"
-						"      PP: 10/20\n"
+						"      PP: 10/10\n"
 						"    [2]:\n"
 						"      ID: 14\n"
 						"      Name: Facade\n"
-						"      PP: 15/25\n"
+						"      PP: 15/15\n"
 						"    [3]:\n"
 						"      ID: 15\n"
 						"      Name: Hydro Steam\n"
-						"      PP: 20/30\n"
+						"      PP: 20/20\n"
 						"}",
 					};
 
@@ -3331,19 +3482,19 @@ SCENARIO("Pokemon free function")
 						"    [0]:\n"
 						"      ID: 1\n"
 						"      Name: Pound\n"
-						"      PP: 5/15\n"
+						"      PP: 5/5\n"
 						"    [1]:\n"
 						"      ID: 2\n"
 						"      Name: Karate Chop\n"
-						"      PP: 10/20\n"
+						"      PP: 10/10\n"
 						"    [2]:\n"
 						"      ID: 14\n"
 						"      Name: Facade\n"
-						"      PP: 15/25\n"
+						"      PP: 15/15\n"
 						"    [3]:\n"
 						"      ID: 15\n"
 						"      Name: Hydro Steam\n"
-						"      PP: 20/30\n"
+						"      PP: 20/20\n"
 						"}",
 					};
 
@@ -3475,19 +3626,19 @@ SCENARIO("Pokemon free function")
 						"    [0]:\n"
 						"      ID: 1\n"
 						"      Name: Pound\n"
-						"      PP: 5/15\n"
+						"      PP: 5/5\n"
 						"    [1]:\n"
 						"      ID: 2\n"
 						"      Name: Karate Chop\n"
-						"      PP: 10/20\n"
+						"      PP: 10/10\n"
 						"    [2]:\n"
 						"      ID: 14\n"
 						"      Name: Facade\n"
-						"      PP: 15/25\n"
+						"      PP: 15/15\n"
 						"    [3]:\n"
 						"      ID: 15\n"
 						"      Name: Hydro Steam\n"
-						"      PP: 20/30\n"
+						"      PP: 20/20\n"
 						"}",
 					};
 
@@ -3619,19 +3770,19 @@ SCENARIO("Pokemon free function")
 						"    [0]:\n"
 						"      ID: 1\n"
 						"      Name: Pound\n"
-						"      PP: 5/15\n"
+						"      PP: 5/5\n"
 						"    [1]:\n"
 						"      ID: 2\n"
 						"      Name: Karate Chop\n"
-						"      PP: 10/20\n"
+						"      PP: 10/10\n"
 						"    [2]:\n"
 						"      ID: 14\n"
 						"      Name: Facade\n"
-						"      PP: 15/25\n"
+						"      PP: 15/15\n"
 						"    [3]:\n"
 						"      ID: 15\n"
 						"      Name: Hydro Steam\n"
-						"      PP: 20/30\n"
+						"      PP: 20/20\n"
 						"}",
 					};
 
@@ -3763,19 +3914,19 @@ SCENARIO("Pokemon free function")
 						"    [0]:\n"
 						"      ID: 1\n"
 						"      Name: <unregistered>\n"
-						"      PP: 5/15\n"
+						"      PP: 5/5\n"
 						"    [1]:\n"
 						"      ID: 2\n"
 						"      Name: <unregistered>\n"
-						"      PP: 10/20\n"
+						"      PP: 10/10\n"
 						"    [2]:\n"
 						"      ID: 14\n"
 						"      Name: <unregistered>\n"
-						"      PP: 15/25\n"
+						"      PP: 15/15\n"
 						"    [3]:\n"
 						"      ID: 15\n"
 						"      Name: <unregistered>\n"
-						"      PP: 20/30\n"
+						"      PP: 20/20\n"
 						"}",
 					};
 

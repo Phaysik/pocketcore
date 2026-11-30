@@ -1,8 +1,8 @@
 /*! @file random.h
 	@brief Contains the function declarations for creating a random number generator
-	@date 10/19/2026
+	@date 11/29/2026
 	@since 0.1.0
-	@version 0.12.51
+	@version 0.12.57
 	@author Matthew Moore
 */
 
@@ -10,12 +10,15 @@
 #define INCLUDE_UTILITY_RANDOM_RANDOM_H
 
 #include <chrono>
+#include <cmath>
 #include <concepts>
+#include <limits>
 #include <random>
 #include <utility>
 
 #include "Core/attributeMacros.h"
 #include "Core/concepts.h" // for Integral
+#include "Core/precondition.h"
 #include "Core/typedefs.h"
 
 /*! @namespace PocketCore::Utility Holds any useful functionality that doesn't fit anywhere else
@@ -25,12 +28,14 @@
 */
 namespace PocketCore::Utility::Random
 {
+	using PocketCore::Core::FloatingPoint;
+	using PocketCore::Core::Integral;
 	using PocketCore::Core::ul;
 
 	/*! @class Random random.h "Utility/random.h"
 		@brief Class for creating a random number generator
 		@since 0.1.0
-		@version 0.12.51
+		@version 0.12.57
 		@author Matthew Moore
 	*/
 	class Random
@@ -43,12 +48,14 @@ namespace PocketCore::Utility::Random
 				@param[in] max The maximum value (inclusive)
 				@retval T The typecasted random number
 				@since 0.1.0
-				@version 0.3.0
+				@version 0.12.57
 				@author Matthew Moore
 			*/
-			template <PocketCore::Core::Integral T>
+			template <Integral T>
 			ATTR_NODISCARD static T get(const T min, const T max) noexcept
 			{
+				PC_PRECONDITION(min <= max);
+
 				return std::uniform_int_distribution<T>{min, max}(mTwister);
 			}
 
@@ -59,12 +66,17 @@ namespace PocketCore::Utility::Random
 				@param[in] max The maximum value (exclusive)
 				@retval T The typecasted random number
 				@since 0.9.7
-				@version 0.9.7
+				@version 0.12.57
 				@author Matthew Moore
 			*/
-			template <PocketCore::Core::FloatingPoint T>
+			template <FloatingPoint T>
 			ATTR_NODISCARD static T get(const T min, const T max) noexcept
 			{
+				PC_PRECONDITION(std::isfinite(min));
+				PC_PRECONDITION(std::isfinite(max));
+				PC_PRECONDITION(min <= max);
+				PC_PRECONDITION(max - min <= std::numeric_limits<T>::max());
+
 				return std::uniform_real_distribution<T>{min, max}(mTwister);
 			}
 

@@ -1,8 +1,8 @@
 /*! @file pokemon.test.cpp
 	@brief C++ file for running tests for the PokemonRegistry.
-	@date 11/23/2026
+	@date 11/24/2026
 	@since 0.4.0
-	@version 0.12.56
+	@version 0.12.57
 	@author Matthew Moore
 */
 
@@ -267,7 +267,7 @@ SCENARIO("Pokemon")
 				},
 			},
 		};
-		const std::array<ub, MAX_MOVES_PER_POKEMON> expectedMaxPP{24, 56};
+		const std::array<ub, MAX_MOVES_PER_POKEMON> expectedMaxPP{15, 35};
 		const Pokemon pokemon{pokemonMeta, moveMetas, 100, {}, {}, {}, natureRegistry, {}, {}, PokemonGender::Male};
 
 		REQUIRE(std::ranges::equal(pokemon.getMaxPPArray(), expectedMaxPP));
@@ -358,8 +358,77 @@ SCENARIO("Pokemon")
 				THEN("the pokemon's move IDs, and PP amounts are properly updated")
 				{
 					CHECK((pokemon.getMoveID(0) == toMoveID(BuiltinMoveID::Facade)));
-					CHECK((pokemon.getMaxPP(0) == 5));
+					CHECK((pokemon.getMaxPP(0) == 2));
 					CHECK((pokemon.getCurrentPP(0) == 2));
+				}
+			}
+		}
+
+		GIVEN("max pp array")
+		{
+			Pokemon pokemon{
+				makePokemon(
+					{.mMoveMetas = {{{.mMoveID = toMoveID(BuiltinMoveID::Pound), .mPPMaxAmount = 32, .mPPDefaultAmount = 20}, {}}}}),
+			};
+
+			WHEN("calling getMaxPPArray")
+			{
+				THEN("the max pps match")
+				{
+					CHECK(std::ranges::equal(std::array<ub, MAX_MOVES_PER_POKEMON>{20, 0, 0, 0}, pokemon.getMaxPPArray()));
+				}
+			}
+
+			GIVEN("setMaxPPArray")
+			{
+				WHEN("calling with a maximum PP of 0 for an occupied slot")
+				{
+					std::expected<void, PokemonError> result{pokemon.setMaxPPArray({0, 0, 0, 0})};
+
+					THEN("it returns INVALID_MAX_PP and the PP is unchanged")
+					{
+						REQUIRE_FALSE(result.has_value());
+						CHECK((result.error() == PokemonError::INVALID_MAX_PP));
+						CHECK((pokemon.getMaxPP(0) == 20));
+						CHECK((pokemon.getCurrentPP(0) == 20));
+					}
+				}
+
+				WHEN("calling with a non-zero maximum PP for an empty slot")
+				{
+					std::expected<void, PokemonError> result{pokemon.setMaxPPArray({24, 5, 0, 0})};
+
+					THEN("it returns INVALID_MAX_PP and no slot is changed")
+					{
+						REQUIRE_FALSE(result.has_value());
+						CHECK((result.error() == PokemonError::INVALID_MAX_PP));
+						CHECK((pokemon.getMaxPP(0) == 20));
+						CHECK((pokemon.getMaxPP(1) == 0));
+					}
+				}
+
+				WHEN("raising the maximum PP")
+				{
+					std::expected<void, PokemonError> result{pokemon.setMaxPPArray({24, 0, 0, 0})};
+
+					THEN("the maximum PP is updated and the current PP is unchanged")
+					{
+						REQUIRE(result.has_value());
+						CHECK((pokemon.getMaxPP(0) == 24));
+						CHECK((pokemon.getCurrentPP(0) == 20));
+					}
+				}
+
+				WHEN("lowering the maximum PP below the current PP")
+				{
+					std::expected<void, PokemonError> result{pokemon.setMaxPPArray({10, 0, 0, 0})};
+
+					THEN("the current PP is lowered to the new maximum")
+					{
+						REQUIRE(result.has_value());
+						CHECK((pokemon.getMaxPP(0) == 10));
+						CHECK((pokemon.getCurrentPP(0) == 10));
+					}
 				}
 			}
 		}
@@ -367,14 +436,14 @@ SCENARIO("Pokemon")
 		GIVEN("current pp array")
 		{
 			Pokemon pokemon{
-				makePokemon({.mMoveMetas = {{{.mMoveID = toMoveID(BuiltinMoveID::Pound), .mPPMaxAmount = 5, .mPPDefaultAmount = 0}, {}}}}),
+				makePokemon({.mMoveMetas = {{{.mMoveID = toMoveID(BuiltinMoveID::Pound), .mPPMaxAmount = 5, .mPPDefaultAmount = 5}, {}}}}),
 			};
 
 			WHEN("calling getCurrentPPArray")
 			{
 				THEN("the current pps match")
 				{
-					CHECK(std::ranges::equal(std::array<ub, MAX_MOVES_PER_POKEMON>{0}, pokemon.getCurrentPPArray()));
+					CHECK(std::ranges::equal(std::array<ub, MAX_MOVES_PER_POKEMON>{5, 0, 0, 0}, pokemon.getCurrentPPArray()));
 				}
 			}
 
@@ -794,7 +863,7 @@ SCENARIO("Pokemon")
 					THEN("the pokemon's move is properly updated")
 					{
 						CHECK((pokemon.getMoveID(0) == toMoveID(BuiltinMoveID::Facade)));
-						CHECK((pokemon.getMaxPP(0) == 5));
+						CHECK((pokemon.getMaxPP(0) == 2));
 						CHECK((pokemon.getCurrentPP(0) == 2));
 					}
 				}
@@ -814,17 +883,93 @@ SCENARIO("Pokemon")
 			}
 		}
 
+		GIVEN("max pp array index")
+		{
+			Pokemon pokemon{
+				makePokemon({.mMoveMetas = {{{.mMoveID = toMoveID(BuiltinMoveID::Pound), .mPPMaxAmount = 5, .mPPDefaultAmount = 5}, {}}}}),
+			};
+
+			WHEN("calling getMaxPP")
+			{
+				THEN("the max pp matches")
+				{
+					CHECK((pokemon.getMaxPP(0) == 5));
+				}
+			}
+
+			GIVEN("setMaxPP")
+			{
+				WHEN("calling with a max PP index greater than the move array size")
+				{
+					ub slotIndex{7};
+					std::expected<void, PokemonError> result{pokemon.setMaxPP(slotIndex, 5)};
+
+					THEN("it returns INVALID_MOVE_SLOT")
+					{
+						REQUIRE_FALSE(result.has_value());
+						CHECK((result.error() == PokemonError::INVALID_MOVE_SLOT));
+					}
+				}
+
+				WHEN("calling with a max PP amount on an empty slot")
+				{
+					std::expected<void, PokemonError> result{pokemon.setMaxPP(1, 5)};
+
+					THEN("it returns EMPTY_MOVE_SLOT")
+					{
+						REQUIRE_FALSE(result.has_value());
+						CHECK((result.error() == PokemonError::EMPTY_MOVE_SLOT));
+					}
+				}
+
+				WHEN("calling with a max PP amount of 0")
+				{
+					std::expected<void, PokemonError> result{pokemon.setMaxPP(0, 0)};
+
+					THEN("it returns INVALID_MAX_PP")
+					{
+						REQUIRE_FALSE(result.has_value());
+						CHECK((result.error() == PokemonError::INVALID_MAX_PP));
+					}
+				}
+
+				WHEN("calling with a lower max pp amount than previously")
+				{
+					std::expected<void, PokemonError> result{pokemon.setMaxPP(0, 1)};
+
+					THEN("the pokemon's max pp is properly updated and the current pp is shrunk to the new max")
+					{
+						REQUIRE(result.has_value());
+						CHECK((pokemon.getMaxPP(0) == 1));
+						CHECK((pokemon.getCurrentPP(0) == 1));
+					}
+				}
+
+				WHEN("calling with a higher max pp amount than previously")
+				{
+					std::expected<void, PokemonError> result{pokemon.setMaxPP(0, 10)};
+
+					THEN("the pokemon's max pp is updated and the current pp stays the same")
+					{
+						REQUIRE(result.has_value());
+						CHECK((pokemon.getMaxPP(0) == 10));
+						CHECK((pokemon.getCurrentPP(0) == 5));
+					}
+				}
+			}
+		}
+
 		GIVEN("current pp array index")
 		{
 			Pokemon pokemon{
-				makePokemon({.mMoveMetas = {{{.mMoveID = toMoveID(BuiltinMoveID::Pound), .mPPMaxAmount = 5, .mPPDefaultAmount = 0}, {}}}}),
+				makePokemon({.mMoveMetas = {{{.mMoveID = toMoveID(BuiltinMoveID::Pound), .mPPMaxAmount = 5, .mPPDefaultAmount = 5}, {}}}}),
 			};
 
 			WHEN("calling getCurrentPP")
 			{
 				THEN("the current pp matches")
 				{
-					CHECK((0 == pokemon.getCurrentPP(0)));
+					CHECK((pokemon.getCurrentPP(0) == 5));
 				}
 			}
 
@@ -832,7 +977,7 @@ SCENARIO("Pokemon")
 			{
 				WHEN("calling with a current PP amount on an empty slot")
 				{
-					pokemon.setCurrentPP(1, 1);
+					pokemon.setCurrentPP(1, 5);
 
 					THEN("the pokemon's current pp is unchanged")
 					{
@@ -1826,35 +1971,6 @@ SCENARIO("Pokemon")
 		}
 	}
 
-	GIVEN("get max pp array and array index")
-	{
-		GIVEN("max pp array")
-		{
-			Pokemon pokemon{makePokemon({.mMoveMetas = {{{.mPPMaxAmount = 0}}}})};
-
-			WHEN("calling getMaxPPArray")
-			{
-				THEN("the max pps match")
-				{
-					CHECK(std::ranges::equal(std::array<ub, MAX_MOVES_PER_POKEMON>{0}, pokemon.getMaxPPArray()));
-				}
-			}
-		}
-
-		GIVEN("max pp array index")
-		{
-			Pokemon pokemon{makePokemon({.mMoveMetas = {{{.mPPMaxAmount = 0}}}})};
-
-			WHEN("calling getMaxPP")
-			{
-				THEN("the max pp matches")
-				{
-					CHECK((0 == pokemon.getMaxPP(0)));
-				}
-			}
-		}
-	}
-
 	GIVEN("get Learnset ID")
 	{
 		Pokemon pokemon{
@@ -2360,10 +2476,10 @@ SCENARIO("Pokemon")
 					"  Item IDs: [7]\n"
 					"  Non-Volatile Status IDs: [20, 21, 22, 23, 24]\n"
 					"  Moves:\n"
-					"    [0] ID: 10, PP: 5/15\n"
-					"    [1] ID: 11, PP: 10/20\n"
-					"    [2] ID: 12, PP: 15/25\n"
-					"    [3] ID: 13, PP: 20/30\n"
+					"    [0] ID: 10, PP: 5/5\n"
+					"    [1] ID: 11, PP: 10/10\n"
+					"    [2] ID: 12, PP: 15/15\n"
+					"    [3] ID: 13, PP: 20/20\n"
 					"}",
 				};
 

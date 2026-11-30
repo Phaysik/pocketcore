@@ -4,6 +4,57 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/2.0.0/), and this project adheres to _vX.Y.Z_ versioning where _X_ represents an _edition_, _Y_ represents an _update_, and _Z_ represents an _addendum_.
 
+## [0.12.57] - 2026-11-30
+
+### Added
+
+- Added `Core/precondition.h` with `precondition()`, `preconditionFailure()`, and the `PC_PRECONDITION(...)` macro. A failed precondition prints the expression, function, file, and line to stderr and calls `std::abort()`; during constant evaluation it makes the expression non-constant.
+- Added `ATTR_ONLY_LINUX`, `ATTR_ONLY_MACOS`, and `ATTR_ONLY_WINDOWS` target-OS macros, and Doxygen for the existing `ATTR_DELETE_REASON`, `ATTR_ONLY_GCC`, `ATTR_ONLY_CLANG`, and `ATTR_ONLY_MSVC` macros.
+- Added `Pokemon::setMaxPP()` and `setMaxPPArray()`, which return `std::expected<void, PokemonError>` and lower current PP to any reduced maximum. Occupied slots require a maximum of at least 1 and empty slots require 0; on error, all PP is unchanged. No upper bound is applied, so callers such as PP Up effects must enforce the move's `mPPMaxAmount` cap.
+- Added `getPokemonLevel()`, which validates a supplied level or resolves the encounter level and rejects results outside 1–100, as well as variable-level encounters whose minimum exceeds their maximum.
+- Added `PokemonError::INVALID_LEVEL`, `EMPTY_MOVE_SLOT`, and `INVALID_MAX_PP`.
+- Added a `PC_COVERAGE=1` compile definition to the coverage interface target.
+- Added `runInChild()` (`testInclude/Core/precondition.testHelper.h`), a POSIX test helper that runs a callable in a forked child, captures its stderr, and reports its exit code or terminating signal. Under coverage it resets inherited gcov counters and flushes them before an abort.
+- Added precondition coverage, including aborting child-process cases, and coverage for `setMaxPP()`, `setMaxPPArray()`, `getPokemonLevel()`, `PokemonID::None` and invalid-level instantiation, short or empty IV/EV arrays, and `PokemonMeta::mFixedStats` equality.
+
+### Changed
+
+- Changed move-slot PP initialization to model a move with no PP Ups. Construction with moves, `setMove()`, and `setMovesArrays()` now set both maximum and current PP to the move's `mPPDefaultAmount`, capped at `mPPMaxAmount`, instead of using `mPPMaxAmount` as the slot maximum. `MoveMeta::mPPMaxAmount` is now documented as the PP-Up cap.
+- Changed `PokemonRegistry::instantiate()` to resolve the level through `getPokemonLevel()`, returning `INVALID_LEVEL` for supplied or encounter levels outside 1–100 instead of passing them to the clamping constructor. It also rejects `NO_POKEMON_ID` with `RegistryError::PokemonNotFound`.
+- Changed `isValidPokemonIVArray()` and `isValidPokemonEVArray()` to require exactly six values; shorter spans, including empty ones, are now rejected.
+- Added preconditions to `Random::get()`: the integral overload requires `min <= max`, and the floating-point overload also requires finite bounds and a range that does not overflow.
+- Renamed the `attributeMacros.h`, `concepts.h`, `typedefs.h`, and random test-helper include guards to match their directory paths.
+
+### Fixed
+
+- Fixed variable-level encounters with a minimum level above their maximum being passed to `std::uniform_int_distribution`, which is undefined behavior. They now return `INVALID_LEVEL`.
+
+## [0.12.56] - 2026-11-23
+
+### Added
+
+- Added `PokemonGenderEntry`, which pairs a `PokemonGender` with a selection chance and compares chances approximately, and `selectRandomGender()`, which draws a gender from a pool weighted by those chances. Non-finite and non-positive chances are ignored, chances are relative weights that need not sum to 1, and a pool with no usable weight returns the new `PokemonError::NO_VALID_GENDER_ENTRY_WEIGHTS`.
+- Added optional fixed calculated stats through `PokemonMeta::mFixedStats`. `Pokemon` copies them at construction and in `setSpecies()`, and each present value replaces the matching calculated stat after level, IV, EV, and nature calculation.
+- Added `MIN_POKEMON_LEVEL`/`MAX_POKEMON_LEVEL` (1–100) and `MIN_POKEMON_BASE_STAT_VALUE`/`MAX_POKEMON_BASE_STAT_VALUE` (1–255) configuration constants.
+- Added the Garchomp species and learnset, the Sand Tomb move, and the Sand Veil and Rough Skin abilities. Garchomp has no active encounters, and Sand Tomb, Sand Veil, and Rough Skin are registered without triggers.
+- Added per-species gender-pool constants: the starter families are 87.5% male and 12.5% female, Ditto is always genderless, and Garchomp is evenly split.
+- Added `docs/stat-formula.md`, which documents the Generation 9 stat formula `recomputeStats()` implements, its input bounds, its three rounding points, nature handling for HP and multiple natures, intermediate integer types, and a worked example.
+- Added stat-calculation coverage for IV, EV, and nature extremes, EV divisor boundaries, maximum reachable stats, a Bulbapedia reference example, and out-of-range base stats and levels in the constructors, setters, and `setSpecies()`. Also added fixed-stat, `selectRandomGender()`, `PokemonGenderEntry` equality, invalid-gender-pool instantiation, and new-catalog-entry coverage.
+
+### Changed
+
+- Changed `PokemonMeta::mGenderPool` from `std::array<PokemonGender, MAX_GENDERS>` to `std::array<PokemonGenderEntry, MAX_GENDERS>`. `PokemonRegistry::instantiate()` now selects an omitted gender through `selectRandomGender()` with the real-number random source instead of drawing a uniform index, and returns `NO_VALID_GENDER_ENTRY_WEIGHTS` when the species pool has no usable weight.
+- Reordered `PokemonMeta` members for designated initialization: `mGenderPool` now follows `mItemPool`, and `mName` and the new `mFixedStats` follow `mAbilityPool`.
+- Changed `Pokemon` to clamp base stats to 1–255 and levels to 1–100. Clamping applies in both constructors, `setSpecies()`, the base-stat setters, and `setLevel()`, and the level damage factor is derived from the clamped level. Fixed stats are clamped to the same 1–255 range.
+- Replaced `std::floor` in the EV, level-scaling, and level-damage-factor calculations with plain unsigned integer division. Results are unchanged.
+- Renumbered built-in ability and move IDs to accommodate the new entries.
+- Clarified the `setHealth()` Doxygen to state that current health never exceeds the calculated maximum.
+
+### Fixed
+
+- Fixed gender selection skewing toward male. Unfilled gender-pool slots defaulted to `PokemonGender::Male` and were selectable, so two-gender species rolled male two-thirds of the time and Ditto could roll male.
+- Fixed the `checkStats()` test helper combining its comparisons with `||` instead of `&&`, which let stat assertions pass when only one stat matched.
+
 ## [0.12.55] - 2026-11-13
 
 ### Added
@@ -2389,7 +2440,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/2.0.0/),
 - Added Doxygen and Sphinx project documentation, including setup guidance and Make/dependency reference tables.
 - Added Google Test coverage for concepts, TypeRegistry, timer, contiguous sequence, logger, floating-point utilities, and overflow protection.
 
-[0.12.55]: https://github.com/Phaysik/pocketcore/commit/
+[0.12.57]: https://github.com/Phaysik/pocketcore/commit/
+[0.12.56]: https://github.com/Phaysik/pocketcore/commit/c0dded35081c58d8596358bca4c964a683e92e01
+[0.12.55]: https://github.com/Phaysik/pocketcore/commit/0cd5b55394f1f1f59847edeb469eeea53abe4627
 [0.12.54]: https://github.com/Phaysik/pocketcore/commit/c4fc10ddfe5a961678ea4aebdc58440787ee966a
 [0.12.53]: https://github.com/Phaysik/pocketcore/commit/92b9bcff5122397faac8f469e7ccc0e28b7a34cc
 [0.12.52]: https://github.com/Phaysik/pocketcore/commit/f1015081b1b4c294940f579d1bee362c83c6e942

@@ -1,8 +1,8 @@
 /*! @file pokemon.h
 	@brief Contains the pokemon
-	@date 11/23/2026
+	@date 11/24/2026
 	@since 0.3.0
-	@version 0.12.56
+	@version 0.12.57
 	@author Matthew Moore
 */
 
@@ -105,16 +105,17 @@ namespace PocketCore::Pokemon
 		 to preserve missing health; a Pokemon with zero current health remains fainted, and a living Pokemon is never reduced below 1.
 			 Optional fixed-stat values in @ref PokemonMeta override the corresponding calculated stats after level, IV, EV, and nature
 			 calculations.
-		 Selected move IDs and current PP are runtime state. @ref PocketCore::Move::MoveMeta is the authoritative source of default and
-		 maximum PP. Construction with moves, @ref setMove, and @ref setMovesArrays copy each move's ID and maximum PP and initialize
-		 current PP from its default PP. The maximum-PP array is derived state, unchanged until the corresponding move is reassigned;
+		 Selected move IDs and current PP are runtime state. @ref PocketCore::Move::MoveMeta is the authoritative source of base (default)
+		 PP and the PP-Up cap (maximum PP). Construction with moves, @ref setMove, and @ref setMovesArrays copy each move's ID and set both
+		 the slot's maximum PP and current PP to its base PP, as for a move with no PP Ups applied. The maximum-PP array is derived state,
+		 unchanged until the corresponding move is reassigned;
 		 later changes to the source MoveMeta do not propagate. Current PP remains independently mutable for consumption and recovery, but
 		 is always clamped to the slot's maximum PP; empty slots hold 0 current and 0 maximum PP.
 		 @ref PocketCore::Learnset::LearnsetMeta defines learnable moves, while @ref PokemonMeta stores species data without move PP.
 		@warning A Pokemon does not own the registry objects passed to its status operations or used by formatting helpers.
-		@date 11/23/2026
+		@date 11/24/2026
 		@since 0.3.0
-		@version 0.12.56
+		@version 0.12.57
 		@author Matthew Moore
 	*/
 	class Pokemon
@@ -172,7 +173,7 @@ namespace PocketCore::Pokemon
 			}
 
 			/*! @brief Constructs a Pokemon with move IDs and PP copied from move metadata.
-				@details Copies each move's maximum PP as a slot snapshot and initializes current PP from its default PP. Later changes to
+				@details Sets each slot's maximum and current PP to the move's base (default) PP, clamped to its PP-Up cap. Later changes to
 				 the source metadata do not affect these stored values.
 				@param[in] pokemonMeta Species metadata; its display-name storage must outlive this object.
 				@param[in] moveMetas Move metadata borrowed during construction; IDs and PP are copied without retaining references.
@@ -617,11 +618,11 @@ namespace PocketCore::Pokemon
 			}
 
 			/*! @brief Replaces all move identifier slots, current PP slots, and max PP slots.
-				@details Copies each move's ID and maximum PP and resets current PP to its default PP. Later metadata edits do not
+				@details Copies each move's ID and sets both maximum and current PP to its base (default) PP. Later metadata edits do not
 				 change the copied values.
 				@param[in] moves Move metadata borrowed for this call; no references to the metadata are retained.
 				@since 0.3.0
-				@version 0.12.52
+				@version 0.12.57
 			*/
 			constexpr void setMovesArrays(const std::array<MoveMeta, MAX_MOVES_PER_POKEMON> &moves)
 			{
@@ -657,6 +658,36 @@ namespace PocketCore::Pokemon
 				updatePokemonEVsArray(pokemonEVs);
 
 				recomputeStats();
+			}
+
+			/*! @brief Replaces maximum PP for all move slots, lowering current PP where it would exceed the new maximum.
+				@details Validates every slot before changing any state: occupied slots require a value of at least 1, and empty slots
+			   require 0. No upper bound is applied; callers such as item effect handlers are responsible for enforcing the move's PP-Up cap
+			   from
+				 @ref PocketCore::Move::MoveMeta. Move identifiers are not modified.
+				@param[in] maxPP The requested maximum PP values, indexed by move slot; copied without retaining a reference.
+				@return An empty value when every slot is updated; @ref PokemonError::INVALID_MAX_PP when an occupied slot's value is 0 or
+			   an empty slot's value is not 0. On error, all PP is unchanged.
+				@post On success, every slot's @ref getMaxPP equals the requested value and @ref getCurrentPP does not exceed it.
+				@since 0.12.57
+				@version 0.12.57
+			*/
+			ATTR_NODISCARD constexpr std::expected<void, PokemonError> setMaxPPArray(const std::array<ub, MAX_MOVES_PER_POKEMON> &maxPP)
+			{
+				for (const std::size_t index : std::views::iota(std::size_t{0}, maxPP.size()))
+				{
+					if ((mMoveIDs.at(index) == NO_MOVE_ID) != (maxPP.at(index) == 0))
+					{
+						return std::unexpected{PokemonError::INVALID_MAX_PP};
+					}
+				}
+
+				mMaxPP = maxPP;
+
+				std::ranges::transform(mCurrentPP, mMaxPP, mCurrentPP.begin(),
+									   [](const ub currentPP, const ub slotMaxPP) { return std::min(currentPP, slotMaxPP); });
+
+				return {};
 			}
 
 			/*! @brief Replaces current PP for all move slots, clamping each value to its slot's maximum PP.
@@ -736,23 +767,23 @@ namespace PocketCore::Pokemon
 			}
 
 			/*! @brief Sets one move ID, max PP, and current PP slot.
-				@details Copies the move's ID and maximum PP and resets current PP to its default PP, clamped to the maximum PP when the
-				 metadata's default exceeds its maximum. The maximum-PP snapshot remains unchanged until this slot's move is reassigned,
+				@details Copies the move's ID and sets both maximum and current PP to its base (default) PP, clamped to the metadata's PP-Up
+				 cap when the default exceeds it. The maximum-PP snapshot remains unchanged until this slot's move is reassigned,
 				 regardless of later changes to the source metadata.
 				@param[in] slotIndex Move slot index; must be less than MAX_MOVES_PER_POKEMON.
 				@param[in] move Move metadata borrowed for this call; no reference to the metadata is retained.
 				@pre slotIndex < MAX_MOVES_PER_POKEMON; violation triggers an assertion.
 				@post @ref getCurrentPP(slotIndex) does not exceed @ref getMaxPP(slotIndex).
 				@since 0.3.0
-				@version 0.12.55
+				@version 0.12.57
 			*/
 			constexpr void setMove(const ub slotIndex, const MoveMeta &move)
 			{
 				assert(slotIndex < mMoveIDs.size());
 
 				mMoveIDs.at(slotIndex) = move.mMoveID;
-				mMaxPP.at(slotIndex) = move.mMoveID == NO_MOVE_ID ? 0 : move.mPPMaxAmount;
-				mCurrentPP.at(slotIndex) = move.mMoveID == NO_MOVE_ID ? 0 : std::clamp(move.mPPDefaultAmount, ub{0}, move.mPPMaxAmount);
+				mMaxPP.at(slotIndex) = move.mMoveID == NO_MOVE_ID ? 0 : std::clamp(move.mPPDefaultAmount, ub{0}, move.mPPMaxAmount);
+				mCurrentPP.at(slotIndex) = mMaxPP.at(slotIndex);
 			}
 
 			/*! @brief Sets one individual value (IV) slot for the Pokemon's base stats.
@@ -802,6 +833,42 @@ namespace PocketCore::Pokemon
 				}
 
 				recomputeStats();
+			}
+
+			/*! @brief Sets maximum PP for one occupied move slot, lowering current PP if it would exceed the new maximum.
+				@details No upper bound is applied; callers such as item effect handlers are responsible for enforcing the move's PP-Up cap
+				 from @ref PocketCore::Move::MoveMeta. The move identifier is not modified.
+				@param[in] slotIndex Move slot index; out-of-range values are rejected rather than asserted.
+				@param[in] maxPP The requested maximum PP value; must be at least 1.
+				@return An empty value when the slot is updated; @ref PokemonError::INVALID_MOVE_SLOT when @p slotIndex is not less than
+				 MAX_MOVES_PER_POKEMON; @ref PokemonError::EMPTY_MOVE_SLOT when the slot holds no move; @ref PokemonError::INVALID_MAX_PP
+			   when
+				 @p maxPP is 0. On error, all PP is unchanged.
+				@post On success, @ref getMaxPP(slotIndex) equals @p maxPP and @ref getCurrentPP(slotIndex) does not exceed it.
+				@since 0.12.57
+				@version 0.12.57
+			*/
+			ATTR_NODISCARD constexpr std::expected<void, PokemonError> setMaxPP(const ub slotIndex, const ub maxPP)
+			{
+				if (slotIndex >= mMaxPP.size())
+				{
+					return std::unexpected{PokemonError::INVALID_MOVE_SLOT};
+				}
+
+				if (mMoveIDs.at(slotIndex) == NO_MOVE_ID)
+				{
+					return std::unexpected{PokemonError::EMPTY_MOVE_SLOT};
+				}
+
+				if (maxPP == 0)
+				{
+					return std::unexpected{PokemonError::INVALID_MAX_PP};
+				}
+
+				mMaxPP.at(slotIndex) = maxPP;
+				mCurrentPP.at(slotIndex) = std::min(mCurrentPP.at(slotIndex), maxPP);
+
+				return {};
 			}
 
 			/*! @brief Sets current PP for one move slot, clamped to the slot's maximum PP.
@@ -1295,11 +1362,11 @@ namespace PocketCore::Pokemon
 			}
 
 			/*! @brief Assigns move metadata to the corresponding move slots.
-				@details Stores each move identifier, default current PP, and maximum PP at the metadata's index. Slots beyond the supplied
-			   span remain unchanged.
+				@details Stores each move identifier and sets its maximum and current PP to the base (default) PP at the metadata's index.
+			   Slots beyond the supplied span remain unchanged.
 				@param[in] moveMetas Move metadata to assign; its size must not exceed MAX_MOVES_PER_POKEMON.
 				@since 0.12.52
-				@version 0.12.52
+				@version 0.12.57
 			*/
 			constexpr void assignMoves(const std::span<const MoveMeta> moveMetas)
 			{
@@ -1349,9 +1416,9 @@ namespace PocketCore::Pokemon
 			/*! @brief The egg groups associated with the Pokemon. */
 			std::array<EggGroupID, MAX_EGG_GROUPS_PER_POKEMON> mEggGroupIDs{};
 
-			/*! @brief The derived maximum-PP snapshots copied from MoveMeta during construction or move replacement. */
+			/*! @brief The per-slot maximum PP, initialized to MoveMeta's base PP during construction or move replacement. */
 			std::array<ub, MAX_MOVES_PER_POKEMON> mMaxPP{};
-			/*! @brief The mutable current PP for each move slot, initialized from MoveMeta's default PP when a move is assigned. */
+			/*! @brief The mutable current PP for each move slot, initialized to the slot's maximum PP when a move is assigned. */
 			std::array<ub, MAX_MOVES_PER_POKEMON> mCurrentPP{};
 			/*! @brief The owned type identifier slots. */
 			std::array<TypeID, MAX_TYPES_PER_POKEMON> mTypeIDs{};
