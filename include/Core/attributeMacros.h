@@ -1,8 +1,8 @@
 /*! @file attributeMacros.h
 	@brief Declares portable compiler-attribute macros used across PocketCore.
-	@date 09/22/2026
+	@date 11/29/2026
 	@since 0.1.0
-	@version 0.12.42
+	@version 0.12.57
 	@author Matthew Moore
 */
 
@@ -759,24 +759,60 @@
 #endif
 
 #if defined(__cpp_deleted_function) && __cpp_deleted_function >= 202'403L
+	/*! @def ATTR_DELETE_REASON
+		@brief Provides a reason when explicitly deleting a function.
+		@details Expands to `= delete (reason)` when the compiler supports deleted-function diagnostic messages,
+		and otherwise falls back to `= delete`. The reason is intended to provide additional diagnostic information
+		when an attempt is made to call a deleted function.
+		@param reason The explanation provided by the compiler when the deleted function is called.
+		@example
+		@code{.cpp}
+		void process(int) ATTR_DELETE_REASON("Use the string overload instead");
+
+		process(42); // Diagnostic explains why this overload is deleted.
+		@endcode
+		@since 0.12.42
+		@version 0.12.57
+	*/
 	#define ATTR_DELETE_REASON(reason) = delete (reason)
 #else
 	#define ATTR_DELETE_REASON(reason) = delete
 #endif
 
 #if defined(ATTR_GCC) && !defined(ATTR_MSVC) && !defined(ATTR_CLANG)
+	/*! @def ATTR_ONLY_GCC
+		@brief Indicates whether the compiler is GCC without compatibility with Clang or MSVC.
+		@details Expands to `1` when compiling with GCC, excluding Clang and MSVC, and `0` otherwise.
+		Use this macro to conditionally compile GCC-specific functionality, attributes, or workarounds.
+		@since 0.12.42
+		@version 0.12.57
+	*/
 	#define ATTR_ONLY_GCC 1
 #else
 	#define ATTR_ONLY_GCC 0
 #endif
 
 #if defined(ATTR_CLANG) && !defined(ATTR_MSVC)
+	/*! @def ATTR_ONLY_CLANG
+		@brief Indicates whether the compiler is Clang without MSVC compatibility.
+		@details Expands to `1` when compiling with Clang without MSVC compatibility, and `0` otherwise.
+		Use this macro to conditionally compile Clang-specific functionality, attributes, or workarounds.
+		@since 0.12.42
+		@version 0.12.57
+	*/
 	#define ATTR_ONLY_CLANG 1
 #else
 	#define ATTR_ONLY_CLANG 0
 #endif
 
 #if defined(ATTR_MSVC) && !defined(ATTR_CLANG) && !defined(ATTR_GCC)
+	/*! @def ATTR_ONLY_MSVC
+		@brief Indicates whether the compiler is MSVC without GCC or Clang compatibility.
+		@details Expands to `1` when compiling with MSVC, excluding GCC and Clang, and `0` otherwise.
+		Use this macro to conditionally compile MSVC-specific functionality, attributes, or workarounds.
+		@since 0.12.42
+		@version 0.12.57
+	*/
 	#define ATTR_ONLY_MSVC 1
 #else
 	#define ATTR_ONLY_MSVC 0
