@@ -1,8 +1,8 @@
 /*! @file terrainRegistry.test.cpp
 	@brief C++ file for running tests for the TerrainRegistry.
-	@date 10/28/2026
+	@date 11/30/2026
 	@since 0.12.20
-	@version 0.12.53
+	@version 0.12.58
 	@author Matthew Moore
 */
 
@@ -30,7 +30,7 @@ using PocketCore::Configuration::TerrainRegistryConfiguration;
 using PocketCore::Core::ub;
 using PocketCore::Registry::Terrain::TerrainRegistry;
 using PocketCore::Terrain::BuiltinTerrainID;
-using PocketCore::Terrain::NO_TERRAIN_ID;
+using PocketCore::Terrain::EMPTY_TERRAIN_ID;
 using PocketCore::Terrain::TERRAIN_NAME_ELECTRIC;
 using PocketCore::Terrain::TERRAIN_NAME_GRASSY;
 using PocketCore::Terrain::TERRAIN_NAME_MISTY;
@@ -119,7 +119,7 @@ SCENARIO("TerrainRegistry")
 				.mTerrainID = toTerrainID(BuiltinTerrainID::None),
 			};
 
-			CHECK((expected == *registry.getTerrainMetadata(NO_TERRAIN_ID)));
+			CHECK((expected == *registry.getTerrainMetadata(EMPTY_TERRAIN_ID)));
 		}
 	}
 
@@ -214,7 +214,7 @@ SCENARIO("TerrainRegistry")
 
 		THEN("the internal array index is retrieved by valid Terrain ID")
 		{
-			std::optional<ub> terrainIndex{registry.findIndexByTerrainID(NO_TERRAIN_ID)};
+			std::optional<ub> terrainIndex{registry.findIndexByTerrainID(EMPTY_TERRAIN_ID)};
 
 			REQUIRE(terrainIndex.has_value());
 			// NOLINTNEXTLINE(bugprone-unchecked-optional-access)
@@ -246,7 +246,7 @@ SCENARIO("TerrainRegistry")
 
 			THEN("a known terrain ID has an entry")
 			{
-				CHECK(registry.hasTerrain(NO_TERRAIN_ID));
+				CHECK(registry.hasTerrain(EMPTY_TERRAIN_ID));
 			}
 		}
 	}

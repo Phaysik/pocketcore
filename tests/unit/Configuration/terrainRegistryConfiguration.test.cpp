@@ -1,8 +1,8 @@
 /*! @file terrainRegistryConfiguration.test.cpp
 	@brief C++ file for running tests for the TerrainRegistryConfiguration.
-	@date 11/03/2026
+	@date 11/30/2026
 	@since 0.8.7
-	@version 0.12.53
+	@version 0.12.58
 	@author Matthew Moore
 */
 
@@ -36,7 +36,7 @@ using PocketCore::Core::ub;
 using PocketCore::Core::us;
 using PocketCore::Registry::Terrain::TerrainRegistry;
 using PocketCore::Terrain::BuiltinTerrainID;
-using PocketCore::Terrain::NO_TERRAIN_ID;
+using PocketCore::Terrain::EMPTY_TERRAIN_ID;
 using PocketCore::Terrain::TERRAIN_NAME_ELECTRIC;
 using PocketCore::Terrain::TERRAIN_NAME_NONE;
 using PocketCore::Terrain::TerrainID;
@@ -87,7 +87,7 @@ SCENARIO("TerrainRegistryConfiguration")
 				.mTerrainID = toTerrainID(BuiltinTerrainID::None),
 			};
 
-			CHECK((expected == *config.getTerrainMetadata(NO_TERRAIN_ID)));
+			CHECK((expected == *config.getTerrainMetadata(EMPTY_TERRAIN_ID)));
 		}
 	}
 
@@ -159,7 +159,7 @@ SCENARIO("TerrainRegistryConfiguration")
 
 			THEN("a known terrain ID has an entry")
 			{
-				CHECK(config.hasTerrain(NO_TERRAIN_ID));
+				CHECK(config.hasTerrain(EMPTY_TERRAIN_ID));
 			}
 		}
 	}
@@ -496,7 +496,7 @@ SCENARIO("TerrainRegistryConfiguration")
 				CHECK(config.getRegisteredTerrains().empty());
 				CHECK_FALSE(config.hasTerrain(TERRAIN_NAME_NONE));
 				CHECK_FALSE(config.hasTerrain(added.value()));
-				CHECK((config.getTerrainMetadata(NO_TERRAIN_ID) == nullptr));
+				CHECK((config.getTerrainMetadata(EMPTY_TERRAIN_ID) == nullptr));
 			}
 
 			THEN("subsequent additions do not reuse stable IDs")

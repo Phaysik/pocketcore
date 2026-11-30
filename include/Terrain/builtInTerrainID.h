@@ -1,8 +1,8 @@
 /*! @file builtinTerrainID.h
 	@brief Defines identifiers for terrains compiled into PocketCore.
-	@date 10/09/2026
+	@date 11/30/2026
 	@since 0.8.0
-	@version 0.12.51
+	@version 0.12.58
 	@author Matthew Moore
 */
 
@@ -51,6 +51,9 @@ namespace PocketCore::Terrain
 	{
 		return TerrainID{std::to_underlying(builtinTerrainID)};
 	}
+
+	/*! @brief The stable identifier representing no terrain. */
+	inline constexpr TerrainID EMPTY_TERRAIN_ID{toTerrainID(BuiltinTerrainID::None)};
 } // namespace PocketCore::Terrain
 
 #endif
