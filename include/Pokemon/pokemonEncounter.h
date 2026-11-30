@@ -1,15 +1,14 @@
 /*! @file pokemonEncounter.h
 	@brief Defines species-specific acquisition categories and encounter-level specifications.
-	@date 11/09/2026
+	@date 11/30/2026
 	@since 0.12.51
-	@version 0.12.54
+	@version 0.12.58
 	@author Matthew Moore
 */
 
 #ifndef INCLUDE_POKEMON_POKEMONENCOUNTER_H
 #define INCLUDE_POKEMON_POKEMONENCOUNTER_H
 
-#include <algorithm>
 #include <array>
 #include <variant>
 
@@ -120,11 +119,11 @@ namespace PocketCore::Pokemon
 		@brief Carries one species-specific acquisition definition referencing a shared location.
 		@details Owns its level specification by value. Multiple definitions may reference the same location with different levels or
 	   origins.
-		@note A location ID of NO_LOCATION_ID denotes an unused slot in a species' fixed-capacity encounter array.
+		@note A location ID of EMPTY_LOCATION_ID denotes an unused slot in a species' fixed-capacity encounter array.
 			Active entries require registered locations and valid level specifications; this carrier does not validate them.
-		@date 11/09/2026
+		@date 11/30/2026
 		@since 0.12.51
-		@version 0.12.54
+		@version 0.12.58
 		@author Matthew Moore
 	*/
 	struct PokemonEncounter
@@ -174,7 +173,7 @@ namespace PocketCore::Pokemon
 			*/
 			std::optional<std::array<NatureID, MAX_NATURES_PER_POKEMON>> mNatureIDs{};
 
-			/*! @brief The referenced location identifier; NO_LOCATION_ID denotes an unused encounter slot. */
+			/*! @brief The referenced location identifier; EMPTY_LOCATION_ID denotes an unused encounter slot. */
 			LocationID mLocationID{};
 
 			/*! @brief The acquisition category, not an individual's transfer history; defaults to Wild. */

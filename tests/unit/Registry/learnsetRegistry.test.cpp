@@ -1,8 +1,8 @@
 /*! @file learnsetRegistry.test.cpp
 	@brief C++ file for running tests for the LearnsetRegistry.
-	@date 11/16/2026
+	@date 11/30/2026
 	@since 0.12.50
-	@version 0.12.56
+	@version 0.12.58
 	@author Matthew Moore
 */
 
@@ -29,10 +29,10 @@ using PocketCore::Configuration::LearnsetRegistryConfiguration;
 using PocketCore::Core::ub;
 using PocketCore::Learnset::AcquisitionMethod;
 using PocketCore::Learnset::BuiltinLearnsetID;
+using PocketCore::Learnset::EMPTY_LEARNSET_ID;
 using PocketCore::Learnset::LEARNSET_NAME_NONE;
 using PocketCore::Learnset::LearnsetID;
 using PocketCore::Learnset::LearnsetMeta;
-using PocketCore::Learnset::NO_LEARNSET_ID;
 using PocketCore::Learnset::toLearnsetID;
 using PocketCore::Move::BuiltinMoveID;
 using PocketCore::Move::toMoveID;
@@ -378,7 +378,7 @@ SCENARIO("LearnsetRegistry")
 				.mLearnsetID = toLearnsetID(BuiltinLearnsetID::None),
 			};
 
-			CHECK((expected == *registry.getLearnsetMetadata(NO_LEARNSET_ID)));
+			CHECK((expected == *registry.getLearnsetMetadata(EMPTY_LEARNSET_ID)));
 		}
 	}
 
@@ -473,7 +473,7 @@ SCENARIO("LearnsetRegistry")
 
 		THEN("the internal array index is retrieved by valid Learnset ID")
 		{
-			std::optional<ub> learnsetIndex{registry.findIndexByLearnsetID(NO_LEARNSET_ID)};
+			std::optional<ub> learnsetIndex{registry.findIndexByLearnsetID(EMPTY_LEARNSET_ID)};
 
 			REQUIRE(learnsetIndex.has_value());
 			// NOLINTNEXTLINE(bugprone-unchecked-optional-access)
@@ -505,7 +505,7 @@ SCENARIO("LearnsetRegistry")
 
 			THEN("a known learnset ID has an entry")
 			{
-				CHECK(registry.hasLearnset(NO_LEARNSET_ID));
+				CHECK(registry.hasLearnset(EMPTY_LEARNSET_ID));
 			}
 		}
 	}

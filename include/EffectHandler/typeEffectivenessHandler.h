@@ -1,8 +1,8 @@
 /*! @file typeEffectivenessHandler.h
 	@brief Contains the type effectiveness handler
-	@date 10/19/2026
+	@date 11/30/2026
 	@since 0.9.2
-	@version 0.12.51
+	@version 0.12.58
 	@author Matthew Moore
 */
 
@@ -31,9 +31,9 @@ namespace PocketCore::Effect
 			@ref EffectContext.
 		@warning The context must identify valid user and target slots.
 		@note Undefined type chart cells and unregistered target types are skipped and leave the running product unchanged.
-		@date 10/19/2026
+		@date 11/30/2026
 		@since 0.9.2
-		@version 0.12.51
+		@version 0.12.58
 		@author Matthew Moore
 	*/
 	class TypeEffectivenessHandler : public IEffectHandler
@@ -49,7 +49,7 @@ namespace PocketCore::Effect
 				@note The context remains unchanged when either slot has no Pokemon, the move base power is zero, the type registry is
 				 unavailable, or the move type is not registered.
 				@since 0.9.2
-				@version 0.12.51
+				@version 0.12.58
 			*/
 			void apply(BattleState &state, EffectContext &context, const RegistryProvider &provider,
 					   ATTR_MAYBE_UNUSED const BattleRandomSources &randomSources) const override;

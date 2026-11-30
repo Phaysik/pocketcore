@@ -2,7 +2,7 @@
 	@brief Contains the function definitions for creating a Pokemon
 	@date 11/30/2026
 	@since 0.12.28
-	@version 0.12.57
+	@version 0.12.58
 	@author Matthew Moore
 */
 
@@ -22,8 +22,8 @@
 #include <variant>
 #include <vector>
 
-#include "Ability/abilityID.h"
 #include "Ability/abilityMeta.h"
+#include "Ability/builtInAbilityID.h"
 #include "Ability/constants.h"
 #include "Battle/battleRandomSources.h"
 #include "Configuration/constants.h"
@@ -31,7 +31,7 @@
 #include "Core/typedefs.h"
 #include "EggGroup/builtInEggGroupID.h"
 #include "EggGroup/eggGroupID.h"
-#include "Item/itemID.h"
+#include "Item/builtInItemID.h"
 #include "Item/itemMeta.h"
 #include "Learnset/learnsetMeta.h"
 #include "Move/builtInMoveID.h"
@@ -63,7 +63,7 @@ namespace PocketCore::Pokemon
 	using PocketCore::Ability::ABILITY_CLASSIFICATION_HIDDEN;
 	using PocketCore::Ability::ABILITY_CLASSIFICATION_STANDARD;
 	using PocketCore::Ability::AbilityMeta;
-	using PocketCore::Ability::NO_ABILITY_ID;
+	using PocketCore::Ability::EMPTY_ABILITY_ID;
 	using PocketCore::Battle::BattleRandomSources;
 	using PocketCore::Configuration::BREEDING_ABILITY_MAXIMUM;
 	using PocketCore::Configuration::BREEDING_ABILITY_MINIMUM;
@@ -85,16 +85,16 @@ namespace PocketCore::Pokemon
 	using PocketCore::EggGroup::BuiltinEggGroupID;
 	using PocketCore::EggGroup::EggGroupID;
 	using PocketCore::EggGroup::toEggGroupID;
+	using PocketCore::Item::EMPTY_ITEM_ID;
 	using PocketCore::Item::ItemMeta;
-	using PocketCore::Item::NO_ITEM_ID;
 	using PocketCore::Learnset::AcquisitionMethod;
 	using PocketCore::Learnset::LearnsetMeta;
 	using PocketCore::Learnset::MoveLearnEntry;
-	using PocketCore::Move::NO_MOVE_ID;
+	using PocketCore::Move::EMPTY_MOVE_ID;
+	using PocketCore::Nature::EMPTY_NATURE_ID;
 	using PocketCore::Nature::getRandomNatureIDFromConfiguration;
 	using PocketCore::Nature::NatureID;
 	using PocketCore::Nature::NatureMeta;
-	using PocketCore::Nature::NO_NATURE_ID;
 	using PocketCore::Registry::Nature::NatureRegistry;
 	using PocketCore::Registry::RegistryProvider;
 	using PocketCore::Validation::Ability::AbilityError;
@@ -310,8 +310,9 @@ namespace PocketCore::Pokemon
 		else
 		{
 			const auto eligibleNatureCount{
-				static_cast<std::size_t>(std::ranges::count_if(
-					natureRegistry.getRegisteredNatures(), [](const NatureMeta &meta) noexcept { return meta.mNatureID != NO_NATURE_ID; })),
+				static_cast<std::size_t>(
+					std::ranges::count_if(natureRegistry.getRegisteredNatures(),
+										  [](const NatureMeta &meta) noexcept { return meta.mNatureID != EMPTY_NATURE_ID; })),
 			};
 
 			if (eligibleNatureCount < MAX_NATURES_PER_POKEMON)
@@ -402,7 +403,7 @@ namespace PocketCore::Pokemon
 			const auto eligibleAbilityCount{
 				static_cast<std::size_t>(
 					std::ranges::count_if(abilityRegistry.getRegisteredAbilities(),
-										  [](const AbilityMeta &meta) noexcept { return meta.mAbilityID != NO_ABILITY_ID; })),
+										  [](const AbilityMeta &meta) noexcept { return meta.mAbilityID != EMPTY_ABILITY_ID; })),
 			};
 
 			if (eligibleAbilityCount < MAX_ABILITIES_PER_POKEMON)
@@ -482,8 +483,8 @@ namespace PocketCore::Pokemon
 		else
 		{
 			const auto eligibleItemCount{
-				static_cast<std::size_t>(std::ranges::count_if(itemRegistry.getRegisteredItems(),
-															   [](const ItemMeta &meta) noexcept { return meta.mItemID != NO_ITEM_ID; })),
+				static_cast<std::size_t>(std::ranges::count_if(
+					itemRegistry.getRegisteredItems(), [](const ItemMeta &meta) noexcept { return meta.mItemID != EMPTY_ITEM_ID; })),
 			};
 
 			if (eligibleItemCount < MAX_ITEMS_PER_POKEMON)
@@ -637,7 +638,7 @@ namespace PocketCore::Pokemon
 
 		for (const PokemonAbilityEntry &entry : abilityPool)
 		{
-			if (entry.mAbilityID == NO_ABILITY_ID)
+			if (entry.mAbilityID == EMPTY_ABILITY_ID)
 			{
 				continue;
 			}
@@ -730,13 +731,13 @@ namespace PocketCore::Pokemon
 		};
 
 		std::ranges::stable_partition(validAbilityEntries,
-									  [](const PokemonAbilityEntry &abilityEntry) { return abilityEntry.mAbilityID == NO_ABILITY_ID; });
+									  [](const PokemonAbilityEntry &abilityEntry) { return abilityEntry.mAbilityID == EMPTY_ABILITY_ID; });
 
 		std::size_t destinationIndex{0};
 
 		for (const PokemonAbilityEntry &abilityEntry :
 			 abilityEntries | std::views::filter([](const PokemonAbilityEntry &abilityEntry) noexcept {
-				 return abilityEntry.mAbilityID != NO_ABILITY_ID;
+				 return abilityEntry.mAbilityID != EMPTY_ABILITY_ID;
 			 }))
 		{
 			const ub inheritanceChance{
@@ -753,7 +754,7 @@ namespace PocketCore::Pokemon
 		}
 
 		std::ranges::stable_partition(validAbilityEntries,
-									  [](const PokemonAbilityEntry &abilityEntry) { return abilityEntry.mAbilityID != NO_ABILITY_ID; });
+									  [](const PokemonAbilityEntry &abilityEntry) { return abilityEntry.mAbilityID != EMPTY_ABILITY_ID; });
 
 		return {};
 	}
@@ -767,7 +768,7 @@ namespace PocketCore::Pokemon
 
 		for (const PokemonItemEntry &entry : itemPool)
 		{
-			if (entry.mItemID == NO_ITEM_ID)
+			if (entry.mItemID == EMPTY_ITEM_ID)
 			{
 				continue;
 			}
@@ -846,7 +847,7 @@ namespace PocketCore::Pokemon
 			getEntriesThatMeetLevelCapByAcquisition(AcquisitionMethod::LevelUp),
 		};
 
-		moveIDs.fill(NO_MOVE_ID);
+		moveIDs.fill(EMPTY_MOVE_ID);
 
 		// Last entry goes into index 0, and so on
 		std::ranges::transform(levelUpEntriesThatMeetLevelCap | std::views::take(MAX_MOVES_PER_POKEMON) | std::views::reverse,
@@ -866,18 +867,18 @@ namespace PocketCore::Pokemon
 				[&selectedEggEntries](const MoveID &moveID) {
 					return std::ranges::contains(selectedEggEntries, moveID, &MoveLearnEntry::mMoveID);
 				},
-				NO_MOVE_ID);
+				EMPTY_MOVE_ID);
 
-			std::ranges::stable_partition(moveIDs, [](const MoveID moveID) { return moveID == NO_MOVE_ID; });
+			std::ranges::stable_partition(moveIDs, [](const MoveID moveID) { return moveID == EMPTY_MOVE_ID; });
 			std::ranges::transform(selectedEggEntries, moveIDs.begin(),
 								   [](const MoveLearnEntry &moveLearnEntry) { return moveLearnEntry.mMoveID; });
 		}
 
-		std::ranges::stable_partition(moveIDs, [](const MoveID moveID) { return moveID != NO_MOVE_ID; });
+		std::ranges::stable_partition(moveIDs, [](const MoveID moveID) { return moveID != EMPTY_MOVE_ID; });
 
 		if (const std::expected<void, MoveError> error{validateMoveMetadata(moveIDs, moveRegistry)}; !error.has_value())
 		{
-			moveIDs.fill(NO_MOVE_ID);
+			moveIDs.fill(EMPTY_MOVE_ID);
 			return std::unexpected{error.error()};
 		}
 

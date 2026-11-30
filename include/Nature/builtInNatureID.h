@@ -1,8 +1,8 @@
 /*! @file builtinNatureID.h
 	@brief Defines identifiers for natures compiled into PocketCore.
-	@date 10/27/2026
+	@date 11/30/2026
 	@since 0.11.6
-	@version 0.12.53
+	@version 0.12.58
 	@author Matthew Moore
 */
 
@@ -76,6 +76,9 @@ namespace PocketCore::Nature
 	{
 		return NatureID{std::to_underlying(builtinNatureID)};
 	}
+
+	/*! @brief The stable identifier representing no nature. */
+	inline constexpr NatureID EMPTY_NATURE_ID{toNatureID(BuiltinNatureID::None)};
 } // namespace PocketCore::Nature
 
 #endif

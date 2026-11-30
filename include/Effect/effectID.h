@@ -1,8 +1,8 @@
 /*! @file effectID.h
 	@brief Defines the open identifier used for built-in and user-defined effects.
-	@date 10/09/2026
+	@date 11/30/2026
 	@since 0.10.0
-	@version 0.12.51
+	@version 0.12.58
 	@author Matthew Moore
 */
 
@@ -25,9 +25,6 @@ namespace PocketCore::Effect
 	   abilities without extending an enum. Its tag prevents comparison or conversion with identifiers from other registry domains.
 	*/
 	using EffectID = PocketCore::ID::IDInterface<Detail::EffectIDTag, 0>;
-
-	/*! @brief The stable identifier representing no effect. */
-	inline constexpr EffectID NO_EFFECT_ID{};
 } // namespace PocketCore::Effect
 
 #endif

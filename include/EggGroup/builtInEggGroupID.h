@@ -1,8 +1,8 @@
 /*! @file builtInEggGroupID.h
 	@brief Defines identifiers for egg groups compiled into PocketCore.
-	@date 10/27/2026
+	@date 11/30/2026
 	@since 0.12.53
-	@version 0.12.53
+	@version 0.12.58
 	@author Matthew Moore
 */
 
@@ -68,7 +68,7 @@ namespace PocketCore::EggGroup
 	}
 
 	/*! @brief The stable identifier representing no egg group. */
-	inline constexpr EggGroupID NO_EGG_GROUP_ID{toEggGroupID(BuiltinEggGroupID::None)};
+	inline constexpr EggGroupID EMPTY_EGG_GROUP_ID{toEggGroupID(BuiltinEggGroupID::None)};
 } // namespace PocketCore::EggGroup
 
 #endif

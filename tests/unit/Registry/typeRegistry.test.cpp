@@ -1,8 +1,8 @@
 /*! @file typeRegistry.test.cpp
 	@brief C++ file for running tests for the TypeRegistry.
-	@date 10/28/2026
+	@date 11/30/2026
 	@since 0.1.0
-	@version 0.12.53
+	@version 0.12.58
 	@author Matthew Moore
 */
 
@@ -40,6 +40,7 @@ using PocketCore::Type::BuiltinTypeID;
 using PocketCore::Type::DARK_TYPE_MATCHUP;
 using PocketCore::Type::DRAGON_TYPE_MATCHUP;
 using PocketCore::Type::ELECTRIC_TYPE_MATCHUP;
+using PocketCore::Type::EMPTY_TYPE_ID;
 using PocketCore::Type::FAIRY_TYPE_MATCHUP;
 using PocketCore::Type::FIGHTING_TYPE_MATCHUP;
 using PocketCore::Type::FIRE_TYPE_MATCHUP;
@@ -49,7 +50,6 @@ using PocketCore::Type::GRASS_TYPE_MATCHUP;
 using PocketCore::Type::GROUND_TYPE_MATCHUP;
 using PocketCore::Type::ICE_TYPE_MATCHUP;
 using PocketCore::Type::INVALID_TYPE_CHART_ROW;
-using PocketCore::Type::NO_TYPE_ID;
 using PocketCore::Type::NORMAL_TYPE_MATCHUP;
 using PocketCore::Type::POISON_TYPE_MATCHUP;
 using PocketCore::Type::PSYCHIC_TYPE_MATCHUP;
@@ -362,7 +362,7 @@ SCENARIO("TypeRegistry")
 				.mTypeID = toTypeID(BuiltinTypeID::None),
 			};
 
-			CHECK((expected == *registry.getTypeMetadata(NO_TYPE_ID)));
+			CHECK((expected == *registry.getTypeMetadata(EMPTY_TYPE_ID)));
 		}
 	}
 
@@ -457,7 +457,7 @@ SCENARIO("TypeRegistry")
 
 		THEN("the internal array index is retrieved by valid Type ID")
 		{
-			std::optional<ub> typeIndex{registry.findIndexByTypeID(NO_TYPE_ID)};
+			std::optional<ub> typeIndex{registry.findIndexByTypeID(EMPTY_TYPE_ID)};
 
 			REQUIRE(typeIndex.has_value());
 			// NOLINTNEXTLINE(bugprone-unchecked-optional-access)
@@ -489,7 +489,7 @@ SCENARIO("TypeRegistry")
 
 			THEN("a known type ID has an entry")
 			{
-				CHECK(registry.hasType(NO_TYPE_ID));
+				CHECK(registry.hasType(EMPTY_TYPE_ID));
 			}
 		}
 	}

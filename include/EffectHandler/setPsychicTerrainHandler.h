@@ -1,8 +1,8 @@
 /*! @file setPsychicTerrainHandler.h
 	@brief Contains the setPsychicTerrain effect handler
-	@date 10/19/2026
+	@date 11/30/2026
 	@since 0.12.43
-	@version 0.12.51
+	@version 0.12.58
 	@author Matthew Moore
 */
 
@@ -32,9 +32,9 @@ namespace PocketCore::Effect
 	   RulesetPolicy::mReplaceTerrainWhenFull is true. Blocking interactions leave the active terrains unchanged, and psychic terrain is
 	   never inserted twice.
 		@note The handler does not inspect the effect context, but it does use the provider's terrain registry.
-		@date 10/19/2026
+		@date 11/30/2026
 		@since 0.12.43
-		@version 0.12.51
+		@version 0.12.58
 		@author Matthew Moore
 	*/
 	class SetPsychicTerrainHandler : public IEffectHandler
@@ -48,7 +48,7 @@ namespace PocketCore::Effect
 				@post @p state reports psychic terrain among its active terrains unless a blocking interaction prevented insertion or the
 			   terrain list was full and @ref RulesetPolicy::mReplaceTerrainWhenFull is false.
 				@since 0.12.43
-				@version 0.12.51
+				@version 0.12.58
 			*/
 			void apply(BattleState &state, ATTR_MAYBE_UNUSED EffectContext &context, const RegistryProvider &provider,
 					   ATTR_MAYBE_UNUSED const BattleRandomSources &randomSources) const override;

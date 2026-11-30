@@ -1,8 +1,8 @@
 /*! @file abilityID.h
 	@brief Defines the open identifier used for built-in and user-defined abilities.
-	@date 10/09/2026
+	@date 11/30/2026
 	@since 0.3.0
-	@version 0.12.51
+	@version 0.12.58
 	@author Matthew Moore
 */
 
@@ -25,9 +25,6 @@ namespace PocketCore::Ability
 	   abilities without extending an enum. Its tag prevents comparison or conversion with identifiers from other registry domains.
 	*/
 	using AbilityID = PocketCore::ID::IDInterface<Detail::AbilityIDTag, 0>;
-
-	/*! @brief The stable identifier representing no ability. */
-	inline constexpr AbilityID NO_ABILITY_ID{};
 } // namespace PocketCore::Ability
 
 #endif

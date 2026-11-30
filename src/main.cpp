@@ -1,21 +1,22 @@
 /*! @file main.cpp
 	@brief Contains the function definitions for creating a main
-	@date 10/27/2026
+	@date 11/30/2026
 	@since 0.1.0
-	@version 0.12.53
+	@version 0.12.58
 	@author Matthew Moore
 */
 
 #include <array>
 #include <cstdlib>
+#include <expected>
 #include <iostream>
 #include <memory>
 #include <string_view>
 
-#include "Ability/abilityID.h"
 #include "Ability/builtInAbilityID.h"
 #include "Battle/battleAction.h"
 #include "Battle/battleEngine.h"
+#include "Battle/battleRandomSources.h"
 #include "Configuration/abilityRegistryConfiguration.h"
 #include "Configuration/effectRegistryConfiguration.h"
 #include "Configuration/eggGroupRegistryConfiguration.h"
@@ -32,13 +33,11 @@
 #include "Configuration/weatherRegistryConfiguration.h"
 #include "Effect/effectContext.h"
 #include "Item/builtInItemID.h"
-#include "Item/itemID.h"
 #include "Learnset/builtInLearnsetID.h"
 #include "Move/builtInMoveID.h"
 #include "Nature/builtInNatureID.h"
 #include "Pokemon/builtInPokemonID.h"
 #include "Pokemon/pokemon.h"
-#include "Pokemon/pokemonMeta.h"
 #include "Registry/effectRegistry.h"
 #include "Registry/pokemonRegistry.h"
 #include "Registry/registryProvider.h"
@@ -50,17 +49,17 @@
 
 /*! @brief The entry point for the program
 	@since 0.1.0
-	@version 0.12.53
+	@version 0.12.58
 	@author Matthew Moore
 	@return int The status code of the program
 */
 int main()
 {
 	using PocketCore::Ability::BuiltinAbilityID;
-	using PocketCore::Ability::NO_ABILITY_ID;
 	using PocketCore::Ability::toAbilityID;
 	using PocketCore::Battle::BattleAction;
 	using PocketCore::Battle::BattleEngine;
+	using PocketCore::Battle::BattleRandomSources;
 	using PocketCore::Battle::BattleTarget;
 	using PocketCore::Battle::MoveAction;
 	using PocketCore::Configuration::AbilityRegistryConfiguration;
@@ -80,7 +79,6 @@ int main()
 	using PocketCore::Configuration::WeatherRegistryConfiguration;
 	using PocketCore::Effect::Side;
 	using PocketCore::Item::BuiltinItemID;
-	using PocketCore::Item::NO_ITEM_ID;
 	using PocketCore::Item::toItemID;
 	using PocketCore::Learnset::BuiltinLearnsetID;
 	using PocketCore::Learnset::toLearnsetID;
@@ -93,6 +91,7 @@ int main()
 	using PocketCore::Pokemon::PokemonGender;
 	using PocketCore::Pokemon::toPokemonID;
 	using PocketCore::Registry::Effect::EffectRegistry;
+	using PocketCore::Registry::Pokemon::PokemonInstantiationDependencies;
 	using PocketCore::Registry::Pokemon::PokemonInstantiationError;
 	using PocketCore::Registry::RegistryProvider;
 	using PocketCore::Ruleset::GEN9_BASE_GAME;
@@ -139,77 +138,42 @@ int main()
 		.mEggGroupRegistry = &eggGroupRegistryConfig->getRuntimeRegistry(),
 	};
 	const EffectRegistry &effectRegistry{effectRegistryConfig->getRuntimeRegistry()};
-
-	Pokemon pokemonA{
-		{
-			.mName = "Blastoise",
-			.mBaseStats = {
-				.mMaxHealth = 100U,
-				.mAttack = 100U,
-				.mDefense = 100U,
-				.mSpAttack = 100U,
-				.mSpDefense = 100U,
-				.mSpeed = 90U,
-			},
-			.mTypeIDs = {toTypeID(BuiltinTypeID::Water)},
-			.mPokemonID = toPokemonID(BuiltinPokemonID::Blastoise),
-			.mLearnsetID = toLearnsetID(BuiltinLearnsetID::BlastoiseLearnset),
-		},
-		{
-    		{
-                {
-        		    .mMoveID = toMoveID(BuiltinMoveID::Pound),
-                    .mPPMaxAmount = 35,
-                    .mPPDefaultAmount = 35,
-        		},
-            },
-		},
-		50U,
-		{{{.mAbilityID = toAbilityID(BuiltinAbilityID::Drizzle)}}},
-		{toItemID(BuiltinItemID::CheriBerry)},
-		{toNatureID(BuiltinNatureID::Hardy)},
-		*registryProvider.mNatureRegistry,
-		{},
-		{},
-		PokemonGender::Male,
+	const BattleRandomSources randomSources{};
+	const PokemonInstantiationDependencies instantiateDependencies{
+		.mAbilityRegistry = registryProvider.mAbilityRegistry,
+		.mMoveRegistry = registryProvider.mMoveRegistry,
+		.mItemRegistry = registryProvider.mItemRegistry,
+		.mNatureRegistry = registryProvider.mNatureRegistry,
+		.mLearnsetRegistry = registryProvider.mLearnsetRegistry,
+		.mLocationRegistry = registryProvider.mLocationRegistry,
 	};
 
-	Pokemon pokemonB{
-    	{
-    		.mName = "Charizard",
-    		.mBaseStats = 	{
-    			.mMaxHealth = 100U,
-    			.mAttack = 100U,
-    			.mDefense = 100U,
-    			.mSpAttack = 100U,
-    			.mSpDefense = 100U,
-    			.mSpeed = 80U,
-    		},
-    		.mTypeIDs = {toTypeID(BuiltinTypeID::Fire), toTypeID(BuiltinTypeID::Flying)},
-    		.mPokemonID = 	toPokemonID(BuiltinPokemonID::Charizard),
-    		.mLearnsetID = toLearnsetID(BuiltinLearnsetID::CharizardLearnset),
-    	},
-        {
-       		{
-                {
-           		    .mMoveID = toMoveID(BuiltinMoveID::Pound),
-                    .mPPMaxAmount = 35,
-                    .mPPDefaultAmount = 35,
-           		},
-            },
-		},
-		50U,
-		{{{.mAbilityID = toAbilityID(BuiltinAbilityID::Stench)}}},
-		{toItemID(BuiltinItemID::ChestoBerry)},
-		{toNatureID(BuiltinNatureID::Hardy)},
-		*registryProvider.mNatureRegistry,
-		{},
-		{},
-		PokemonGender::Female,
+	const std::expected<Pokemon, PokemonInstantiationError> blastoiseResult{
+		registryProvider.mPokemonRegistry->instantiate({.mLevel = 50, .mPokemonID = toPokemonID(BuiltinPokemonID::Blastoise)},
+													   instantiateDependencies, randomSources),
 	};
 
-	const std::array<Pokemon *, 1> partyA{&pokemonA};
-	const std::array<Pokemon *, 1> partyB{&pokemonB};
+	if (!blastoiseResult.has_value())
+	{
+		return EXIT_FAILURE;
+	}
+
+	Pokemon blastoise{*blastoiseResult};
+
+	const std::expected<Pokemon, PokemonInstantiationError> charizardResult{
+		registryProvider.mPokemonRegistry->instantiate({.mLevel = 50, .mPokemonID = toPokemonID(BuiltinPokemonID::Charizard)},
+													   instantiateDependencies, randomSources),
+	};
+
+	if (!charizardResult.has_value())
+	{
+		return EXIT_FAILURE;
+	}
+
+	Pokemon charizard{*charizardResult};
+
+	const std::array<Pokemon *, 1> partyA{&blastoise};
+	const std::array<Pokemon *, 1> partyB{&charizard};
 	BattleEngine engine{registryProvider, effectRegistry};
 	RulesetPolicy ruleset{GEN9_BASE_GAME};
 

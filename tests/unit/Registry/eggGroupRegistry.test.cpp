@@ -1,8 +1,8 @@
 /*! @file eggGroupRegistry.test.cpp
 	@brief C++ file for running tests for the EggGroupRegistry.
-	@date 10/28/2026
+	@date 11/30/2026
 	@since 0.12.53
-	@version 0.12.53
+	@version 0.12.58
 	@author Matthew Moore
 */
 
@@ -45,7 +45,7 @@ using PocketCore::EggGroup::EGG_GROUP_NAME_WATER2;
 using PocketCore::EggGroup::EGG_GROUP_NAME_WATER3;
 using PocketCore::EggGroup::EggGroupID;
 using PocketCore::EggGroup::EggGroupMeta;
-using PocketCore::EggGroup::NO_EGG_GROUP_ID;
+using PocketCore::EggGroup::EMPTY_EGG_GROUP_ID;
 using PocketCore::EggGroup::toEggGroupID;
 using PocketCore::Registry::EggGroup::EggGroupRegistry;
 using PocketCore::Validation::Registry::RegistryError;
@@ -260,7 +260,7 @@ SCENARIO("EggGroupRegistry")
 				.mEggGroupID = toEggGroupID(BuiltinEggGroupID::None),
 			};
 
-			CHECK((expected == *registry.getEggGroupMetadata(NO_EGG_GROUP_ID)));
+			CHECK((expected == *registry.getEggGroupMetadata(EMPTY_EGG_GROUP_ID)));
 		}
 	}
 
@@ -355,7 +355,7 @@ SCENARIO("EggGroupRegistry")
 
 		THEN("the internal array index is retrieved by valid EggGroup ID")
 		{
-			std::optional<ub> eggGroupIndex{registry.findIndexByEggGroupID(NO_EGG_GROUP_ID)};
+			std::optional<ub> eggGroupIndex{registry.findIndexByEggGroupID(EMPTY_EGG_GROUP_ID)};
 
 			REQUIRE(eggGroupIndex.has_value());
 			// NOLINTNEXTLINE(bugprone-unchecked-optional-access)
@@ -387,7 +387,7 @@ SCENARIO("EggGroupRegistry")
 
 			THEN("a known eggGroup ID has an entry")
 			{
-				CHECK(registry.hasEggGroup(NO_EGG_GROUP_ID));
+				CHECK(registry.hasEggGroup(EMPTY_EGG_GROUP_ID));
 			}
 		}
 	}

@@ -1,8 +1,8 @@
 /*! @file pokemon.testHelper.h
 	@brief Test helper for dealing with Pokemon concepts.
-	@date 11/20/2026
+	@date 11/30/2026
 	@since 0.12.13
-	@version 0.12.56
+	@version 0.12.58
 	@author Matthew Moore
 */
 
@@ -13,12 +13,13 @@
 #include "Configuration/constants.h"
 #include "Core/typedefs.h"
 #include "EggGroup/builtInEggGroupID.h"
-#include "Item/itemID.h"
-#include "Learnset/learnsetID.h"
+#include "Item/builtInItemID.h"
+#include "Learnset/builtInLearnsetID.h"
 #include "Move/builtInMoveID.h"
 #include "Move/moveID.h"
 #include "Move/moveMeta.h"
 #include "Nature/natureID.h"
+#include "Pokemon/builtInPokemonID.h"
 #include "Pokemon/constants.h"
 #include "Pokemon/pokemon.h"
 #include "Pokemon/pokemonID.h"
@@ -31,7 +32,6 @@
 namespace PocketCore::Testing
 {
 	using PocketCore::Ability::AbilityID;
-	using PocketCore::Ability::NO_ABILITY_ID;
 	using PocketCore::Configuration::MAX_ABILITIES_PER_POKEMON;
 	using PocketCore::Configuration::MAX_ITEMS_PER_POKEMON;
 	using PocketCore::Configuration::MAX_MOVES_PER_POKEMON;
@@ -42,17 +42,17 @@ namespace PocketCore::Testing
 	using PocketCore::Configuration::NATURE_STAT_BASE_MULTIPLIER;
 	using PocketCore::Core::ub;
 	using PocketCore::Core::us;
-	using PocketCore::EggGroup::NO_EGG_GROUP_ID;
+	using PocketCore::EggGroup::EMPTY_EGG_GROUP_ID;
+	using PocketCore::Item::EMPTY_ITEM_ID;
 	using PocketCore::Item::ItemID;
-	using PocketCore::Item::NO_ITEM_ID;
+	using PocketCore::Learnset::EMPTY_LEARNSET_ID;
 	using PocketCore::Learnset::LearnsetID;
-	using PocketCore::Learnset::NO_LEARNSET_ID;
+	using PocketCore::Move::EMPTY_MOVE_ID;
 	using PocketCore::Move::MoveID;
 	using PocketCore::Move::MoveMeta;
-	using PocketCore::Move::NO_MOVE_ID;
+	using PocketCore::Nature::EMPTY_NATURE_ID;
 	using PocketCore::Nature::NatureID;
-	using PocketCore::Nature::NO_NATURE_ID;
-	using PocketCore::Pokemon::NO_POKEMON_ID;
+	using PocketCore::Pokemon::EMPTY_POKEMON_ID;
 	using PocketCore::Pokemon::Pokemon;
 	using PocketCore::Pokemon::POKEMON_NAME_BULBASAUR;
 	using PocketCore::Pokemon::POKEMON_STAT_COUNT;
@@ -62,9 +62,8 @@ namespace PocketCore::Testing
 	using PocketCore::Pokemon::PokemonMeta;
 	using PocketCore::Pokemon::PokemonStats;
 	using PocketCore::Registry::Nature::NatureRegistry;
-	using PocketCore::Status::NO_STATUS_ID;
+	using PocketCore::Status::EMPTY_STATUS_ID;
 	using PocketCore::Status::StatusID;
-	using PocketCore::Type::NO_TYPE_ID;
 	using PocketCore::Type::TypeID;
 
 	struct PokemonTestData
@@ -75,22 +74,22 @@ namespace PocketCore::Testing
 			PokemonMeta mMetadata{
 				.mName = std::string(POKEMON_NAME_BULBASAUR),
 				.mBaseStats = {},
-				.mEggGroupIDs = {NO_EGG_GROUP_ID},
-				.mPokemonID = NO_POKEMON_ID,
-				.mLearnsetID = NO_LEARNSET_ID,
+				.mEggGroupIDs = {EMPTY_EGG_GROUP_ID},
+				.mPokemonID = EMPTY_POKEMON_ID,
+				.mLearnsetID = EMPTY_LEARNSET_ID,
 			};
 
 			std::array<MoveMeta, MAX_MOVES_PER_POKEMON> mMoveMetas{
 				{
 					{
-						.mMoveID = NO_MOVE_ID,
+						.mMoveID = EMPTY_MOVE_ID,
 						.mPPMaxAmount = 0,
 						.mPPDefaultAmount = 0,
 					},
 				},
 			};
 
-			std::array<StatusID, MAX_NON_VOLATILE_STATUSES_PER_POKEMON> mNonVolatileStatusIDs{NO_STATUS_ID};
+			std::array<StatusID, MAX_NON_VOLATILE_STATUSES_PER_POKEMON> mNonVolatileStatusIDs{EMPTY_STATUS_ID};
 
 			std::array<us, POKEMON_STAT_COUNT> mPokemonIVs{
 				MIN_IV_STAT_VALUE, MIN_IV_STAT_VALUE, MIN_IV_STAT_VALUE,
@@ -100,8 +99,8 @@ namespace PocketCore::Testing
 			std::array<us, POKEMON_STAT_COUNT> mPokemonEVs{};
 
 			std::array<PokemonAbilityEntry, MAX_ABILITIES_PER_POKEMON> mAbilityEntries{};
-			std::array<ItemID, MAX_ITEMS_PER_POKEMON> mItemIDs{NO_ITEM_ID};
-			std::array<NatureID, MAX_NATURES_PER_POKEMON> mNatureIDs{NO_NATURE_ID};
+			std::array<ItemID, MAX_ITEMS_PER_POKEMON> mItemIDs{EMPTY_ITEM_ID};
+			std::array<NatureID, MAX_NATURES_PER_POKEMON> mNatureIDs{EMPTY_NATURE_ID};
 
 			us mHealth{0};
 

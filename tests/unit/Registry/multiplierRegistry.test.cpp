@@ -1,8 +1,8 @@
 /*! @file multiplierRegistry.test.cpp
 	@brief C++ file for running tests for the MultiplierRegistry.
-	@date 10/28/2026
+	@date 11/30/2026
 	@since 0.12.20
-	@version 0.12.53
+	@version 0.12.58
 	@author Matthew Moore
 */
 
@@ -29,6 +29,7 @@
 using PocketCore::Configuration::MultiplierRegistryConfiguration;
 using PocketCore::Core::ub;
 using PocketCore::Multiplier::BuiltinMultiplierID;
+using PocketCore::Multiplier::EMPTY_MULTIPLIER_ID;
 using PocketCore::Multiplier::MULTIPLIER_NAME_ABILITY;
 using PocketCore::Multiplier::MULTIPLIER_NAME_BURN;
 using PocketCore::Multiplier::MULTIPLIER_NAME_CRITICAL;
@@ -43,7 +44,6 @@ using PocketCore::Multiplier::MULTIPLIER_NAME_WEATHER;
 using PocketCore::Multiplier::MultiplierApplicationPolicy;
 using PocketCore::Multiplier::MultiplierID;
 using PocketCore::Multiplier::MultiplierMeta;
-using PocketCore::Multiplier::NO_MULTIPLIER_ID;
 using PocketCore::Multiplier::toMultiplierID;
 using PocketCore::Registry::Multiplier::MultiplierRegistry;
 using PocketCore::Validation::Registry::RegistryError;
@@ -203,7 +203,7 @@ SCENARIO("MultiplierRegistry")
 				.mMultiplierID = toMultiplierID(BuiltinMultiplierID::None),
 			};
 
-			CHECK((expected == *registry.getMultiplierMetadata(NO_MULTIPLIER_ID)));
+			CHECK((expected == *registry.getMultiplierMetadata(EMPTY_MULTIPLIER_ID)));
 		}
 	}
 
@@ -298,7 +298,7 @@ SCENARIO("MultiplierRegistry")
 
 		THEN("the internal array index is retrieved by valid Multiplier ID")
 		{
-			std::optional<ub> multiplierIndex{registry.findIndexByMultiplierID(NO_MULTIPLIER_ID)};
+			std::optional<ub> multiplierIndex{registry.findIndexByMultiplierID(EMPTY_MULTIPLIER_ID)};
 
 			REQUIRE(multiplierIndex.has_value());
 			// NOLINTNEXTLINE(bugprone-unchecked-optional-access)
@@ -330,7 +330,7 @@ SCENARIO("MultiplierRegistry")
 
 			THEN("a known multiplier ID has an entry")
 			{
-				CHECK(registry.hasMultiplier(NO_MULTIPLIER_ID));
+				CHECK(registry.hasMultiplier(EMPTY_MULTIPLIER_ID));
 			}
 		}
 	}

@@ -1,8 +1,8 @@
 /*! @file statusRegistry.test.cpp
 	@brief C++ file for running tests for the StatusRegistry.
-	@date 10/28/2026
+	@date 11/30/2026
 	@since 0.12.20
-	@version 0.12.53
+	@version 0.12.58
 	@author Matthew Moore
 */
 
@@ -32,7 +32,7 @@ using PocketCore::Core::ub;
 using PocketCore::Interaction::InteractionAction;
 using PocketCore::Registry::Status::StatusRegistry;
 using PocketCore::Status::BuiltinStatusID;
-using PocketCore::Status::NO_STATUS_ID;
+using PocketCore::Status::EMPTY_STATUS_ID;
 using PocketCore::Status::STATUS_NAME_AQUA_RING;
 using PocketCore::Status::STATUS_NAME_AUTOTOMIZE;
 using PocketCore::Status::STATUS_NAME_BURN;
@@ -194,7 +194,7 @@ SCENARIO("StatusRegistry")
 				.mStatusID = toStatusID(BuiltinStatusID::None),
 			};
 
-			CHECK((expected == *registry.getStatusMetadata(NO_STATUS_ID)));
+			CHECK((expected == *registry.getStatusMetadata(EMPTY_STATUS_ID)));
 		}
 	}
 
@@ -289,7 +289,7 @@ SCENARIO("StatusRegistry")
 
 		THEN("the internal array index is retrieved by valid Status ID")
 		{
-			std::optional<ub> statusIndex{registry.findIndexByStatusID(NO_STATUS_ID)};
+			std::optional<ub> statusIndex{registry.findIndexByStatusID(EMPTY_STATUS_ID)};
 
 			REQUIRE(statusIndex.has_value());
 			// NOLINTNEXTLINE(bugprone-unchecked-optional-access)
@@ -321,7 +321,7 @@ SCENARIO("StatusRegistry")
 
 			THEN("a known status ID has an entry")
 			{
-				CHECK(registry.hasStatus(NO_STATUS_ID));
+				CHECK(registry.hasStatus(EMPTY_STATUS_ID));
 			}
 		}
 	}

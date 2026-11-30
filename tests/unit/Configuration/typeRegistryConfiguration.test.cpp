@@ -1,8 +1,8 @@
 /*! @file typeRegistryConfiguration.test.cpp
 	@brief C++ file for running tests for the TypeRegistryConfiguration.
-	@date 11/03/2026
+	@date 11/30/2026
 	@since 0.2.19
-	@version 0.12.53
+	@version 0.12.58
 	@author Matthew Moore
 */
 
@@ -45,8 +45,8 @@ using PocketCore::Core::us;
 using PocketCore::Registry::Type::TypeRegistry;
 using PocketCore::Testing::ensureLoggerInitialized;
 using PocketCore::Type::BuiltinTypeID;
+using PocketCore::Type::EMPTY_TYPE_ID;
 using PocketCore::Type::FIRE_TYPE_MATCHUP;
-using PocketCore::Type::NO_TYPE_ID;
 using PocketCore::Type::toTypeID;
 using PocketCore::Type::TYPE_NAME_BUG;
 using PocketCore::Type::TYPE_NAME_FIRE;
@@ -101,7 +101,7 @@ SCENARIO("TypeRegistryConfiguration")
 				.mTypeID = toTypeID(BuiltinTypeID::None),
 			};
 
-			CHECK((expected == *config.getTypeMetadata(NO_TYPE_ID)));
+			CHECK((expected == *config.getTypeMetadata(EMPTY_TYPE_ID)));
 		}
 	}
 
@@ -556,7 +556,7 @@ SCENARIO("TypeRegistryConfiguration")
 
 			THEN("a known type ID has an entry")
 			{
-				CHECK(config.hasType(NO_TYPE_ID));
+				CHECK(config.hasType(EMPTY_TYPE_ID));
 			}
 		}
 	}
@@ -596,7 +596,7 @@ SCENARIO("TypeRegistryConfiguration")
 		{
 			bool cycledEveryID{true};
 
-			while (cycledEveryID && config.getRuntimeRegistry().getNextTypeID() != NO_TYPE_ID.getValue())
+			while (cycledEveryID && config.getRuntimeRegistry().getNextTypeID() != EMPTY_TYPE_ID.getValue())
 			{
 				const std::expected<TypeID, RegistryError> added{config.addType(TypeDefinition{.mName = "Recycled"})};
 				cycledEveryID = added.has_value() && config.removeType(added.value()).has_value();
@@ -1185,7 +1185,7 @@ SCENARIO("TypeRegistryConfiguration")
 				CHECK(config.getRegisteredTypes().empty());
 				CHECK_FALSE(config.hasType(TYPE_NAME_NONE));
 				CHECK_FALSE(config.hasType(added.value()));
-				CHECK((config.getTypeMetadata(NO_TYPE_ID) == nullptr));
+				CHECK((config.getTypeMetadata(EMPTY_TYPE_ID) == nullptr));
 			}
 
 			THEN("subsequent additions do not reuse stable IDs")

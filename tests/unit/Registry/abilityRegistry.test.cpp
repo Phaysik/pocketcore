@@ -1,8 +1,8 @@
 /*! @file abilityRegistry.test.cpp
 	@brief C++ file for running tests for the AbilityRegistry.
-	@date 11/16/2026
+	@date 11/30/2026
 	@since 0.4.0
-	@version 0.12.56
+	@version 0.12.58
 	@author Matthew Moore
 */
 
@@ -31,7 +31,7 @@ using PocketCore::Ability::ABILITY_NAME_NONE;
 using PocketCore::Ability::AbilityID;
 using PocketCore::Ability::AbilityMeta;
 using PocketCore::Ability::BuiltinAbilityID;
-using PocketCore::Ability::NO_ABILITY_ID;
+using PocketCore::Ability::EMPTY_ABILITY_ID;
 using PocketCore::Ability::toAbilityID;
 using PocketCore::Battle::BattleEventID;
 using PocketCore::Battle::BattleEventRole;
@@ -343,7 +343,7 @@ SCENARIO("AbilityRegistry")
 				.mAbilityID = toAbilityID(BuiltinAbilityID::None),
 			};
 
-			CHECK((expected == *registry.getAbilityMetadata(NO_ABILITY_ID)));
+			CHECK((expected == *registry.getAbilityMetadata(EMPTY_ABILITY_ID)));
 		}
 	}
 
@@ -439,7 +439,7 @@ SCENARIO("AbilityRegistry")
 
 		THEN("the internal array index is retrieved by valid Ability ID")
 		{
-			std::optional<ub> abilityIndex{registry.findIndexByAbilityID(NO_ABILITY_ID)};
+			std::optional<ub> abilityIndex{registry.findIndexByAbilityID(EMPTY_ABILITY_ID)};
 
 			REQUIRE(abilityIndex.has_value());
 			// NOLINTNEXTLINE(bugprone-unchecked-optional-access)
@@ -471,7 +471,7 @@ SCENARIO("AbilityRegistry")
 
 			THEN("a known ability ID has an entry")
 			{
-				CHECK(registry.hasAbility(NO_ABILITY_ID));
+				CHECK(registry.hasAbility(EMPTY_ABILITY_ID));
 			}
 		}
 	}

@@ -1,8 +1,8 @@
 /*! @file setPsychicTerrain.cpp
 	@brief Contains the set psychic terrain effect handler implementation
-	@date 10/19/2026
+	@date 11/30/2026
 	@since 0.12.43
-	@version 0.12.51
+	@version 0.12.58
 	@author Matthew Moore
 */
 
@@ -22,7 +22,6 @@
 #include "Interaction/interactionHelpers.h"
 #include "Registry/registryProvider.h"
 #include "Terrain/builtInTerrainID.h"
-#include "Terrain/terrainID.h"
 #include "Terrain/terrainMeta.h"
 
 namespace PocketCore::Effect
@@ -32,16 +31,16 @@ namespace PocketCore::Effect
 	using PocketCore::Interaction::applyInteractions;
 	using PocketCore::Interaction::InteractionApplicationError;
 	using PocketCore::Registry::RegistryProvider;
-	using Terrain::BuiltinTerrainID;
-	using Terrain::NO_TERRAIN_ID;
-	using Terrain::TerrainMeta;
-	using Terrain::toTerrainID;
+	using PocketCore::Terrain::BuiltinTerrainID;
+	using PocketCore::Terrain::EMPTY_TERRAIN_ID;
+	using PocketCore::Terrain::TerrainMeta;
+	using PocketCore::Terrain::toTerrainID;
 
 	void SetPsychicTerrainHandler::apply(BattleState &state, ATTR_MAYBE_UNUSED EffectContext &context, const RegistryProvider &provider,
 										 ATTR_MAYBE_UNUSED const BattleRandomSources &randomSources) const
 	{
 		const std::expected<void, InteractionApplicationError> result{
-			applyInteractions(toTerrainID(BuiltinTerrainID::Psychic), NO_TERRAIN_ID, *provider.mTerrainRegistry, state.mTerrainIDs,
+			applyInteractions(toTerrainID(BuiltinTerrainID::Psychic), EMPTY_TERRAIN_ID, *provider.mTerrainRegistry, state.mTerrainIDs,
 							  &TerrainMeta::mTerrainInteractions, state.mRuleset.mMaxTerrains, state.mRuleset.mReplaceTerrainWhenFull),
 		};
 

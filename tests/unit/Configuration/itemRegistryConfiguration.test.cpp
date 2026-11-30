@@ -1,8 +1,8 @@
 /*! @file itemRegistryConfiguration.test.cpp
 	@brief C++ file for running tests for the ItemRegistryConfiguration.
-	@date 11/03/2026
+	@date 11/30/2026
 	@since 0.5.0
-	@version 0.12.53
+	@version 0.12.58
 	@author Matthew Moore
 */
 
@@ -44,11 +44,11 @@ using PocketCore::Effect::BuiltinEffectID;
 using PocketCore::Effect::EffectTrigger;
 using PocketCore::Effect::toEffectID;
 using PocketCore::Item::BuiltinItemID;
+using PocketCore::Item::EMPTY_ITEM_ID;
 using PocketCore::Item::ITEM_NAME_CHERI_BERRY;
 using PocketCore::Item::ITEM_NAME_NONE;
 using PocketCore::Item::ItemID;
 using PocketCore::Item::ItemMeta;
-using PocketCore::Item::NO_ITEM_ID;
 using PocketCore::Item::toItemID;
 using PocketCore::Registry::Item::ItemRegistry;
 using PocketCore::Testing::ensureLoggerInitialized;
@@ -97,7 +97,7 @@ SCENARIO("ItemRegistryConfiguration")
 				.mItemID = toItemID(BuiltinItemID::None),
 			};
 
-			CHECK((expected == *config.getItemMetadata(NO_ITEM_ID)));
+			CHECK((expected == *config.getItemMetadata(EMPTY_ITEM_ID)));
 		}
 	}
 
@@ -169,7 +169,7 @@ SCENARIO("ItemRegistryConfiguration")
 
 			THEN("a known item ID has an entry")
 			{
-				CHECK(config.hasItem(NO_ITEM_ID));
+				CHECK(config.hasItem(EMPTY_ITEM_ID));
 			}
 		}
 	}
@@ -676,7 +676,7 @@ SCENARIO("ItemRegistryConfiguration")
 				CHECK(config.getRegisteredItems().empty());
 				CHECK_FALSE(config.hasItem(ITEM_NAME_NONE));
 				CHECK_FALSE(config.hasItem(added.value()));
-				CHECK((config.getItemMetadata(NO_ITEM_ID) == nullptr));
+				CHECK((config.getItemMetadata(EMPTY_ITEM_ID) == nullptr));
 			}
 
 			THEN("subsequent additions do not reuse stable IDs")

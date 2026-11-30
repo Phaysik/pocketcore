@@ -4,6 +4,19 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/2.0.0/), and this project adheres to _vX.Y.Z_ versioning where _X_ represents an _edition_, _Y_ represents an _update_, and _Z_ represents an _addendum_.
 
+## [0.12.58] - 2026-11-30
+
+### Added
+
+- Added Doxygen for `getValidPokemonAbilities()`, `getValidPokemonItems()`, `getValidPokemonIVs()`, `getValidPokemonEVs()`, `getAbilitiesFromAbilityPool()`, `getEggAbilities()`, and `getItemsFromItemPool()`, covering source precedence, duplicate compaction, randomness, error results, destination effects, and complexity.
+
+### Changed
+
+- Renamed every `NO_*_ID` sentinel to `EMPTY_*_ID`: ability, effect, egg group, item, learnset, location, move, multiplier, nature, Pokemon, status, terrain, and type. Test-case names and fixtures were updated to match.
+- Moved the ability, effect, item, learnset, location, multiplier, nature, Pokemon, status, terrain, and type sentinels from their `*ID.h` headers into the matching `builtIn*ID.h` headers, alongside the existing move and egg-group sentinels. Each is now defined from its catalog's `None` entry instead of value-initialization; the values are unchanged. Include `builtIn*ID.h` to use a sentinel.
+- Changed the example battle in `main.cpp` to create Blastoise and Charizard through `PokemonRegistry::instantiate()` at level 50 with default random sources, instead of hand-built metadata, moves, abilities, items, and natures. It exits with `EXIT_FAILURE` if instantiation fails.
+- Changed the terrain-setter handlers to use fully qualified `PocketCore::Terrain` using-declarations and removed unused includes from the terrain handlers, `pokemonEncounter.h`, `locationMeta.h`, and `pokemonMeta.h`.
+
 ## [0.12.57] - 2026-11-30
 
 ### Added
@@ -2440,7 +2453,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/2.0.0/),
 - Added Doxygen and Sphinx project documentation, including setup guidance and Make/dependency reference tables.
 - Added Google Test coverage for concepts, TypeRegistry, timer, contiguous sequence, logger, floating-point utilities, and overflow protection.
 
-[0.12.57]: https://github.com/Phaysik/pocketcore/commit/
+[0.12.58]: https://github.com/Phaysik/pocketcore/commit/
+[0.12.57]: https://github.com/Phaysik/pocketcore/commit/b114b7071e7cee86b64829cc37f855e283f3bd5a
 [0.12.56]: https://github.com/Phaysik/pocketcore/commit/c0dded35081c58d8596358bca4c964a683e92e01
 [0.12.55]: https://github.com/Phaysik/pocketcore/commit/0cd5b55394f1f1f59847edeb469eeea53abe4627
 [0.12.54]: https://github.com/Phaysik/pocketcore/commit/c4fc10ddfe5a961678ea4aebdc58440787ee966a

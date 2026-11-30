@@ -2,7 +2,7 @@
 	@brief C++ file for running tests for the Pokemon helper functions.
 	@date 11/30/2026
 	@since 0.12.28
-	@version 0.12.57
+	@version 0.12.58
 	@author Matthew Moore
 */
 
@@ -63,7 +63,7 @@
 using PocketCore::Ability::AbilityClassification;
 using PocketCore::Ability::AbilityID;
 using PocketCore::Ability::BuiltinAbilityID;
-using PocketCore::Ability::NO_ABILITY_ID;
+using PocketCore::Ability::EMPTY_ABILITY_ID;
 using PocketCore::Ability::toAbilityID;
 using PocketCore::Battle::BattleRandomSources;
 using PocketCore::Configuration::AbilityRegistryConfiguration;
@@ -79,20 +79,20 @@ using PocketCore::Core::us;
 using PocketCore::EggGroup::BuiltinEggGroupID;
 using PocketCore::EggGroup::toEggGroupID;
 using PocketCore::Item::BuiltinItemID;
+using PocketCore::Item::EMPTY_ITEM_ID;
 using PocketCore::Item::ItemID;
-using PocketCore::Item::NO_ITEM_ID;
 using PocketCore::Item::toItemID;
 using PocketCore::Learnset::AcquisitionMethod;
 using PocketCore::Learnset::LearnsetMeta;
 using PocketCore::Learnset::MoveLearnEntry;
 using PocketCore::Move::BuiltinMoveID;
+using PocketCore::Move::EMPTY_MOVE_ID;
 using PocketCore::Move::MoveID;
-using PocketCore::Move::NO_MOVE_ID;
 using PocketCore::Move::toMoveID;
 using PocketCore::Nature::BuiltinNatureID;
+using PocketCore::Nature::EMPTY_NATURE_ID;
 using PocketCore::Nature::NatureID;
 using PocketCore::Nature::NatureMeta;
-using PocketCore::Nature::NO_NATURE_ID;
 using PocketCore::Nature::toNatureID;
 using PocketCore::Pokemon::fillWithValidMoves;
 using PocketCore::Pokemon::getAbilitiesFromAbilityPool;
@@ -193,9 +193,9 @@ SCENARIO("Pokemon free function")
 				}
 			}
 
-			WHEN("calling with NO_NATURE_ID")
+			WHEN("calling with EMPTY_NATURE_ID")
 			{
-				std::array<NatureID, MAX_NATURES_PER_POKEMON> natureIDs{NO_NATURE_ID};
+				std::array<NatureID, MAX_NATURES_PER_POKEMON> natureIDs{EMPTY_NATURE_ID};
 
 				std::expected<void, NatureError> result{
 					getValidPokemonNatures(natureIDs, validNatureIDs, natureRegistry, randomSources, encounterData),
@@ -220,7 +220,7 @@ SCENARIO("Pokemon free function")
 				{
 					REQUIRE_FALSE(result.has_value());
 					CHECK((result.error() == NatureError::MISSING_NATURE_METADATA));
-					CHECK((validNatureIDs.at(0) == NO_NATURE_ID));
+					CHECK((validNatureIDs.at(0) == EMPTY_NATURE_ID));
 				}
 			}
 		}
@@ -262,9 +262,9 @@ SCENARIO("Pokemon free function")
 				}
 			}
 
-			WHEN("calling with NO_NATURE_ID")
+			WHEN("calling with EMPTY_NATURE_ID")
 			{
-				std::array<NatureID, MAX_NATURES_PER_POKEMON> natureIDs{NO_NATURE_ID};
+				std::array<NatureID, MAX_NATURES_PER_POKEMON> natureIDs{EMPTY_NATURE_ID};
 				encounterData.mNatureIDs = natureIDs;
 
 				std::expected<void, NatureError> result{
@@ -291,7 +291,7 @@ SCENARIO("Pokemon free function")
 				{
 					REQUIRE_FALSE(result.has_value());
 					CHECK((result.error() == NatureError::MISSING_NATURE_METADATA));
-					CHECK((validNatureIDs.at(0) == NO_NATURE_ID));
+					CHECK((validNatureIDs.at(0) == EMPTY_NATURE_ID));
 				}
 			}
 		}
@@ -339,7 +339,7 @@ SCENARIO("Pokemon free function")
 
 				REQUIRE(metadata != nullptr);
 
-				// Eligible natures are sorted by ID and exclude NO_NATURE_ID (0), so ID N maps to index N - 1.
+				// Eligible natures are sorted by ID and exclude EMPTY_NATURE_ID (0), so ID N maps to index N - 1.
 				const std::size_t nextID{static_cast<std::size_t>(metadata->mNatureID.getValue()) - 1};
 
 				CallableRandomSource<std::size_t, SequenceRandom<std::size_t>> indexSource{SequenceRandom<std::size_t>{1, nextID}};
@@ -427,9 +427,9 @@ SCENARIO("Pokemon free function")
 				}
 			}
 
-			WHEN("calling with NO_ABILITY_ID")
+			WHEN("calling with EMPTY_ABILITY_ID")
 			{
-				std::array<PokemonAbilityEntry, MAX_ABILITIES_PER_POKEMON> abilityEntries{{{.mAbilityID = NO_ABILITY_ID}}};
+				std::array<PokemonAbilityEntry, MAX_ABILITIES_PER_POKEMON> abilityEntries{{{.mAbilityID = EMPTY_ABILITY_ID}}};
 				std::array<PokemonAbilityEntry, MAX_ABILITY_POOL_PER_POKEMON> abilityPool{};
 
 				std::expected<void, AbilityError> result{
@@ -456,7 +456,7 @@ SCENARIO("Pokemon free function")
 
 				THEN("it successfully invalidates and returns an error")
 				{
-					PokemonAbilityEntry expected{.mAbilityID = NO_ABILITY_ID};
+					PokemonAbilityEntry expected{.mAbilityID = EMPTY_ABILITY_ID};
 
 					REQUIRE_FALSE(result.has_value());
 					CHECK((result.error() == AbilityError::MISSING_ABILITY_METADATA));
@@ -510,9 +510,9 @@ SCENARIO("Pokemon free function")
 				}
 			}
 
-			WHEN("calling with NO_ABILITY_ID")
+			WHEN("calling with EMPTY_ABILITY_ID")
 			{
-				std::array<PokemonAbilityEntry, MAX_ABILITIES_PER_POKEMON> abilityEntries{{{.mAbilityID = NO_ABILITY_ID}}};
+				std::array<PokemonAbilityEntry, MAX_ABILITIES_PER_POKEMON> abilityEntries{{{.mAbilityID = EMPTY_ABILITY_ID}}};
 				std::array<PokemonAbilityEntry, MAX_ABILITY_POOL_PER_POKEMON> abilityPool{};
 				encounterData.mAbilityEntries = abilityEntries;
 
@@ -541,7 +541,7 @@ SCENARIO("Pokemon free function")
 
 				THEN("it successfully invalidates and returns an error")
 				{
-					PokemonAbilityEntry expected{.mAbilityID = NO_ABILITY_ID};
+					PokemonAbilityEntry expected{.mAbilityID = EMPTY_ABILITY_ID};
 
 					REQUIRE_FALSE(result.has_value());
 					CHECK((result.error() == AbilityError::MISSING_ABILITY_METADATA));
@@ -667,7 +667,7 @@ SCENARIO("Pokemon free function")
 	{
 		std::array<PokemonAbilityEntry, MAX_ABILITIES_PER_POKEMON> validAbilityEntries{};
 		std::vector<PokemonAbilityEntry> abilityPool{
-			{.mAbilityID = NO_ABILITY_ID},
+			{.mAbilityID = EMPTY_ABILITY_ID},
 			{.mAbilityID = toAbilityID(BuiltinAbilityID::Blaze), .mClassification = AbilityClassification::Standard},
 			{.mAbilityID = toAbilityID(BuiltinAbilityID::Guts), .mClassification = AbilityClassification::Standard},
 			{.mAbilityID = toAbilityID(BuiltinAbilityID::SolarPower), .mClassification = AbilityClassification::Hidden},
@@ -845,7 +845,7 @@ SCENARIO("Pokemon free function")
 					{
 						REQUIRE(result.has_value());
 						CHECK(std::ranges::all_of(validAbilityEntries,
-												  [](const PokemonAbilityEntry &entry) { return entry.mAbilityID == NO_ABILITY_ID; }));
+												  [](const PokemonAbilityEntry &entry) { return entry.mAbilityID == EMPTY_ABILITY_ID; }));
 					}
 				}
 
@@ -926,7 +926,7 @@ SCENARIO("Pokemon free function")
 					{
 						REQUIRE(result.has_value());
 						CHECK(std::ranges::all_of(validAbilityEntries,
-												  [](const PokemonAbilityEntry &entry) { return entry.mAbilityID == NO_ABILITY_ID; }));
+												  [](const PokemonAbilityEntry &entry) { return entry.mAbilityID == EMPTY_ABILITY_ID; }));
 					}
 				}
 
@@ -1010,7 +1010,7 @@ SCENARIO("Pokemon free function")
 					{
 						REQUIRE(result.has_value());
 						CHECK(std::ranges::all_of(validAbilityEntries,
-												  [](const PokemonAbilityEntry &entry) { return entry.mAbilityID == NO_ABILITY_ID; }));
+												  [](const PokemonAbilityEntry &entry) { return entry.mAbilityID == EMPTY_ABILITY_ID; }));
 					}
 				}
 
@@ -1106,9 +1106,9 @@ SCENARIO("Pokemon free function")
 				}
 			}
 
-			WHEN("calling with NO_ITEM_ID")
+			WHEN("calling with EMPTY_ITEM_ID")
 			{
-				std::array<ItemID, MAX_ITEMS_PER_POKEMON> itemIDs{NO_ITEM_ID};
+				std::array<ItemID, MAX_ITEMS_PER_POKEMON> itemIDs{EMPTY_ITEM_ID};
 
 				std::expected<void, ItemError> result{
 					getValidPokemonItems(itemIDs, validItemIDs, itemPool, itemRegistry, randomSources, encounterData),
@@ -1133,7 +1133,7 @@ SCENARIO("Pokemon free function")
 				{
 					REQUIRE_FALSE(result.has_value());
 					CHECK((result.error() == ItemError::MISSING_ITEM_METADATA));
-					CHECK((validItemIDs.at(0) == NO_ITEM_ID));
+					CHECK((validItemIDs.at(0) == EMPTY_ITEM_ID));
 				}
 			}
 		}
@@ -1175,9 +1175,9 @@ SCENARIO("Pokemon free function")
 				}
 			}
 
-			WHEN("calling with NO_ITEM_ID")
+			WHEN("calling with EMPTY_ITEM_ID")
 			{
-				std::array<ItemID, MAX_ITEMS_PER_POKEMON> itemIDs{NO_ITEM_ID};
+				std::array<ItemID, MAX_ITEMS_PER_POKEMON> itemIDs{EMPTY_ITEM_ID};
 				encounterData.mItemIDs = itemIDs;
 
 				std::expected<void, ItemError> result{
@@ -1204,7 +1204,7 @@ SCENARIO("Pokemon free function")
 				{
 					REQUIRE_FALSE(result.has_value());
 					CHECK((result.error() == ItemError::MISSING_ITEM_METADATA));
-					CHECK((validItemIDs.at(0) == NO_ITEM_ID));
+					CHECK((validItemIDs.at(0) == EMPTY_ITEM_ID));
 				}
 			}
 		}
@@ -1269,7 +1269,7 @@ SCENARIO("Pokemon free function")
 		std::unique_ptr<ItemRegistryConfiguration> configRegistryStorage{std::make_unique<ItemRegistryConfiguration>()};
 		const ItemRegistry &itemRegistry{configRegistryStorage->getRuntimeRegistry()};
 		std::vector<PokemonItemEntry> itemPool{
-			{.mItemID = NO_ITEM_ID},
+			{.mItemID = EMPTY_ITEM_ID},
 			{.mItemID = toItemID(BuiltinItemID::AbilityCapsule), .mChance = 0.1},
 			{.mItemID = toItemID(BuiltinItemID::CheriBerry), .mChance = 0.5},
 			{.mItemID = toItemID(BuiltinItemID::ChestoBerry), .mChance = 0.7},
@@ -1315,7 +1315,7 @@ SCENARIO("Pokemon free function")
 			THEN("no items from item pool are added")
 			{
 				REQUIRE(result.has_value());
-				CHECK(std::ranges::all_of(validItemIDs, [](const ItemID itemID) { return itemID == NO_ITEM_ID; }));
+				CHECK(std::ranges::all_of(validItemIDs, [](const ItemID itemID) { return itemID == EMPTY_ITEM_ID; }));
 			}
 		}
 
@@ -1404,7 +1404,7 @@ SCENARIO("Pokemon free function")
 						getValidPokemonMoves(moveIDs, validMoveIDs, moveRegistry, meta, encounter, pokemonEncounterLevel),
 					};
 
-					THEN("it successfully validates, replaces the duplicate with NO_MOVE_ID, and sorts it to the back while preserving "
+					THEN("it successfully validates, replaces the duplicate with EMPTY_MOVE_ID, and sorts it to the back while preserving "
 						 "the "
 						 "other values in their order")
 					{
@@ -1412,7 +1412,7 @@ SCENARIO("Pokemon free function")
 							toMoveID(BuiltinMoveID::HydroSteam),
 							toMoveID(BuiltinMoveID::KarateChop),
 							toMoveID(BuiltinMoveID::Pound),
-							NO_MOVE_ID,
+							EMPTY_MOVE_ID,
 						};
 
 						REQUIRE(result.has_value());
@@ -1421,9 +1421,9 @@ SCENARIO("Pokemon free function")
 				}
 			}
 
-			WHEN("calling with NO_MOVE_ID")
+			WHEN("calling with EMPTY_MOVE_ID")
 			{
-				std::array<MoveID, MAX_MOVES_PER_POKEMON> moveIDs{NO_MOVE_ID};
+				std::array<MoveID, MAX_MOVES_PER_POKEMON> moveIDs{EMPTY_MOVE_ID};
 
 				std::expected<void, MoveError> result{
 					getValidPokemonMoves(moveIDs, validMoveIDs, moveRegistry, meta, encounter, pokemonEncounterLevel),
@@ -1448,7 +1448,7 @@ SCENARIO("Pokemon free function")
 				{
 					REQUIRE_FALSE(result.has_value());
 					CHECK((result.error() == MoveError::MISSING_MOVE_METADATA));
-					CHECK((validMoveIDs.at(0) == NO_MOVE_ID));
+					CHECK((validMoveIDs.at(0) == EMPTY_MOVE_ID));
 				}
 			}
 		}
@@ -1513,7 +1513,7 @@ SCENARIO("Pokemon free function")
 						getValidPokemonMoves({}, validMoveIDs, moveRegistry, meta, encounter, pokemonEncounterLevel),
 					};
 
-					THEN("it successfully validates, replaces the duplicate with NO_MOVE_ID, and sorts it to the back while preserving "
+					THEN("it successfully validates, replaces the duplicate with EMPTY_MOVE_ID, and sorts it to the back while preserving "
 						 "the "
 						 "other values in their order")
 					{
@@ -1521,7 +1521,7 @@ SCENARIO("Pokemon free function")
 							toMoveID(BuiltinMoveID::HydroSteam),
 							toMoveID(BuiltinMoveID::KarateChop),
 							toMoveID(BuiltinMoveID::Pound),
-							NO_MOVE_ID,
+							EMPTY_MOVE_ID,
 						};
 
 						REQUIRE(result.has_value());
@@ -1530,9 +1530,9 @@ SCENARIO("Pokemon free function")
 				}
 			}
 
-			WHEN("calling with NO_MOVE_ID")
+			WHEN("calling with EMPTY_MOVE_ID")
 			{
-				std::array<MoveID, MAX_MOVES_PER_POKEMON> moveIDs{NO_MOVE_ID};
+				std::array<MoveID, MAX_MOVES_PER_POKEMON> moveIDs{EMPTY_MOVE_ID};
 				encounter.mMoveIDs = moveIDs;
 
 				std::expected<void, MoveError> result{
@@ -1559,7 +1559,7 @@ SCENARIO("Pokemon free function")
 				{
 					REQUIRE_FALSE(result.has_value());
 					CHECK((result.error() == MoveError::MISSING_MOVE_METADATA));
-					CHECK((validMoveIDs.at(0) == NO_MOVE_ID));
+					CHECK((validMoveIDs.at(0) == EMPTY_MOVE_ID));
 				}
 			}
 		}
@@ -1592,7 +1592,7 @@ SCENARIO("Pokemon free function")
 						toMoveID(BuiltinMoveID::KarateChop),
 						toMoveID(BuiltinMoveID::Pound),
 						toMoveID(BuiltinMoveID::Facade),
-						NO_MOVE_ID,
+						EMPTY_MOVE_ID,
 					};
 
 					REQUIRE(result.has_value());
@@ -1623,10 +1623,10 @@ SCENARIO("Pokemon free function")
 				THEN("it leaves the move ID array empty and returns an error")
 				{
 					std::vector<MoveID> expected{
-						NO_MOVE_ID,
-						NO_MOVE_ID,
-						NO_MOVE_ID,
-						NO_MOVE_ID,
+						EMPTY_MOVE_ID,
+						EMPTY_MOVE_ID,
+						EMPTY_MOVE_ID,
+						EMPTY_MOVE_ID,
 					};
 
 					REQUIRE_FALSE(result.has_value());
@@ -1697,8 +1697,8 @@ SCENARIO("Pokemon free function")
 							std::vector<MoveID> expected{
 								toMoveID(BuiltinMoveID::Pound),
 								toMoveID(BuiltinMoveID::HydroSteam),
-								NO_MOVE_ID,
-								NO_MOVE_ID,
+								EMPTY_MOVE_ID,
+								EMPTY_MOVE_ID,
 							};
 
 							THEN("only the moves that meet the level requirement are assigned to the moveIDs")
@@ -1732,10 +1732,10 @@ SCENARIO("Pokemon free function")
 								toMoveID(BuiltinMoveID::Pound),
 								toMoveID(BuiltinMoveID::KarateChop),
 								toMoveID(BuiltinMoveID::Facade),
-								NO_MOVE_ID,
+								EMPTY_MOVE_ID,
 							};
 
-							THEN("all unique moves are assigned to moveIDs and duplicate moves are set to NO_MOVE_ID and moved to the "
+							THEN("all unique moves are assigned to moveIDs and duplicate moves are set to EMPTY_MOVE_ID and moved to the "
 								 "end")
 							{
 								REQUIRE(result.has_value());
@@ -1753,12 +1753,12 @@ SCENARIO("Pokemon free function")
 
 							std::vector<MoveID> expected{
 								toMoveID(BuiltinMoveID::Pound),
-								NO_MOVE_ID,
-								NO_MOVE_ID,
-								NO_MOVE_ID,
+								EMPTY_MOVE_ID,
+								EMPTY_MOVE_ID,
+								EMPTY_MOVE_ID,
 							};
 
-							THEN("the unique move is added and the duplicate is set to NO_MOVE_ID and moved to the end")
+							THEN("the unique move is added and the duplicate is set to EMPTY_MOVE_ID and moved to the end")
 							{
 								REQUIRE(result.has_value());
 								CHECK(std::ranges::equal(moveIDs, expected));
@@ -1796,7 +1796,7 @@ SCENARIO("Pokemon free function")
 								toMoveID(BuiltinMoveID::Pound),
 								toMoveID(BuiltinMoveID::KarateChop),
 								toMoveID(BuiltinMoveID::Facade),
-								NO_MOVE_ID,
+								EMPTY_MOVE_ID,
 							};
 
 							THEN("all the level up only moves are assigned to the moveIDs and the egg move is ignored")
@@ -1816,9 +1816,9 @@ SCENARIO("Pokemon free function")
 
 							std::vector<MoveID> expected{
 								toMoveID(BuiltinMoveID::Pound),
-								NO_MOVE_ID,
-								NO_MOVE_ID,
-								NO_MOVE_ID,
+								EMPTY_MOVE_ID,
+								EMPTY_MOVE_ID,
+								EMPTY_MOVE_ID,
 							};
 
 							THEN("the level up move is assigned to the moveIDs and the egg move is ignored")
@@ -1855,11 +1855,11 @@ SCENARIO("Pokemon free function")
 							std::vector<MoveID> expected{
 								toMoveID(BuiltinMoveID::Pound),
 								toMoveID(BuiltinMoveID::Facade),
-								NO_MOVE_ID,
-								NO_MOVE_ID,
+								EMPTY_MOVE_ID,
+								EMPTY_MOVE_ID,
 							};
 
-							THEN("all unique non-egg moves are assigned to moveIDs and duplicate moves are set to NO_MOVE_ID and moved "
+							THEN("all unique non-egg moves are assigned to moveIDs and duplicate moves are set to EMPTY_MOVE_ID and moved "
 								 "to "
 								 "the "
 								 "end")
@@ -1977,10 +1977,10 @@ SCENARIO("Pokemon free function")
 								toMoveID(BuiltinMoveID::Pound),
 								toMoveID(BuiltinMoveID::KarateChop),
 								toMoveID(BuiltinMoveID::Facade),
-								NO_MOVE_ID,
+								EMPTY_MOVE_ID,
 							};
 
-							THEN("it grabs the top 4 level requirement moves of level up method, and shifts any NO_MOVE_ID entries to "
+							THEN("it grabs the top 4 level requirement moves of level up method, and shifts any EMPTY_MOVE_ID entries to "
 								 "the "
 								 "end")
 							{
@@ -2018,10 +2018,10 @@ SCENARIO("Pokemon free function")
 								toMoveID(BuiltinMoveID::Pound),
 								toMoveID(BuiltinMoveID::HydroSteam),
 								toMoveID(BuiltinMoveID::Facade),
-								NO_MOVE_ID,
+								EMPTY_MOVE_ID,
 							};
 
-							THEN("all unique non-egg moves are assigned to moveIDs and duplicate moves are set to NO_MOVE_ID and moved "
+							THEN("all unique non-egg moves are assigned to moveIDs and duplicate moves are set to EMPTY_MOVE_ID and moved "
 								 "to "
 								 "the end")
 							{
@@ -2058,13 +2058,13 @@ SCENARIO("Pokemon free function")
 					};
 
 					std::vector<MoveID> expected{
-						NO_MOVE_ID,
-						NO_MOVE_ID,
-						NO_MOVE_ID,
-						NO_MOVE_ID,
+						EMPTY_MOVE_ID,
+						EMPTY_MOVE_ID,
+						EMPTY_MOVE_ID,
+						EMPTY_MOVE_ID,
 					};
 
-					THEN("the move IDs are set to NO_MOVE_ID and an error is returned")
+					THEN("the move IDs are set to EMPTY_MOVE_ID and an error is returned")
 					{
 						REQUIRE_FALSE(result.has_value());
 						CHECK(std::ranges::equal(moveIDs, expected));
@@ -2126,8 +2126,8 @@ SCENARIO("Pokemon free function")
 							std::vector<MoveID> expected{
 								toMoveID(BuiltinMoveID::Pound),
 								toMoveID(BuiltinMoveID::HydroSteam),
-								NO_MOVE_ID,
-								NO_MOVE_ID,
+								EMPTY_MOVE_ID,
+								EMPTY_MOVE_ID,
 							};
 
 							THEN("only the moves that meet the level requirement are assigned to the moveIDs")
@@ -2162,10 +2162,10 @@ SCENARIO("Pokemon free function")
 								toMoveID(BuiltinMoveID::Pound),
 								toMoveID(BuiltinMoveID::KarateChop),
 								toMoveID(BuiltinMoveID::Facade),
-								NO_MOVE_ID,
+								EMPTY_MOVE_ID,
 							};
 
-							THEN("all unique moves are assigned to moveIDs and duplicate moves are set to NO_MOVE_ID and moved to the "
+							THEN("all unique moves are assigned to moveIDs and duplicate moves are set to EMPTY_MOVE_ID and moved to the "
 								 "end")
 							{
 								REQUIRE(result.has_value());
@@ -2183,12 +2183,12 @@ SCENARIO("Pokemon free function")
 
 							std::vector<MoveID> expected{
 								toMoveID(BuiltinMoveID::Pound),
-								NO_MOVE_ID,
-								NO_MOVE_ID,
-								NO_MOVE_ID,
+								EMPTY_MOVE_ID,
+								EMPTY_MOVE_ID,
+								EMPTY_MOVE_ID,
 							};
 
-							THEN("the unique move is added and the duplicate is set to NO_MOVE_ID and moved to the end")
+							THEN("the unique move is added and the duplicate is set to EMPTY_MOVE_ID and moved to the end")
 							{
 								REQUIRE(result.has_value());
 
@@ -2248,8 +2248,8 @@ SCENARIO("Pokemon free function")
 							std::vector<MoveID> expected{
 								toMoveID(BuiltinMoveID::HydroSteam),
 								toMoveID(BuiltinMoveID::Pound),
-								NO_MOVE_ID,
-								NO_MOVE_ID,
+								EMPTY_MOVE_ID,
+								EMPTY_MOVE_ID,
 							};
 
 							THEN("the level up and egg move is assigned to the moveIDs")
@@ -2287,10 +2287,10 @@ SCENARIO("Pokemon free function")
 								toMoveID(BuiltinMoveID::KarateChop),
 								toMoveID(BuiltinMoveID::Pound),
 								toMoveID(BuiltinMoveID::Facade),
-								NO_MOVE_ID,
+								EMPTY_MOVE_ID,
 							};
 
-							THEN("all unique level-up and egg moves are assigned to moveIDs and duplicate moves are set to NO_MOVE_ID "
+							THEN("all unique level-up and egg moves are assigned to moveIDs and duplicate moves are set to EMPTY_MOVE_ID "
 								 "and "
 								 "moved to the end")
 							{
@@ -2446,10 +2446,10 @@ SCENARIO("Pokemon free function")
 								toMoveID(BuiltinMoveID::KarateChop),
 								toMoveID(BuiltinMoveID::Pound),
 								toMoveID(BuiltinMoveID::Facade),
-								NO_MOVE_ID,
+								EMPTY_MOVE_ID,
 							};
 
-							THEN("all unique level-up and egg moves are assigned to moveIDs and duplicate moves are set to NO_MOVE_ID "
+							THEN("all unique level-up and egg moves are assigned to moveIDs and duplicate moves are set to EMPTY_MOVE_ID "
 								 "and "
 								 "moved to the end")
 							{
@@ -2486,13 +2486,13 @@ SCENARIO("Pokemon free function")
 					};
 
 					std::vector<MoveID> expected{
-						NO_MOVE_ID,
-						NO_MOVE_ID,
-						NO_MOVE_ID,
-						NO_MOVE_ID,
+						EMPTY_MOVE_ID,
+						EMPTY_MOVE_ID,
+						EMPTY_MOVE_ID,
+						EMPTY_MOVE_ID,
 					};
 
-					THEN("the move IDs are set to NO_MOVE_ID and an error is returned")
+					THEN("the move IDs are set to EMPTY_MOVE_ID and an error is returned")
 					{
 						REQUIRE_FALSE(result.has_value());
 						CHECK(std::ranges::equal(moveIDs, expected));

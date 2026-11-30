@@ -1,8 +1,8 @@
 /*! @file natureRegistry.test.cpp
 	@brief C++ file for running tests for the NatureRegistry.
-	@date 10/28/2026
+	@date 11/30/2026
 	@since 0.12.20
-	@version 0.12.53
+	@version 0.12.58
 	@author Matthew Moore
 */
 
@@ -33,6 +33,7 @@ using PocketCore::Configuration::NATURE_STAT_WEAKNESS_MULTIPLIER;
 using PocketCore::Configuration::NatureRegistryConfiguration;
 using PocketCore::Core::ub;
 using PocketCore::Nature::BuiltinNatureID;
+using PocketCore::Nature::EMPTY_NATURE_ID;
 using PocketCore::Nature::NATURE_NAME_ADAMANT;
 using PocketCore::Nature::NATURE_NAME_BASHFUL;
 using PocketCore::Nature::NATURE_NAME_BOLD;
@@ -61,7 +62,6 @@ using PocketCore::Nature::NATURE_NAME_SERIOUS;
 using PocketCore::Nature::NATURE_NAME_TIMID;
 using PocketCore::Nature::NatureID;
 using PocketCore::Nature::NatureMeta;
-using PocketCore::Nature::NO_NATURE_ID;
 using PocketCore::Nature::toNatureID;
 using PocketCore::Registry::Nature::NatureRegistry;
 using PocketCore::Validation::Registry::RegistryError;
@@ -441,7 +441,7 @@ SCENARIO("NatureRegistry")
 				.mNatureID = toNatureID(BuiltinNatureID::None),
 			};
 
-			CHECK((expected == *registry.getNatureMetadata(NO_NATURE_ID)));
+			CHECK((expected == *registry.getNatureMetadata(EMPTY_NATURE_ID)));
 		}
 	}
 
@@ -536,7 +536,7 @@ SCENARIO("NatureRegistry")
 
 		THEN("the internal array index is retrieved by valid Nature ID")
 		{
-			std::optional<ub> natureIndex{registry.findIndexByNatureID(NO_NATURE_ID)};
+			std::optional<ub> natureIndex{registry.findIndexByNatureID(EMPTY_NATURE_ID)};
 
 			REQUIRE(natureIndex.has_value());
 			// NOLINTNEXTLINE(bugprone-unchecked-optional-access)
@@ -568,7 +568,7 @@ SCENARIO("NatureRegistry")
 
 			THEN("a known nature ID has an entry")
 			{
-				CHECK(registry.hasNature(NO_NATURE_ID));
+				CHECK(registry.hasNature(EMPTY_NATURE_ID));
 			}
 		}
 	}

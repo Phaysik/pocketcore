@@ -1,8 +1,8 @@
 /*! @file builtInEffectID.h
 	@brief Contains the effect types
-	@date 10/09/2026
+	@date 11/30/2026
 	@since 0.10.0
-	@version 0.12.51
+	@version 0.12.58
 	@author Matthew Moore
 */
 
@@ -99,6 +99,9 @@ namespace PocketCore::Effect
 	{
 		return EffectID{std::to_underlying(builtinEffectID)};
 	}
+
+	/*! @brief The stable identifier representing no effect. */
+	inline constexpr EffectID EMPTY_EFFECT_ID{toEffectID(BuiltinEffectID::None)};
 } // namespace PocketCore::Effect
 
 #endif

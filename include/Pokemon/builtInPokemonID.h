@@ -1,8 +1,8 @@
 /*! @file builtinPokemonID.h
 	@brief Defines identifiers for pokemons compiled into PocketCore.
-	@date 11/16/2026
+	@date 11/30/2026
 	@since 0.11.6
-	@version 0.12.56
+	@version 0.12.58
 	@author Matthew Moore
 */
 
@@ -60,6 +60,9 @@ namespace PocketCore::Pokemon
 	{
 		return PokemonID{std::to_underlying(builtinPokemonID)};
 	}
+
+	/*! @brief The stable identifier representing no pokemon. */
+	inline constexpr PokemonID EMPTY_POKEMON_ID{toPokemonID(BuiltinPokemonID::None)};
 } // namespace PocketCore::Pokemon
 
 #endif

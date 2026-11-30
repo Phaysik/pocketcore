@@ -1,8 +1,8 @@
 /*! @file builtinStatusID.h
 	@brief Defines identifiers for statuses compiled into PocketCore.
-	@date 10/09/2026
+	@date 11/30/2026
 	@since 0.7.0
-	@version 0.12.51
+	@version 0.12.58
 	@author Matthew Moore
 */
 
@@ -55,6 +55,9 @@ namespace PocketCore::Status
 	{
 		return StatusID{std::to_underlying(builtinStatusID)};
 	}
+
+	/*! @brief The stable identifier representing no status. */
+	inline constexpr StatusID EMPTY_STATUS_ID{toStatusID(BuiltinStatusID::None)};
 } // namespace PocketCore::Status
 
 #endif

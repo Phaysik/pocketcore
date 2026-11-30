@@ -1,8 +1,8 @@
 /*! @file typeID.h
 	@brief Defines the open identifier used for built-in and user-defined Pokemon types.
-	@date 10/13/2026
+	@date 11/30/2026
 	@since 0.4.0
-	@version 0.12.51
+	@version 0.12.58
 	@author Matthew Moore
 */
 
@@ -28,9 +28,6 @@ namespace PocketCore::Type
 	   types without extending the built-in enum. Its tag prevents comparison or conversion with identifiers from other registry domains.
 	*/
 	using TypeID = PocketCore::ID::IDInterface<Detail::typeID, 0>;
-
-	/*! @brief The identifier used for an unassigned Pokemon type slot. */
-	inline constexpr TypeID NO_TYPE_ID{};
 } // namespace PocketCore::Type
 
 #endif

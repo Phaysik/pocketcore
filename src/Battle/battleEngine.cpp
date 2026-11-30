@@ -1,8 +1,8 @@
 /*! @file battleEngine.cpp
 	@brief Defines battle orchestration for fights between two Pokemon trainers.
-	@date 11/13/2026
+	@date 11/30/2026
 	@since 0.9.16
-	@version 0.12.55
+	@version 0.12.58
 	@author Matthew Moore
 */
 
@@ -21,6 +21,7 @@
 
 #include "Ability/abilityID.h"
 #include "Ability/abilityMeta.h"
+#include "Ability/builtInAbilityID.h"
 #include "Battle/battleAction.h"
 #include "Battle/battleHelpers.h"
 #include "Battle/battleRandomSources.h"
@@ -35,11 +36,13 @@
 #include "Effect/effectMeta.h"
 #include "Effect/effectSourceAndSuppression.h"
 #include "Effect/effectTrigger.h"
+#include "Item/builtInItemID.h"
 #include "Item/itemID.h"
 #include "Item/itemMeta.h"
 #include "Move/moveHitPolicy.h"
 #include "Move/moveID.h"
 #include "Move/moveMeta.h"
+#include "Nature/builtInNatureID.h"
 #include "Nature/natureID.h"
 #include "Nature/natureMeta.h"
 #include "Pokemon/pokemon.h"
@@ -56,7 +59,7 @@ namespace PocketCore::Battle
 {
 	using PocketCore::Ability::AbilityID;
 	using PocketCore::Ability::AbilityMeta;
-	using PocketCore::Ability::NO_ABILITY_ID;
+	using PocketCore::Ability::EMPTY_ABILITY_ID;
 	using PocketCore::Configuration::MAX_ABILITIES_PER_POKEMON;
 	using PocketCore::Configuration::MAX_ACTIVE_TERRAINS_ON_FIELD;
 	using PocketCore::Configuration::MAX_ACTIVE_WEATHERS_ON_FIELD;
@@ -67,15 +70,15 @@ namespace PocketCore::Battle
 	using PocketCore::Effect::EffectMeta;
 	using PocketCore::Effect::EffectSource;
 	using PocketCore::Effect::EffectTrigger;
+	using PocketCore::Item::EMPTY_ITEM_ID;
 	using PocketCore::Item::ItemID;
 	using PocketCore::Item::ItemMeta;
-	using PocketCore::Item::NO_ITEM_ID;
 	using PocketCore::Move::FixedHitCount;
 	using PocketCore::Move::MoveID;
 	using PocketCore::Move::MoveMeta;
+	using PocketCore::Nature::EMPTY_NATURE_ID;
 	using PocketCore::Nature::NatureID;
 	using PocketCore::Nature::NatureMeta;
-	using PocketCore::Nature::NO_NATURE_ID;
 	using PocketCore::Pokemon::Pokemon;
 	using PocketCore::Pokemon::PokemonAbilityEntry;
 	using PocketCore::Ruleset::RulesetPolicy;
@@ -932,20 +935,20 @@ namespace PocketCore::Battle
 		const std::span<const PokemonAbilityEntry> abilityEntries{pokemon->getAbilityEntriesArray()};
 		std::array<const AbilityMeta *, MAX_ABILITIES_PER_POKEMON> abilityMetas{};
 		std::ranges::transform(abilityEntries, abilityMetas.begin(), [this](const PokemonAbilityEntry abilityEntry) {
-			return abilityEntry.mAbilityID != NO_ABILITY_ID ? mProvider->mAbilityRegistry->getAbilityMetadata(abilityEntry.mAbilityID)
-															: nullptr;
+			return abilityEntry.mAbilityID != EMPTY_ABILITY_ID ? mProvider->mAbilityRegistry->getAbilityMetadata(abilityEntry.mAbilityID)
+															   : nullptr;
 		});
 
 		const std::span<const ItemID> itemIDs{pokemon->getItemsIDsArray()};
 		std::array<const ItemMeta *, MAX_ITEMS_PER_POKEMON> itemMetas{};
 		std::ranges::transform(itemIDs, itemMetas.begin(), [this](const ItemID itemID) {
-			return itemID != NO_ITEM_ID ? mProvider->mItemRegistry->getItemMetadata(itemID) : nullptr;
+			return itemID != EMPTY_ITEM_ID ? mProvider->mItemRegistry->getItemMetadata(itemID) : nullptr;
 		});
 
 		const std::span<const NatureID> natureIDs{pokemon->getNatureIDsArray()};
 		std::array<const NatureMeta *, MAX_NATURES_PER_POKEMON> natureMetas{};
 		std::ranges::transform(natureIDs, natureMetas.begin(), [this](const NatureID natureID) {
-			return natureID != NO_NATURE_ID ? mProvider->mNatureRegistry->getNatureMetadata(natureID) : nullptr;
+			return natureID != EMPTY_NATURE_ID ? mProvider->mNatureRegistry->getNatureMetadata(natureID) : nullptr;
 		});
 
 		// Activate all relevant suppression rules before executing either source's effects.

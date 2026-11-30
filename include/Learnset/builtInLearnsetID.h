@@ -1,8 +1,8 @@
 /*! @file builtinLearnsetID.h
 	@brief Defines identifiers for learnsets compiled into PocketCore.
-	@date 11/16/2026
+	@date 11/30/2026
 	@since 0.12.24
-	@version 0.12.56
+	@version 0.12.58
 	@author Matthew Moore
 */
 
@@ -60,6 +60,9 @@ namespace PocketCore::Learnset
 	{
 		return LearnsetID{std::to_underlying(builtinLearnsetID)};
 	}
+
+	/*! @brief The stable identifier representing no learnset. */
+	inline constexpr LearnsetID EMPTY_LEARNSET_ID{toLearnsetID(BuiltinLearnsetID::None)};
 } // namespace PocketCore::Learnset
 
 #endif
