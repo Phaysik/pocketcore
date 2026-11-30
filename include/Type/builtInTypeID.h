@@ -1,8 +1,8 @@
 /*! @file builtInTypeID.h
 	@brief Declares the canonical enumeration of Pokemon elemental types.
-	@date 10/27/2026
+	@date 11/30/2026
 	@since 0.9.2
-	@version 0.12.53
+	@version 0.12.58
 	@author Matthew Moore
 */
 
@@ -69,6 +69,9 @@ namespace PocketCore::Type
 	{
 		return TypeID{std::to_underlying(builtinType)};
 	}
+
+	/*! @brief The identifier used for an unassigned Pokemon type slot. */
+	inline constexpr TypeID EMPTY_TYPE_ID{toTypeID(BuiltinTypeID::None)};
 } // namespace PocketCore::Type
 
 #endif

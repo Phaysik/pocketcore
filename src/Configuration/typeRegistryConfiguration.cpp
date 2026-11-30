@@ -1,8 +1,8 @@
 /*! @file typeRegistryConfiguration.cpp
 	@brief Contains the function definitions for creating a type registry configuration
-	@date 10/28/2026
+	@date 11/30/2026
 	@since 0.2.0
-	@version 0.12.53
+	@version 0.12.58
 	@author Matthew Moore
 */
 
@@ -23,6 +23,7 @@
 #include "Core/attributeMacros.h"
 #include "Core/typedefs.h"
 #include "Registry/typeRegistry.h"
+#include "Type/builtInTypeID.h"
 #include "Type/typeEffectiveness.h"
 #include "Type/typeID.h"
 #include "Type/typeMeta.h"
@@ -35,6 +36,7 @@ namespace PocketCore::Configuration
 	using PocketCore::Configuration::MAX_TYPES;
 	using PocketCore::Core::us;
 	using PocketCore::Registry::Type::TypeMeta;
+	using PocketCore::Type::EMPTY_TYPE_ID;
 	using PocketCore::Type::TypeEffectiveness;
 	using PocketCore::Type::TypeID;
 	using PocketCore::Utility::Debug::Logging::Logger;
@@ -275,7 +277,7 @@ namespace PocketCore::Configuration
 		const us registered{getRegistry().getAmountRegistered()};
 		const std::string typeName{definition.mName};
 
-		if (registered >= MAX_TYPES || TypeID{getRegistry().getNextTypeID()} == PocketCore::Type::NO_TYPE_ID)
+		if (registered >= MAX_TYPES || TypeID{getRegistry().getNextTypeID()} == EMPTY_TYPE_ID)
 		{
 			ATTR_MAYBE_UNUSED const std::optional<std::string_view> logResult{
 				Logger::warn("TypeRegistryConfiguration: registry capacity or type ID space exhausted. Cannot add type '{}'.", typeName),

@@ -64,7 +64,6 @@ namespace PocketCore::Testing
 	using PocketCore::Registry::Nature::NatureRegistry;
 	using PocketCore::Status::EMPTY_STATUS_ID;
 	using PocketCore::Status::StatusID;
-	using PocketCore::Type::NO_TYPE_ID;
 	using PocketCore::Type::TypeID;
 
 	struct PokemonTestData

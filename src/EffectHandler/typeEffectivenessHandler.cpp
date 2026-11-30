@@ -1,8 +1,8 @@
 /*! @file typeEffectivenessHandler.cpp
 	@brief Contains the type effectiveness effect handler implementation
-	@date 10/19/2026
+	@date 11/30/2026
 	@since 0.9.2
-	@version 0.12.51
+	@version 0.12.58
 	@author Matthew Moore
 */
 
@@ -20,6 +20,7 @@
 #include "Multiplier/builtInMultiplierID.h"
 #include "Pokemon/pokemon.h"
 #include "Registry/registryProvider.h"
+#include "Type/builtInTypeID.h"
 #include "Type/typeEffectiveness.h"
 #include "Type/typeID.h"
 
@@ -33,8 +34,8 @@ namespace PocketCore::Effect
 	using PocketCore::Multiplier::toMultiplierID;
 	using PocketCore::Pokemon::Pokemon;
 	using PocketCore::Registry::RegistryProvider;
+	using PocketCore::Type::EMPTY_TYPE_ID;
 	using PocketCore::Type::getEffectivenessValue;
-	using PocketCore::Type::NO_TYPE_ID;
 	using PocketCore::Type::TypeEffectiveness;
 	using PocketCore::Type::TypeID;
 
@@ -69,7 +70,7 @@ namespace PocketCore::Effect
 
 		for (const TypeID &type : targetPokemon->getTypeIDsArray())
 		{
-			if (type == NO_TYPE_ID)
+			if (type == EMPTY_TYPE_ID)
 			{
 				continue;
 			}
