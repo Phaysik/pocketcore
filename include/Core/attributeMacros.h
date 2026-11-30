@@ -1,6 +1,6 @@
 /*! @file attributeMacros.h
 	@brief Declares portable compiler-attribute macros used across PocketCore.
-	@date 11/29/2026
+	@date 11/30/2026
 	@since 0.1.0
 	@version 0.12.57
 	@author Matthew Moore
@@ -823,7 +823,8 @@
 		@brief Indicates whether the target operating system is Linux.
 		@details Expands to `1` when the compiler predefines `__linux__`, and `0` otherwise.
 		Use this macro to conditionally compile Linux-specific functionality such as `prctl` or other Linux-only system calls.
-		@note This describes the target operating system, not the compiler; combine with @ref ATTR_ONLY_GCC or @ref ATTR_ONLY_CLANG when both matter.
+		@note This describes the target operating system, not the compiler; combine with @ref ATTR_ONLY_GCC or @ref ATTR_ONLY_CLANG when
+	   both matter.
 		@since 0.12.57
 		@version 0.12.57
 	*/
