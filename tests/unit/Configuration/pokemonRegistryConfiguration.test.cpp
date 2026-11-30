@@ -1,8 +1,8 @@
 /*! @file pokemonRegistryConfiguration.test.cpp
 	@brief C++ file for running tests for the PokemonRegistryConfiguration.
-	@date 11/12/2026
+	@date 11/30/2026
 	@since 0.12.20
-	@version 0.12.54
+	@version 0.12.58
 	@author Matthew Moore
 */
 
@@ -35,7 +35,7 @@ using PocketCore::Configuration::RegistryError;
 using PocketCore::Core::ub;
 using PocketCore::Core::us;
 using PocketCore::Pokemon::BuiltinPokemonID;
-using PocketCore::Pokemon::NO_POKEMON_ID;
+using PocketCore::Pokemon::EMPTY_POKEMON_ID;
 using PocketCore::Pokemon::POKEMON_NAME_NONE;
 using PocketCore::Pokemon::POKEMON_NAME_SQUIRTLE;
 using PocketCore::Pokemon::PokemonID;
@@ -87,7 +87,7 @@ SCENARIO("PokemonRegistryConfiguration")
 				.mPokemonID = toPokemonID(BuiltinPokemonID::None),
 			};
 
-			CHECK((expected == *config.getPokemonMetadata(NO_POKEMON_ID)));
+			CHECK((expected == *config.getPokemonMetadata(EMPTY_POKEMON_ID)));
 		}
 	}
 
@@ -159,7 +159,7 @@ SCENARIO("PokemonRegistryConfiguration")
 
 			THEN("a known pokemon ID has an entry")
 			{
-				CHECK(config.hasPokemon(NO_POKEMON_ID));
+				CHECK(config.hasPokemon(EMPTY_POKEMON_ID));
 			}
 		}
 	}
@@ -497,7 +497,7 @@ SCENARIO("PokemonRegistryConfiguration")
 				CHECK(config.getRegisteredPokemons().empty());
 				CHECK_FALSE(config.hasPokemon(POKEMON_NAME_NONE));
 				CHECK_FALSE(config.hasPokemon(added.value()));
-				CHECK((config.getPokemonMetadata(NO_POKEMON_ID) == nullptr));
+				CHECK((config.getPokemonMetadata(EMPTY_POKEMON_ID) == nullptr));
 			}
 
 			THEN("subsequent additions do not reuse stable IDs")

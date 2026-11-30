@@ -19,6 +19,7 @@
 #include "Move/moveID.h"
 #include "Move/moveMeta.h"
 #include "Nature/natureID.h"
+#include "Pokemon/builtInPokemonID.h"
 #include "Pokemon/constants.h"
 #include "Pokemon/pokemon.h"
 #include "Pokemon/pokemonID.h"
@@ -51,7 +52,7 @@ namespace PocketCore::Testing
 	using PocketCore::Move::MoveMeta;
 	using PocketCore::Nature::EMPTY_NATURE_ID;
 	using PocketCore::Nature::NatureID;
-	using PocketCore::Pokemon::NO_POKEMON_ID;
+	using PocketCore::Pokemon::EMPTY_POKEMON_ID;
 	using PocketCore::Pokemon::Pokemon;
 	using PocketCore::Pokemon::POKEMON_NAME_BULBASAUR;
 	using PocketCore::Pokemon::POKEMON_STAT_COUNT;
@@ -75,7 +76,7 @@ namespace PocketCore::Testing
 				.mName = std::string(POKEMON_NAME_BULBASAUR),
 				.mBaseStats = {},
 				.mEggGroupIDs = {EMPTY_EGG_GROUP_ID},
-				.mPokemonID = NO_POKEMON_ID,
+				.mPokemonID = EMPTY_POKEMON_ID,
 				.mLearnsetID = EMPTY_LEARNSET_ID,
 			};
 

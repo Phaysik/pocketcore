@@ -85,7 +85,7 @@ using PocketCore::Nature::BuiltinNatureID;
 using PocketCore::Nature::NatureID;
 using PocketCore::Nature::toNatureID;
 using PocketCore::Pokemon::BuiltinPokemonID;
-using PocketCore::Pokemon::NO_POKEMON_ID;
+using PocketCore::Pokemon::EMPTY_POKEMON_ID;
 using PocketCore::Pokemon::Pokemon;
 using PocketCore::Pokemon::POKEMON_NAME_NONE;
 using PocketCore::Pokemon::PokemonAbilityEntry;
@@ -562,7 +562,7 @@ SCENARIO("PokemonRegistry")
 				.mPokemonID = toPokemonID(BuiltinPokemonID::None),
 			};
 
-			CHECK((expected == *registry.getPokemonMetadata(NO_POKEMON_ID)));
+			CHECK((expected == *registry.getPokemonMetadata(EMPTY_POKEMON_ID)));
 		}
 	}
 
@@ -657,7 +657,7 @@ SCENARIO("PokemonRegistry")
 
 		THEN("the internal array index is retrieved by valid Pokemon ID")
 		{
-			std::optional<ub> pokemonIndex{registry.findIndexByPokemonID(NO_POKEMON_ID)};
+			std::optional<ub> pokemonIndex{registry.findIndexByPokemonID(EMPTY_POKEMON_ID)};
 
 			REQUIRE(pokemonIndex.has_value());
 			// NOLINTNEXTLINE(bugprone-unchecked-optional-access)
@@ -689,7 +689,7 @@ SCENARIO("PokemonRegistry")
 
 			THEN("a known pokemon ID has an entry")
 			{
-				CHECK(registry.hasPokemon(NO_POKEMON_ID));
+				CHECK(registry.hasPokemon(EMPTY_POKEMON_ID));
 			}
 		}
 	}

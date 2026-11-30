@@ -60,7 +60,7 @@ namespace PocketCore::Registry::Pokemon
 	using PocketCore::Pokemon::getValidPokemonIVs;
 	using PocketCore::Pokemon::getValidPokemonMoves;
 	using PocketCore::Pokemon::getValidPokemonNatures;
-	using PocketCore::Pokemon::NO_POKEMON_ID;
+	using PocketCore::Pokemon::EMPTY_POKEMON_ID;
 	using PocketCore::Pokemon::Pokemon;
 	using PocketCore::Pokemon::POKEMON_STAT_COUNT;
 	using PocketCore::Pokemon::PokemonAbilityEntry;
@@ -89,7 +89,7 @@ namespace PocketCore::Registry::Pokemon
 
 		const PokemonMeta *pokemonMeta{getPokemonMetadata(pokemonSpec.mPokemonID)};
 
-		if (pokemonMeta == nullptr || pokemonSpec.mPokemonID == NO_POKEMON_ID)
+		if (pokemonMeta == nullptr || pokemonSpec.mPokemonID == EMPTY_POKEMON_ID)
 		{
 			return std::unexpected{RegistryError::PokemonNotFound};
 		}
