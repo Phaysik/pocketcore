@@ -2,7 +2,7 @@
 	@brief Contains the function definitions for creating a Pokemon
 	@date 11/30/2026
 	@since 0.12.28
-	@version 0.12.57
+	@version 0.12.58
 	@author Matthew Moore
 */
 
@@ -90,7 +90,7 @@ namespace PocketCore::Pokemon
 	using PocketCore::Learnset::AcquisitionMethod;
 	using PocketCore::Learnset::LearnsetMeta;
 	using PocketCore::Learnset::MoveLearnEntry;
-	using PocketCore::Move::NO_MOVE_ID;
+	using PocketCore::Move::EMPTY_MOVE_ID;
 	using PocketCore::Nature::getRandomNatureIDFromConfiguration;
 	using PocketCore::Nature::NatureID;
 	using PocketCore::Nature::NatureMeta;
@@ -846,7 +846,7 @@ namespace PocketCore::Pokemon
 			getEntriesThatMeetLevelCapByAcquisition(AcquisitionMethod::LevelUp),
 		};
 
-		moveIDs.fill(NO_MOVE_ID);
+		moveIDs.fill(EMPTY_MOVE_ID);
 
 		// Last entry goes into index 0, and so on
 		std::ranges::transform(levelUpEntriesThatMeetLevelCap | std::views::take(MAX_MOVES_PER_POKEMON) | std::views::reverse,
@@ -866,18 +866,18 @@ namespace PocketCore::Pokemon
 				[&selectedEggEntries](const MoveID &moveID) {
 					return std::ranges::contains(selectedEggEntries, moveID, &MoveLearnEntry::mMoveID);
 				},
-				NO_MOVE_ID);
+				EMPTY_MOVE_ID);
 
-			std::ranges::stable_partition(moveIDs, [](const MoveID moveID) { return moveID == NO_MOVE_ID; });
+			std::ranges::stable_partition(moveIDs, [](const MoveID moveID) { return moveID == EMPTY_MOVE_ID; });
 			std::ranges::transform(selectedEggEntries, moveIDs.begin(),
 								   [](const MoveLearnEntry &moveLearnEntry) { return moveLearnEntry.mMoveID; });
 		}
 
-		std::ranges::stable_partition(moveIDs, [](const MoveID moveID) { return moveID != NO_MOVE_ID; });
+		std::ranges::stable_partition(moveIDs, [](const MoveID moveID) { return moveID != EMPTY_MOVE_ID; });
 
 		if (const std::expected<void, MoveError> error{validateMoveMetadata(moveIDs, moveRegistry)}; !error.has_value())
 		{
-			moveIDs.fill(NO_MOVE_ID);
+			moveIDs.fill(EMPTY_MOVE_ID);
 			return std::unexpected{error.error()};
 		}
 

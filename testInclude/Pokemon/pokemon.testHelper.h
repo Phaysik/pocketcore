@@ -1,8 +1,8 @@
 /*! @file pokemon.testHelper.h
 	@brief Test helper for dealing with Pokemon concepts.
-	@date 11/20/2026
+	@date 11/30/2026
 	@since 0.12.13
-	@version 0.12.56
+	@version 0.12.58
 	@author Matthew Moore
 */
 
@@ -47,9 +47,9 @@ namespace PocketCore::Testing
 	using PocketCore::Item::NO_ITEM_ID;
 	using PocketCore::Learnset::LearnsetID;
 	using PocketCore::Learnset::NO_LEARNSET_ID;
+	using PocketCore::Move::EMPTY_MOVE_ID;
 	using PocketCore::Move::MoveID;
 	using PocketCore::Move::MoveMeta;
-	using PocketCore::Move::NO_MOVE_ID;
 	using PocketCore::Nature::NatureID;
 	using PocketCore::Nature::NO_NATURE_ID;
 	using PocketCore::Pokemon::NO_POKEMON_ID;
@@ -83,7 +83,7 @@ namespace PocketCore::Testing
 			std::array<MoveMeta, MAX_MOVES_PER_POKEMON> mMoveMetas{
 				{
 					{
-						.mMoveID = NO_MOVE_ID,
+						.mMoveID = EMPTY_MOVE_ID,
 						.mPPMaxAmount = 0,
 						.mPPDefaultAmount = 0,
 					},

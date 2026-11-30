@@ -1,8 +1,8 @@
 /*! @file moveRegistryConfiguration.test.cpp
 	@brief C++ file for running tests for the MoveRegistryConfiguration.
-	@date 11/03/2026
+	@date 11/30/2026
 	@since 0.8.7
-	@version 0.12.53
+	@version 0.12.58
 	@author Matthew Moore
 */
 
@@ -48,7 +48,7 @@ using PocketCore::Move::MOVE_NAME_FACADE;
 using PocketCore::Move::MOVE_NAME_NONE;
 using PocketCore::Move::MoveID;
 using PocketCore::Move::MoveMeta;
-using PocketCore::Move::NO_MOVE_ID;
+using PocketCore::Move::EMPTY_MOVE_ID;
 using PocketCore::Move::toMoveID;
 using PocketCore::Registry::Move::MoveRegistry;
 using PocketCore::Testing::ensureLoggerInitialized;
@@ -97,7 +97,7 @@ SCENARIO("MoveRegistryConfiguration")
 				.mMoveID = toMoveID(BuiltinMoveID::None),
 			};
 
-			CHECK((expected == *config.getMoveMetadata(NO_MOVE_ID)));
+			CHECK((expected == *config.getMoveMetadata(EMPTY_MOVE_ID)));
 		}
 	}
 
@@ -169,7 +169,7 @@ SCENARIO("MoveRegistryConfiguration")
 
 			THEN("a known move ID has an entry")
 			{
-				CHECK(config.hasMove(NO_MOVE_ID));
+				CHECK(config.hasMove(EMPTY_MOVE_ID));
 			}
 		}
 	}
@@ -674,7 +674,7 @@ SCENARIO("MoveRegistryConfiguration")
 				CHECK(config.getRegisteredMoves().empty());
 				CHECK_FALSE(config.hasMove(MOVE_NAME_NONE));
 				CHECK_FALSE(config.hasMove(added.value()));
-				CHECK((config.getMoveMetadata(NO_MOVE_ID) == nullptr));
+				CHECK((config.getMoveMetadata(EMPTY_MOVE_ID) == nullptr));
 			}
 
 			THEN("subsequent additions do not reuse stable IDs")

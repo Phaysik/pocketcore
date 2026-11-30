@@ -1,8 +1,8 @@
 /*! @file pokemon.h
 	@brief Contains the pokemon
-	@date 11/24/2026
+	@date 11/30/2026
 	@since 0.3.0
-	@version 0.12.57
+	@version 0.12.58
 	@author Matthew Moore
 */
 
@@ -78,9 +78,9 @@ namespace PocketCore::Pokemon
 	using PocketCore::Interaction::InteractionApplicationError;
 	using PocketCore::Item::ItemID;
 	using PocketCore::Learnset::LearnsetID;
+	using PocketCore::Move::EMPTY_MOVE_ID;
 	using PocketCore::Move::MoveID;
 	using PocketCore::Move::MoveMeta;
-	using PocketCore::Move::NO_MOVE_ID;
 	using PocketCore::Nature::NatureID;
 	using PocketCore::Nature::NatureMeta;
 	using PocketCore::Registry::Nature::NatureRegistry;
@@ -113,9 +113,9 @@ namespace PocketCore::Pokemon
 		 is always clamped to the slot's maximum PP; empty slots hold 0 current and 0 maximum PP.
 		 @ref PocketCore::Learnset::LearnsetMeta defines learnable moves, while @ref PokemonMeta stores species data without move PP.
 		@warning A Pokemon does not own the registry objects passed to its status operations or used by formatting helpers.
-		@date 11/24/2026
+		@date 11/30/2026
 		@since 0.3.0
-		@version 0.12.57
+		@version 0.12.58
 		@author Matthew Moore
 	*/
 	class Pokemon
@@ -143,7 +143,7 @@ namespace PocketCore::Pokemon
 				@param[in] pokemonEVs Fixed effort values for the Pokemon's base stats.
 				@param[in] gender The Pokemon's gender.
 				@since 0.3.0
-				@version 0.12.56
+				@version 0.12.58
 			*/
 			explicit constexpr Pokemon(const PokemonMeta &pokemonMeta, const us level,
 									   const std::array<PokemonAbilityEntry, MAX_ABILITIES_PER_POKEMON> &abilityEntries,
@@ -155,7 +155,7 @@ namespace PocketCore::Pokemon
 				  mTypeIDs{pokemonMeta.mTypeIDs}, mAbilityEntries{abilityEntries}, mItemIDs{itemIDs}, mPokemonID(pokemonMeta.mPokemonID),
 				  mLearnsetID(pokemonMeta.mLearnsetID), mGender(gender)
 			{
-				mMoveIDs.fill(NO_MOVE_ID);
+				mMoveIDs.fill(EMPTY_MOVE_ID);
 				mMaxPP.fill(0);
 				mCurrentPP.fill(0);
 
@@ -670,13 +670,13 @@ namespace PocketCore::Pokemon
 			   an empty slot's value is not 0. On error, all PP is unchanged.
 				@post On success, every slot's @ref getMaxPP equals the requested value and @ref getCurrentPP does not exceed it.
 				@since 0.12.57
-				@version 0.12.57
+				@version 0.12.58
 			*/
 			ATTR_NODISCARD constexpr std::expected<void, PokemonError> setMaxPPArray(const std::array<ub, MAX_MOVES_PER_POKEMON> &maxPP)
 			{
 				for (const std::size_t index : std::views::iota(std::size_t{0}, maxPP.size()))
 				{
-					if ((mMoveIDs.at(index) == NO_MOVE_ID) != (maxPP.at(index) == 0))
+					if ((mMoveIDs.at(index) == EMPTY_MOVE_ID) != (maxPP.at(index) == 0))
 					{
 						return std::unexpected{PokemonError::INVALID_MAX_PP};
 					}
@@ -775,14 +775,14 @@ namespace PocketCore::Pokemon
 				@pre slotIndex < MAX_MOVES_PER_POKEMON; violation triggers an assertion.
 				@post @ref getCurrentPP(slotIndex) does not exceed @ref getMaxPP(slotIndex).
 				@since 0.3.0
-				@version 0.12.57
+				@version 0.12.58
 			*/
 			constexpr void setMove(const ub slotIndex, const MoveMeta &move)
 			{
 				assert(slotIndex < mMoveIDs.size());
 
 				mMoveIDs.at(slotIndex) = move.mMoveID;
-				mMaxPP.at(slotIndex) = move.mMoveID == NO_MOVE_ID ? 0 : std::clamp(move.mPPDefaultAmount, ub{0}, move.mPPMaxAmount);
+				mMaxPP.at(slotIndex) = move.mMoveID == EMPTY_MOVE_ID ? 0 : std::clamp(move.mPPDefaultAmount, ub{0}, move.mPPMaxAmount);
 				mCurrentPP.at(slotIndex) = mMaxPP.at(slotIndex);
 			}
 
@@ -846,7 +846,7 @@ namespace PocketCore::Pokemon
 				 @p maxPP is 0. On error, all PP is unchanged.
 				@post On success, @ref getMaxPP(slotIndex) equals @p maxPP and @ref getCurrentPP(slotIndex) does not exceed it.
 				@since 0.12.57
-				@version 0.12.57
+				@version 0.12.58
 			*/
 			ATTR_NODISCARD constexpr std::expected<void, PokemonError> setMaxPP(const ub slotIndex, const ub maxPP)
 			{
@@ -855,7 +855,7 @@ namespace PocketCore::Pokemon
 					return std::unexpected{PokemonError::INVALID_MOVE_SLOT};
 				}
 
-				if (mMoveIDs.at(slotIndex) == NO_MOVE_ID)
+				if (mMoveIDs.at(slotIndex) == EMPTY_MOVE_ID)
 				{
 					return std::unexpected{PokemonError::EMPTY_MOVE_SLOT};
 				}

@@ -1,8 +1,8 @@
 /*! @file pokemon.test.cpp
 	@brief C++ file for running tests for the PokemonRegistry.
-	@date 11/24/2026
+	@date 11/30/2026
 	@since 0.4.0
-	@version 0.12.57
+	@version 0.12.58
 	@author Matthew Moore
 */
 
@@ -75,9 +75,9 @@ using PocketCore::Item::toItemID;
 using PocketCore::Learnset::BuiltinLearnsetID;
 using PocketCore::Learnset::toLearnsetID;
 using PocketCore::Move::BuiltinMoveID;
+using PocketCore::Move::EMPTY_MOVE_ID;
 using PocketCore::Move::MoveID;
 using PocketCore::Move::MoveMeta;
-using PocketCore::Move::NO_MOVE_ID;
 using PocketCore::Move::toMoveID;
 using PocketCore::Nature::BuiltinNatureID;
 using PocketCore::Nature::NatureID;
@@ -147,7 +147,7 @@ SCENARIO("Pokemon")
 
 			THEN("the fields are properly defaulted")
 			{
-				CHECK((std::ranges::all_of(pokemon.getMoveIDsArray(), [](const MoveID &moveID) { return moveID == NO_MOVE_ID; })));
+				CHECK((std::ranges::all_of(pokemon.getMoveIDsArray(), [](const MoveID &moveID) { return moveID == EMPTY_MOVE_ID; })));
 				CHECK((std::ranges::all_of(pokemon.getMaxPPArray(), [](const ub maxPP) { return maxPP == 0; })));
 				CHECK((std::ranges::all_of(pokemon.getCurrentPPArray(), [](const ub currentPP) { return currentPP == 0; })));
 				CHECK((pokemon.getLevelDamageFactor() == 42));
@@ -842,14 +842,14 @@ SCENARIO("Pokemon")
 
 			GIVEN("setMove")
 			{
-				WHEN("calling with NO_MOVE_ID")
+				WHEN("calling with EMPTY_MOVE_ID")
 				{
-					MoveMeta meta{.mMoveID = NO_MOVE_ID, .mPPMaxAmount = 5, .mPPDefaultAmount = 2};
+					MoveMeta meta{.mMoveID = EMPTY_MOVE_ID, .mPPMaxAmount = 5, .mPPDefaultAmount = 2};
 					pokemon.setMove(0, meta);
 
 					THEN("the pokemon's move ID is set and the PP amounts are set to 0")
 					{
-						CHECK((pokemon.getMoveID(0) == NO_MOVE_ID));
+						CHECK((pokemon.getMoveID(0) == EMPTY_MOVE_ID));
 						CHECK((pokemon.getMaxPP(0) == 0));
 						CHECK((pokemon.getCurrentPP(0) == 0));
 					}

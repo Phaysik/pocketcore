@@ -1,8 +1,8 @@
 /*! @file builtinMoveID.h
 	@brief Defines identifiers for moves compiled into PocketCore.
-	@date 11/16/2026
+	@date 11/30/2026
 	@since 0.5.2
-	@version 0.12.56
+	@version 0.12.58
 	@author Matthew Moore
 */
 
@@ -69,7 +69,7 @@ namespace PocketCore::Move
 	}
 
 	/*! @brief The stable identifier representing no move. */
-	inline constexpr MoveID NO_MOVE_ID{toMoveID(BuiltinMoveID::None)};
+	inline constexpr MoveID EMPTY_MOVE_ID{toMoveID(BuiltinMoveID::None)};
 } // namespace PocketCore::Move
 
 #endif

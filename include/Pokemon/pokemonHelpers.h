@@ -1,8 +1,8 @@
 /*! @file pokemonHelpers.h
 	@brief Houses free functions that aide in handling pokemon.
-	@date 11/28/2026
+	@date 11/30/2026
 	@since 0.12.28
-	@version 0.12.57
+	@version 0.12.58
 	@author Matthew Moore
 */
 
@@ -55,8 +55,8 @@ namespace PocketCore::Pokemon
 	using PocketCore::Item::ItemID;
 	using PocketCore::Item::NO_ITEM_ID;
 	using PocketCore::Learnset::LearnsetMeta;
+	using PocketCore::Move::EMPTY_MOVE_ID;
 	using PocketCore::Move::MoveID;
-	using PocketCore::Move::NO_MOVE_ID;
 	using PocketCore::Nature::NatureID;
 	using PocketCore::Nature::NO_NATURE_ID;
 	using PocketCore::Registry::Ability::AbilityRegistry;
@@ -169,27 +169,27 @@ namespace PocketCore::Pokemon
 		@param[in] moveIDs Read-only, non-owning span of supplied IDs; an empty span requests generation. Borrowed only for this call.
 		@param[in,out] validMoveIDs Caller-owned destination. Supplied IDs overwrite its prefix; remaining slots retain their prior
 		 contents before duplicate compaction. Unused slots should initially contain @p duplicateEntryMoveReplacer. Generation overwrites
-		 the entire array and fills unused slots with @ref PocketCore::Move::NO_MOVE_ID. No reference is retained.
+		 the entire array and fills unused slots with @ref PocketCore::Move::EMPTY_MOVE_ID. No reference is retained.
 		@param[in] moveRegistry Registry borrowed to validate supplied or generated IDs and the replacement ID; no reference is retained.
 		@param[in] learnsetMeta Learnset borrowed only for generation; no reference is retained.
 		@param[in] encounterData Encounter origin borrowed only for generation; egg encounters permit egg moves. No reference is retained.
 		@param[in] pokemonEncounterLevel Encounter-level cap applied to generated level-up and egg moves; ignored for supplied IDs.
 		@param[in] duplicateEntryMoveReplacer Registered ID used as the duplicate-replacement and compaction sentinel for supplied moves;
-		 defaults to @ref PocketCore::Move::NO_MOVE_ID and is ignored for generation.
+		 defaults to @ref PocketCore::Move::EMPTY_MOVE_ID and is ignored for generation.
 		@return Success when validation or generation succeeds; otherwise,
 		 @ref PocketCore::Validation::Move::MoveError::MISSING_MOVE_METADATA for an unregistered supplied or generated move, or
 		 @ref PocketCore::Validation::Move::MoveError::DUPLICATE_REPLACEMENT_MISSING_METADATA for an unregistered replacement ID.
 		@note Invalid supplied metadata leaves the destination unchanged. A missing replacement ID is reported after the supplied prefix
-		 has been copied. Failed generation clears the entire destination to @ref PocketCore::Move::NO_MOVE_ID.
+		 has been copied. Failed generation clears the entire destination to @ref PocketCore::Move::EMPTY_MOVE_ID.
 		@since 0.12.51
-		@version 0.12.54
+		@version 0.12.58
 	*/
 	ATTR_NODISCARD std::expected<void, MoveError> getValidPokemonMoves(const std::span<const MoveID> moveIDs,
 																	   std::array<MoveID, MAX_MOVES_PER_POKEMON> &validMoveIDs,
 																	   const MoveRegistry &moveRegistry, const LearnsetMeta &learnsetMeta,
 																	   const PokemonEncounter &encounterData,
 																	   const us pokemonEncounterLevel,
-																	   const MoveID duplicateEntryMoveReplacer = NO_MOVE_ID);
+																	   const MoveID duplicateEntryMoveReplacer = EMPTY_MOVE_ID);
 
 	/*!
 		@since 0.12.51
@@ -236,7 +236,7 @@ namespace PocketCore::Pokemon
 	/*! @brief Generates the moves available to a Pokemon from its learnset and encounter.
 		@details Selects level-up moves whose requirements do not exceed @p pokemonEncounterLevel. For egg encounters, eligible egg moves
 		are also selected and take precedence over level-up entries with the same ID. Duplicate entries are ignored, selected moves are
-		placed at the start of @p moveIDs, and unused slots are filled with @ref PocketCore::Move::NO_MOVE_ID. Every resulting ID is
+		placed at the start of @p moveIDs, and unused slots are filled with @ref PocketCore::Move::EMPTY_MOVE_ID. Every resulting ID is
 		validated against @p moveRegistry.
 		@param[out] moveIDs The fixed-size array receiving generated moves and empty-slot sentinels.
 		@param[in] moveRegistry The registry used to verify generated move metadata.
@@ -247,7 +247,7 @@ namespace PocketCore::Pokemon
 	   PocketCore::Validation::Move::MoveError::MISSING_MOVE_METADATA.
 		@note For @p n learnset entries, selection takes O(n log n) time and O(n) auxiliary space.
 		@since 0.12.51
-		@version 0.12.51
+		@version 0.12.58
 	*/
 	ATTR_NODISCARD std::expected<void, MoveError> fillWithValidMoves(std::array<MoveID, MAX_MOVES_PER_POKEMON> &moveIDs,
 																	 const MoveRegistry &moveRegistry, const LearnsetMeta &learnsetMeta,
