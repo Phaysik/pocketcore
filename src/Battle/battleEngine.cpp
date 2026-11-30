@@ -21,6 +21,7 @@
 
 #include "Ability/abilityID.h"
 #include "Ability/abilityMeta.h"
+#include "Ability/builtInAbilityID.h"
 #include "Battle/battleAction.h"
 #include "Battle/battleHelpers.h"
 #include "Battle/battleRandomSources.h"
@@ -35,11 +36,13 @@
 #include "Effect/effectMeta.h"
 #include "Effect/effectSourceAndSuppression.h"
 #include "Effect/effectTrigger.h"
+#include "Item/builtInItemID.h"
 #include "Item/itemID.h"
 #include "Item/itemMeta.h"
 #include "Move/moveHitPolicy.h"
 #include "Move/moveID.h"
 #include "Move/moveMeta.h"
+#include "Nature/builtInNatureID.h"
 #include "Nature/natureID.h"
 #include "Nature/natureMeta.h"
 #include "Pokemon/pokemon.h"
@@ -67,15 +70,15 @@ namespace PocketCore::Battle
 	using PocketCore::Effect::EffectMeta;
 	using PocketCore::Effect::EffectSource;
 	using PocketCore::Effect::EffectTrigger;
+	using PocketCore::Item::EMPTY_ITEM_ID;
 	using PocketCore::Item::ItemID;
 	using PocketCore::Item::ItemMeta;
-	using PocketCore::Item::EMPTY_ITEM_ID;
 	using PocketCore::Move::FixedHitCount;
 	using PocketCore::Move::MoveID;
 	using PocketCore::Move::MoveMeta;
+	using PocketCore::Nature::EMPTY_NATURE_ID;
 	using PocketCore::Nature::NatureID;
 	using PocketCore::Nature::NatureMeta;
-	using PocketCore::Nature::EMPTY_NATURE_ID;
 	using PocketCore::Pokemon::Pokemon;
 	using PocketCore::Pokemon::PokemonAbilityEntry;
 	using PocketCore::Ruleset::RulesetPolicy;
@@ -933,7 +936,7 @@ namespace PocketCore::Battle
 		std::array<const AbilityMeta *, MAX_ABILITIES_PER_POKEMON> abilityMetas{};
 		std::ranges::transform(abilityEntries, abilityMetas.begin(), [this](const PokemonAbilityEntry abilityEntry) {
 			return abilityEntry.mAbilityID != EMPTY_ABILITY_ID ? mProvider->mAbilityRegistry->getAbilityMetadata(abilityEntry.mAbilityID)
-															: nullptr;
+															   : nullptr;
 		});
 
 		const std::span<const ItemID> itemIDs{pokemon->getItemsIDsArray()};

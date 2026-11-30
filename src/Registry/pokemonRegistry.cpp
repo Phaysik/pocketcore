@@ -21,9 +21,11 @@
 #include "Core/typedefs.h"
 #include "Item/itemID.h"
 #include "Learnset/learnsetMeta.h"
+#include "Location/builtInLocationID.h"
 #include "Location/locationID.h"
 #include "Move/moveID.h"
 #include "Nature/natureID.h"
+#include "Pokemon/builtInPokemonID.h"
 #include "Pokemon/pokemon.h"
 #include "Pokemon/pokemonEncounter.h"
 #include "Pokemon/pokemonHelpers.h"
@@ -53,6 +55,7 @@ namespace PocketCore::Registry::Pokemon
 	using PocketCore::Location::LocationID;
 	using PocketCore::Move::MoveID;
 	using PocketCore::Nature::NatureID;
+	using PocketCore::Pokemon::EMPTY_POKEMON_ID;
 	using PocketCore::Pokemon::getPokemonLevel;
 	using PocketCore::Pokemon::getValidPokemonAbilities;
 	using PocketCore::Pokemon::getValidPokemonEVs;
@@ -60,7 +63,6 @@ namespace PocketCore::Registry::Pokemon
 	using PocketCore::Pokemon::getValidPokemonIVs;
 	using PocketCore::Pokemon::getValidPokemonMoves;
 	using PocketCore::Pokemon::getValidPokemonNatures;
-	using PocketCore::Pokemon::EMPTY_POKEMON_ID;
 	using PocketCore::Pokemon::Pokemon;
 	using PocketCore::Pokemon::POKEMON_STAT_COUNT;
 	using PocketCore::Pokemon::PokemonAbilityEntry;
