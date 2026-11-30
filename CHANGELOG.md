@@ -6,6 +6,17 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/2.0.0/),
 
 ## [0.12.58] - 2026-11-30
 
+### Added
+
+- Added Doxygen for `getValidPokemonAbilities()`, `getValidPokemonItems()`, `getValidPokemonIVs()`, `getValidPokemonEVs()`, `getAbilitiesFromAbilityPool()`, `getEggAbilities()`, and `getItemsFromItemPool()`, covering source precedence, duplicate compaction, randomness, error results, destination effects, and complexity.
+
+### Changed
+
+- Renamed every `NO_*_ID` sentinel to `EMPTY_*_ID`: ability, effect, egg group, item, learnset, location, move, multiplier, nature, Pokemon, status, terrain, and type. Test-case names and fixtures were updated to match.
+- Moved the ability, effect, item, learnset, location, multiplier, nature, Pokemon, status, terrain, and type sentinels from their `*ID.h` headers into the matching `builtIn*ID.h` headers, alongside the existing move and egg-group sentinels. Each is now defined from its catalog's `None` entry instead of value-initialization; the values are unchanged. Include `builtIn*ID.h` to use a sentinel.
+- Changed the example battle in `main.cpp` to create Blastoise and Charizard through `PokemonRegistry::instantiate()` at level 50 with default random sources, instead of hand-built metadata, moves, abilities, items, and natures. It exits with `EXIT_FAILURE` if instantiation fails.
+- Changed the terrain-setter handlers to use fully qualified `PocketCore::Terrain` using-declarations and removed unused includes from the terrain handlers, `pokemonEncounter.h`, `locationMeta.h`, and `pokemonMeta.h`.
+
 ## [0.12.57] - 2026-11-30
 
 ### Added
