@@ -1,8 +1,8 @@
 /*! @file locationRegistry.test.cpp
 	@brief C++ file for running tests for the LocationRegistry.
-	@date 11/09/2026
+	@date 11/30/2026
 	@since 0.12.51
-	@version 0.12.54
+	@version 0.12.58
 	@author Matthew Moore
 */
 
@@ -29,12 +29,12 @@
 using PocketCore::Configuration::LocationRegistryConfiguration;
 using PocketCore::Core::ub;
 using PocketCore::Location::BuiltinLocationID;
+using PocketCore::Location::EMPTY_LOCATION_ID;
 using PocketCore::Location::LOCATION_NAME_NONE;
 using PocketCore::Location::LOCATION_NAME_PROFESSOR_OAKS_LAB;
 using PocketCore::Location::LOCATION_NAME_ROUTE1;
 using PocketCore::Location::LocationID;
 using PocketCore::Location::LocationMeta;
-using PocketCore::Location::NO_LOCATION_ID;
 using PocketCore::Location::toLocationID;
 using PocketCore::Registry::Location::LocationRegistry;
 using PocketCore::Validation::Registry::RegistryError;
@@ -93,7 +93,7 @@ SCENARIO("LocationRegistry")
 				.mLocationID = toLocationID(BuiltinLocationID::None),
 			};
 
-			CHECK((expected == *registry.getLocationMetadata(NO_LOCATION_ID)));
+			CHECK((expected == *registry.getLocationMetadata(EMPTY_LOCATION_ID)));
 		}
 	}
 
@@ -188,7 +188,7 @@ SCENARIO("LocationRegistry")
 
 		THEN("the internal array index is retrieved by valid Location ID")
 		{
-			std::optional<ub> locationIndex{registry.findIndexByLocationID(NO_LOCATION_ID)};
+			std::optional<ub> locationIndex{registry.findIndexByLocationID(EMPTY_LOCATION_ID)};
 
 			REQUIRE(locationIndex.has_value());
 			// NOLINTNEXTLINE(bugprone-unchecked-optional-access)
@@ -220,7 +220,7 @@ SCENARIO("LocationRegistry")
 
 			THEN("a known location ID has an entry")
 			{
-				CHECK(registry.hasLocation(NO_LOCATION_ID));
+				CHECK(registry.hasLocation(EMPTY_LOCATION_ID));
 			}
 		}
 	}

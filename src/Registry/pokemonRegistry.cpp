@@ -1,8 +1,8 @@
 /*! @file pokemonRegistry.cpp
 	@brief Contains the pokemon registry implementation
-	@date 11/23/2026
+	@date 11/30/2026
 	@since 0.12.28
-	@version 0.12.57
+	@version 0.12.58
 	@author Matthew Moore
 */
 
@@ -49,8 +49,8 @@ namespace PocketCore::Registry::Pokemon
 	using PocketCore::Core::us;
 	using PocketCore::Item::ItemID;
 	using PocketCore::Learnset::LearnsetMeta;
+	using PocketCore::Location::EMPTY_LOCATION_ID;
 	using PocketCore::Location::LocationID;
-	using PocketCore::Location::NO_LOCATION_ID;
 	using PocketCore::Move::MoveID;
 	using PocketCore::Nature::NatureID;
 	using PocketCore::Pokemon::getPokemonLevel;
@@ -107,7 +107,7 @@ namespace PocketCore::Registry::Pokemon
 		{
 			const std::size_t index{*pokemonSpec.mEncounterIndex};
 
-			if (index >= pokemonMeta->mEncounters.size() || pokemonMeta->mEncounters.at(index).mLocationID == NO_LOCATION_ID)
+			if (index >= pokemonMeta->mEncounters.size() || pokemonMeta->mEncounters.at(index).mLocationID == EMPTY_LOCATION_ID)
 			{
 				return std::unexpected{RegistryError::EncounterNotFound};
 			}

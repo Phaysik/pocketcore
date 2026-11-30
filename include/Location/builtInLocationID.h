@@ -1,8 +1,8 @@
 /*! @file builtinLocationID.h
 	@brief Defines identifiers for locations compiled into PocketCore.
-	@date 11/09/2026
+	@date 11/30/2026
 	@since 0.12.51
-	@version 0.12.54
+	@version 0.12.58
 	@author Matthew Moore
 */
 
@@ -49,6 +49,9 @@ namespace PocketCore::Location
 	{
 		return LocationID{std::to_underlying(builtinLocationID)};
 	}
+
+	/*! @brief The stable identifier representing no location. */
+	inline constexpr LocationID EMPTY_LOCATION_ID{toLocationID(BuiltinLocationID::None)};
 } // namespace PocketCore::Location
 
 #endif

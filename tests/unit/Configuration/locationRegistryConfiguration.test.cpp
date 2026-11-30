@@ -1,8 +1,8 @@
 /*! @file locationRegistryConfiguration.test.cpp
 	@brief C++ file for running tests for the LocationRegistryConfiguration.
-	@date 11/03/2026
+	@date 11/30/2026
 	@since 0.12.51
-	@version 0.12.53
+	@version 0.12.58
 	@author Matthew Moore
 */
 
@@ -35,11 +35,11 @@ using PocketCore::Configuration::RegistryError;
 using PocketCore::Core::ub;
 using PocketCore::Core::us;
 using PocketCore::Location::BuiltinLocationID;
+using PocketCore::Location::EMPTY_LOCATION_ID;
 using PocketCore::Location::LOCATION_NAME_NONE;
 using PocketCore::Location::LOCATION_NAME_ROUTE1;
 using PocketCore::Location::LocationID;
 using PocketCore::Location::LocationMeta;
-using PocketCore::Location::NO_LOCATION_ID;
 using PocketCore::Location::toLocationID;
 using PocketCore::Registry::Location::LocationRegistry;
 using PocketCore::Testing::ensureLoggerInitialized;
@@ -87,7 +87,7 @@ SCENARIO("LocationRegistryConfiguration")
 				.mLocationID = toLocationID(BuiltinLocationID::None),
 			};
 
-			CHECK((expected == *config.getLocationMetadata(NO_LOCATION_ID)));
+			CHECK((expected == *config.getLocationMetadata(EMPTY_LOCATION_ID)));
 		}
 	}
 
@@ -159,7 +159,7 @@ SCENARIO("LocationRegistryConfiguration")
 
 			THEN("a known location ID has an entry")
 			{
-				CHECK(config.hasLocation(NO_LOCATION_ID));
+				CHECK(config.hasLocation(EMPTY_LOCATION_ID));
 			}
 		}
 	}
@@ -498,7 +498,7 @@ SCENARIO("LocationRegistryConfiguration")
 				CHECK(config.getRegisteredLocations().empty());
 				CHECK_FALSE(config.hasLocation(LOCATION_NAME_NONE));
 				CHECK_FALSE(config.hasLocation(added.value()));
-				CHECK((config.getLocationMetadata(NO_LOCATION_ID) == nullptr));
+				CHECK((config.getLocationMetadata(EMPTY_LOCATION_ID) == nullptr));
 			}
 
 			THEN("subsequent additions do not reuse stable IDs")

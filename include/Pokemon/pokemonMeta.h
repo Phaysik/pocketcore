@@ -72,7 +72,7 @@ namespace PocketCore::Pokemon
 
 			// NOLINTBEGIN(misc-non-private-member-variables-in-classes,cppcoreguidelines-non-private-member-variables-in-classes)
 
-			/*! @brief The species-specific encounters; entries with NO_LOCATION_ID are unused slots. */
+			/*! @brief The species-specific encounters; entries with EMPTY_LOCATION_ID are unused slots. */
 			std::array<PokemonEncounter, MAX_ENCOUNTERS_PER_POKEMON> mEncounters{};
 
 			/*! @brief The Pokemon's pool of available items. */

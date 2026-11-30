@@ -1,8 +1,8 @@
 /*! @file pokemonRegistry.test.cpp
 	@brief C++ file for running tests for the PokemonRegistry.
-	@date 11/23/2026
+	@date 11/30/2026
 	@since 0.12.20
-	@version 0.12.56
+	@version 0.12.58
 	@author Matthew Moore
 */
 
@@ -885,7 +885,7 @@ SCENARIO("PokemonRegistry")
 				}
 			}
 
-			WHEN("calling with an encounter index that points to NO_LOCATION_ID")
+			WHEN("calling with an encounter index that points to EMPTY_LOCATION_ID")
 			{
 				spec.mEncounterIndex = 0;
 
