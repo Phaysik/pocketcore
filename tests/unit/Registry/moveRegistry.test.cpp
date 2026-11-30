@@ -1,8 +1,8 @@
 /*! @file moveRegistry.test.cpp
 	@brief C++ file for running tests for the MoveRegistry.
-	@date 11/16/2026
+	@date 11/30/2026
 	@since 0.6.0
-	@version 0.12.56
+	@version 0.12.58
 	@author Matthew Moore
 */
 
@@ -39,10 +39,10 @@ using PocketCore::Effect::BuiltinEffectID;
 using PocketCore::Effect::toEffectID;
 using PocketCore::Move::baseAttackEffects;
 using PocketCore::Move::BuiltinMoveID;
+using PocketCore::Move::EMPTY_MOVE_ID;
 using PocketCore::Move::MOVE_NAME_NONE;
 using PocketCore::Move::MoveID;
 using PocketCore::Move::MoveMeta;
-using PocketCore::Move::NO_MOVE_ID;
 using PocketCore::Move::toMoveID;
 using PocketCore::Registry::Move::MoveRegistry;
 using PocketCore::Type::BuiltinTypeID;
@@ -453,7 +453,7 @@ SCENARIO("MoveRegistry")
 				.mMoveID = toMoveID(BuiltinMoveID::None),
 			};
 
-			CHECK((expected == *registry.getMoveMetadata(NO_MOVE_ID)));
+			CHECK((expected == *registry.getMoveMetadata(EMPTY_MOVE_ID)));
 		}
 	}
 
@@ -549,7 +549,7 @@ SCENARIO("MoveRegistry")
 
 		THEN("the internal array index is retrieved by valid Move ID")
 		{
-			std::optional<ub> moveIndex{registry.findIndexByMoveID(NO_MOVE_ID)};
+			std::optional<ub> moveIndex{registry.findIndexByMoveID(EMPTY_MOVE_ID)};
 
 			REQUIRE(moveIndex.has_value());
 			// NOLINTNEXTLINE(bugprone-unchecked-optional-access)
@@ -581,7 +581,7 @@ SCENARIO("MoveRegistry")
 
 			THEN("a known move ID has an entry")
 			{
-				CHECK(registry.hasMove(NO_MOVE_ID));
+				CHECK(registry.hasMove(EMPTY_MOVE_ID));
 			}
 		}
 	}

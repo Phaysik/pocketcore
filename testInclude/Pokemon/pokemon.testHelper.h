@@ -31,7 +31,6 @@
 namespace PocketCore::Testing
 {
 	using PocketCore::Ability::AbilityID;
-	using PocketCore::Ability::NO_ABILITY_ID;
 	using PocketCore::Configuration::MAX_ABILITIES_PER_POKEMON;
 	using PocketCore::Configuration::MAX_ITEMS_PER_POKEMON;
 	using PocketCore::Configuration::MAX_MOVES_PER_POKEMON;

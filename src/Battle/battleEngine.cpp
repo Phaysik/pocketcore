@@ -1,8 +1,8 @@
 /*! @file battleEngine.cpp
 	@brief Defines battle orchestration for fights between two Pokemon trainers.
-	@date 11/13/2026
+	@date 11/30/2026
 	@since 0.9.16
-	@version 0.12.55
+	@version 0.12.58
 	@author Matthew Moore
 */
 
@@ -56,7 +56,7 @@ namespace PocketCore::Battle
 {
 	using PocketCore::Ability::AbilityID;
 	using PocketCore::Ability::AbilityMeta;
-	using PocketCore::Ability::NO_ABILITY_ID;
+	using PocketCore::Ability::EMPTY_ABILITY_ID;
 	using PocketCore::Configuration::MAX_ABILITIES_PER_POKEMON;
 	using PocketCore::Configuration::MAX_ACTIVE_TERRAINS_ON_FIELD;
 	using PocketCore::Configuration::MAX_ACTIVE_WEATHERS_ON_FIELD;
@@ -932,7 +932,7 @@ namespace PocketCore::Battle
 		const std::span<const PokemonAbilityEntry> abilityEntries{pokemon->getAbilityEntriesArray()};
 		std::array<const AbilityMeta *, MAX_ABILITIES_PER_POKEMON> abilityMetas{};
 		std::ranges::transform(abilityEntries, abilityMetas.begin(), [this](const PokemonAbilityEntry abilityEntry) {
-			return abilityEntry.mAbilityID != NO_ABILITY_ID ? mProvider->mAbilityRegistry->getAbilityMetadata(abilityEntry.mAbilityID)
+			return abilityEntry.mAbilityID != EMPTY_ABILITY_ID ? mProvider->mAbilityRegistry->getAbilityMetadata(abilityEntry.mAbilityID)
 															: nullptr;
 		});
 

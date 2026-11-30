@@ -63,7 +63,7 @@ namespace PocketCore::Pokemon
 	using PocketCore::Ability::ABILITY_CLASSIFICATION_HIDDEN;
 	using PocketCore::Ability::ABILITY_CLASSIFICATION_STANDARD;
 	using PocketCore::Ability::AbilityMeta;
-	using PocketCore::Ability::NO_ABILITY_ID;
+	using PocketCore::Ability::EMPTY_ABILITY_ID;
 	using PocketCore::Battle::BattleRandomSources;
 	using PocketCore::Configuration::BREEDING_ABILITY_MAXIMUM;
 	using PocketCore::Configuration::BREEDING_ABILITY_MINIMUM;
@@ -402,7 +402,7 @@ namespace PocketCore::Pokemon
 			const auto eligibleAbilityCount{
 				static_cast<std::size_t>(
 					std::ranges::count_if(abilityRegistry.getRegisteredAbilities(),
-										  [](const AbilityMeta &meta) noexcept { return meta.mAbilityID != NO_ABILITY_ID; })),
+										  [](const AbilityMeta &meta) noexcept { return meta.mAbilityID != EMPTY_ABILITY_ID; })),
 			};
 
 			if (eligibleAbilityCount < MAX_ABILITIES_PER_POKEMON)
@@ -637,7 +637,7 @@ namespace PocketCore::Pokemon
 
 		for (const PokemonAbilityEntry &entry : abilityPool)
 		{
-			if (entry.mAbilityID == NO_ABILITY_ID)
+			if (entry.mAbilityID == EMPTY_ABILITY_ID)
 			{
 				continue;
 			}
@@ -730,13 +730,13 @@ namespace PocketCore::Pokemon
 		};
 
 		std::ranges::stable_partition(validAbilityEntries,
-									  [](const PokemonAbilityEntry &abilityEntry) { return abilityEntry.mAbilityID == NO_ABILITY_ID; });
+									  [](const PokemonAbilityEntry &abilityEntry) { return abilityEntry.mAbilityID == EMPTY_ABILITY_ID; });
 
 		std::size_t destinationIndex{0};
 
 		for (const PokemonAbilityEntry &abilityEntry :
 			 abilityEntries | std::views::filter([](const PokemonAbilityEntry &abilityEntry) noexcept {
-				 return abilityEntry.mAbilityID != NO_ABILITY_ID;
+				 return abilityEntry.mAbilityID != EMPTY_ABILITY_ID;
 			 }))
 		{
 			const ub inheritanceChance{
@@ -753,7 +753,7 @@ namespace PocketCore::Pokemon
 		}
 
 		std::ranges::stable_partition(validAbilityEntries,
-									  [](const PokemonAbilityEntry &abilityEntry) { return abilityEntry.mAbilityID != NO_ABILITY_ID; });
+									  [](const PokemonAbilityEntry &abilityEntry) { return abilityEntry.mAbilityID != EMPTY_ABILITY_ID; });
 
 		return {};
 	}

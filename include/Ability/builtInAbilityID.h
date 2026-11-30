@@ -1,8 +1,8 @@
 /*! @file builtinAbilityID.h
 	@brief Defines identifiers for abilities compiled into PocketCore.
-	@date 11/16/2026
+	@date 11/30/2026
 	@since 0.4.0
-	@version 0.12.56
+	@version 0.12.58
 	@author Matthew Moore
 */
 
@@ -76,6 +76,9 @@ namespace PocketCore::Ability
 	{
 		return AbilityID{std::to_underlying(builtinAbilityID)};
 	}
+
+	/*! @brief The stable identifier representing no ability. */
+	inline constexpr AbilityID EMPTY_ABILITY_ID{toAbilityID(BuiltinAbilityID::None)};
 } // namespace PocketCore::Ability
 
 #endif

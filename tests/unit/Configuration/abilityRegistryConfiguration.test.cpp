@@ -1,8 +1,8 @@
 /*! @file abilityRegistryConfiguration.test.cpp
 	@brief C++ file for running tests for the AbilityRegistryConfiguration.
-	@date 11/03/2026
+	@date 11/30/2026
 	@since 0.4.0
-	@version 0.12.53
+	@version 0.12.58
 	@author Matthew Moore
 */
 
@@ -37,7 +37,7 @@ using PocketCore::Ability::ABILITY_NAME_NONE;
 using PocketCore::Ability::AbilityID;
 using PocketCore::Ability::AbilityMeta;
 using PocketCore::Ability::BuiltinAbilityID;
-using PocketCore::Ability::NO_ABILITY_ID;
+using PocketCore::Ability::EMPTY_ABILITY_ID;
 using PocketCore::Ability::toAbilityID;
 using PocketCore::Battle::BattleEventID;
 using PocketCore::Battle::BattleEventRole;
@@ -97,7 +97,7 @@ SCENARIO("AbilityRegistryConfiguration")
 				.mAbilityID = toAbilityID(BuiltinAbilityID::None),
 			};
 
-			CHECK((expected == *config.getAbilityMetadata(NO_ABILITY_ID)));
+			CHECK((expected == *config.getAbilityMetadata(EMPTY_ABILITY_ID)));
 		}
 	}
 
@@ -169,7 +169,7 @@ SCENARIO("AbilityRegistryConfiguration")
 
 			THEN("a known ability ID has an entry")
 			{
-				CHECK(config.hasAbility(NO_ABILITY_ID));
+				CHECK(config.hasAbility(EMPTY_ABILITY_ID));
 			}
 		}
 	}
@@ -681,7 +681,7 @@ SCENARIO("AbilityRegistryConfiguration")
 				CHECK(config.getRegisteredAbilities().empty());
 				CHECK_FALSE(config.hasAbility(ABILITY_NAME_NONE));
 				CHECK_FALSE(config.hasAbility(added.value()));
-				CHECK((config.getAbilityMetadata(NO_ABILITY_ID) == nullptr));
+				CHECK((config.getAbilityMetadata(EMPTY_ABILITY_ID) == nullptr));
 			}
 
 			THEN("subsequent additions do not reuse stable IDs")

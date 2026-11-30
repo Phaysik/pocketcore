@@ -1,8 +1,8 @@
 /*! @file main.cpp
 	@brief Contains the function definitions for creating a main
-	@date 10/27/2026
+	@date 11/30/2026
 	@since 0.1.0
-	@version 0.12.53
+	@version 0.12.58
 	@author Matthew Moore
 */
 
@@ -12,7 +12,6 @@
 #include <memory>
 #include <string_view>
 
-#include "Ability/abilityID.h"
 #include "Ability/builtInAbilityID.h"
 #include "Battle/battleAction.h"
 #include "Battle/battleEngine.h"
@@ -38,7 +37,6 @@
 #include "Nature/builtInNatureID.h"
 #include "Pokemon/builtInPokemonID.h"
 #include "Pokemon/pokemon.h"
-#include "Pokemon/pokemonMeta.h"
 #include "Registry/effectRegistry.h"
 #include "Registry/pokemonRegistry.h"
 #include "Registry/registryProvider.h"
@@ -50,14 +48,14 @@
 
 /*! @brief The entry point for the program
 	@since 0.1.0
-	@version 0.12.53
+	@version 0.12.58
 	@author Matthew Moore
 	@return int The status code of the program
 */
 int main()
 {
 	using PocketCore::Ability::BuiltinAbilityID;
-	using PocketCore::Ability::NO_ABILITY_ID;
+	using PocketCore::Ability::EMPTY_ABILITY_ID;
 	using PocketCore::Ability::toAbilityID;
 	using PocketCore::Battle::BattleAction;
 	using PocketCore::Battle::BattleEngine;

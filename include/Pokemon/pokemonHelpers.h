@@ -46,7 +46,7 @@
 namespace PocketCore::Pokemon
 {
 	using PocketCore::Ability::AbilityID;
-	using PocketCore::Ability::NO_ABILITY_ID;
+	using PocketCore::Ability::EMPTY_ABILITY_ID;
 	using PocketCore::Battle::BattleRandomSources;
 	using PocketCore::Configuration::MAX_ABILITIES_PER_POKEMON;
 	using PocketCore::Configuration::MAX_ITEMS_PER_POKEMON;
@@ -70,7 +70,7 @@ namespace PocketCore::Pokemon
 	using PocketCore::Validation::Nature::NatureError;
 	using PocketCore::Validation::Pokemon::PokemonError;
 
-	inline constexpr PokemonAbilityEntry DEFAULT_ABILITY_REPLACEMENT_VALUE{.mAbilityID = NO_ABILITY_ID};
+	inline constexpr PokemonAbilityEntry DEFAULT_ABILITY_REPLACEMENT_VALUE{.mAbilityID = EMPTY_ABILITY_ID};
 
 	/*! @brief Writes a Pokemon with stable identifier names resolved from runtime registries.
 		@details Ability, item, type, status, and move identifiers are printed with their registered names. Missing registry entries are
@@ -140,7 +140,7 @@ namespace PocketCore::Pokemon
 
 	/*!
 		@since 0.12.51
-		@version 0.12.54
+		@version 0.12.58
 	*/
 	ATTR_NODISCARD std::expected<void, AbilityError> getValidPokemonAbilities(
 		const std::span<const PokemonAbilityEntry> abilityEntries,
@@ -209,7 +209,7 @@ namespace PocketCore::Pokemon
 
 	/*!
 		@since 0.12.53
-		@version 0.12.53
+		@version 0.12.58
 	*/
 	ATTR_NODISCARD std::expected<void, AbilityError> getAbilitiesFromAbilityPool(
 		std::array<PokemonAbilityEntry, MAX_ABILITIES_PER_POKEMON> &validAbilityEntries,
@@ -218,7 +218,7 @@ namespace PocketCore::Pokemon
 
 	/*!
 		@since 0.12.53
-		@version 0.12.53
+		@version 0.12.58
 	*/
 	ATTR_NODISCARD std::expected<void, AbilityError> getEggAbilities(
 		std::array<PokemonAbilityEntry, MAX_ABILITIES_PER_POKEMON> &validAbilityEntries, const PokemonBreedingContext &breedingContext,

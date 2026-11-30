@@ -63,7 +63,7 @@
 using PocketCore::Ability::AbilityClassification;
 using PocketCore::Ability::AbilityID;
 using PocketCore::Ability::BuiltinAbilityID;
-using PocketCore::Ability::NO_ABILITY_ID;
+using PocketCore::Ability::EMPTY_ABILITY_ID;
 using PocketCore::Ability::toAbilityID;
 using PocketCore::Battle::BattleRandomSources;
 using PocketCore::Configuration::AbilityRegistryConfiguration;
@@ -427,9 +427,9 @@ SCENARIO("Pokemon free function")
 				}
 			}
 
-			WHEN("calling with NO_ABILITY_ID")
+			WHEN("calling with EMPTY_ABILITY_ID")
 			{
-				std::array<PokemonAbilityEntry, MAX_ABILITIES_PER_POKEMON> abilityEntries{{{.mAbilityID = NO_ABILITY_ID}}};
+				std::array<PokemonAbilityEntry, MAX_ABILITIES_PER_POKEMON> abilityEntries{{{.mAbilityID = EMPTY_ABILITY_ID}}};
 				std::array<PokemonAbilityEntry, MAX_ABILITY_POOL_PER_POKEMON> abilityPool{};
 
 				std::expected<void, AbilityError> result{
@@ -456,7 +456,7 @@ SCENARIO("Pokemon free function")
 
 				THEN("it successfully invalidates and returns an error")
 				{
-					PokemonAbilityEntry expected{.mAbilityID = NO_ABILITY_ID};
+					PokemonAbilityEntry expected{.mAbilityID = EMPTY_ABILITY_ID};
 
 					REQUIRE_FALSE(result.has_value());
 					CHECK((result.error() == AbilityError::MISSING_ABILITY_METADATA));
@@ -510,9 +510,9 @@ SCENARIO("Pokemon free function")
 				}
 			}
 
-			WHEN("calling with NO_ABILITY_ID")
+			WHEN("calling with EMPTY_ABILITY_ID")
 			{
-				std::array<PokemonAbilityEntry, MAX_ABILITIES_PER_POKEMON> abilityEntries{{{.mAbilityID = NO_ABILITY_ID}}};
+				std::array<PokemonAbilityEntry, MAX_ABILITIES_PER_POKEMON> abilityEntries{{{.mAbilityID = EMPTY_ABILITY_ID}}};
 				std::array<PokemonAbilityEntry, MAX_ABILITY_POOL_PER_POKEMON> abilityPool{};
 				encounterData.mAbilityEntries = abilityEntries;
 
@@ -541,7 +541,7 @@ SCENARIO("Pokemon free function")
 
 				THEN("it successfully invalidates and returns an error")
 				{
-					PokemonAbilityEntry expected{.mAbilityID = NO_ABILITY_ID};
+					PokemonAbilityEntry expected{.mAbilityID = EMPTY_ABILITY_ID};
 
 					REQUIRE_FALSE(result.has_value());
 					CHECK((result.error() == AbilityError::MISSING_ABILITY_METADATA));
@@ -667,7 +667,7 @@ SCENARIO("Pokemon free function")
 	{
 		std::array<PokemonAbilityEntry, MAX_ABILITIES_PER_POKEMON> validAbilityEntries{};
 		std::vector<PokemonAbilityEntry> abilityPool{
-			{.mAbilityID = NO_ABILITY_ID},
+			{.mAbilityID = EMPTY_ABILITY_ID},
 			{.mAbilityID = toAbilityID(BuiltinAbilityID::Blaze), .mClassification = AbilityClassification::Standard},
 			{.mAbilityID = toAbilityID(BuiltinAbilityID::Guts), .mClassification = AbilityClassification::Standard},
 			{.mAbilityID = toAbilityID(BuiltinAbilityID::SolarPower), .mClassification = AbilityClassification::Hidden},
@@ -845,7 +845,7 @@ SCENARIO("Pokemon free function")
 					{
 						REQUIRE(result.has_value());
 						CHECK(std::ranges::all_of(validAbilityEntries,
-												  [](const PokemonAbilityEntry &entry) { return entry.mAbilityID == NO_ABILITY_ID; }));
+												  [](const PokemonAbilityEntry &entry) { return entry.mAbilityID == EMPTY_ABILITY_ID; }));
 					}
 				}
 
@@ -926,7 +926,7 @@ SCENARIO("Pokemon free function")
 					{
 						REQUIRE(result.has_value());
 						CHECK(std::ranges::all_of(validAbilityEntries,
-												  [](const PokemonAbilityEntry &entry) { return entry.mAbilityID == NO_ABILITY_ID; }));
+												  [](const PokemonAbilityEntry &entry) { return entry.mAbilityID == EMPTY_ABILITY_ID; }));
 					}
 				}
 
@@ -1010,7 +1010,7 @@ SCENARIO("Pokemon free function")
 					{
 						REQUIRE(result.has_value());
 						CHECK(std::ranges::all_of(validAbilityEntries,
-												  [](const PokemonAbilityEntry &entry) { return entry.mAbilityID == NO_ABILITY_ID; }));
+												  [](const PokemonAbilityEntry &entry) { return entry.mAbilityID == EMPTY_ABILITY_ID; }));
 					}
 				}
 
