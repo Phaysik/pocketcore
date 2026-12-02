@@ -1,8 +1,8 @@
 /*! @file battleEngine.cpp
 	@brief Defines battle orchestration for fights between two Pokemon trainers.
-	@date 11/30/2026
+	@date 12/01/2026
 	@since 0.9.16
-	@version 0.12.58
+	@version 0.12.59
 	@author Matthew Moore
 */
 
@@ -111,11 +111,11 @@ namespace PocketCore::Battle
 		}
 
 		// Every metadata registry used during setup and trigger execution must be available.
-		if (mProvider == nullptr || mEffectRegistry == nullptr || mProvider->mAbilityRegistry == nullptr
-			|| mProvider->mMoveRegistry == nullptr || mProvider->mItemRegistry == nullptr || mProvider->mTypeRegistry == nullptr
-			|| mProvider->mStatusRegistry == nullptr || mProvider->mWeatherRegistry == nullptr || mProvider->mTerrainRegistry == nullptr
-			|| mProvider->mMultiplierRegistry == nullptr || mProvider->mNatureRegistry == nullptr || mProvider->mPokemonRegistry == nullptr
-			|| mProvider->mLearnsetRegistry == nullptr || mProvider->mLocationRegistry == nullptr
+		if (mProvider == nullptr || mEffectRegistry == nullptr // LCOV_EXCL_BR - Unreachable; both are bound from references
+			|| mProvider->mAbilityRegistry == nullptr || mProvider->mMoveRegistry == nullptr || mProvider->mItemRegistry == nullptr
+			|| mProvider->mTypeRegistry == nullptr || mProvider->mStatusRegistry == nullptr || mProvider->mWeatherRegistry == nullptr
+			|| mProvider->mTerrainRegistry == nullptr || mProvider->mMultiplierRegistry == nullptr || mProvider->mNatureRegistry == nullptr
+			|| mProvider->mPokemonRegistry == nullptr || mProvider->mLearnsetRegistry == nullptr || mProvider->mLocationRegistry == nullptr
 			|| mProvider->mEggGroupRegistry == nullptr)
 		{
 			return std::unexpected{BattleEngineError::MissingRegistry};

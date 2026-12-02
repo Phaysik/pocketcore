@@ -1,8 +1,8 @@
 /*! @file battleEngine.h
 	@brief Declares battle orchestration for fights between two sides of Pokemon trainers.
-	@date 11/30/2026
+	@date 12/01/2026
 	@since 0.10.3
-	@version 0.12.58
+	@version 0.12.59
 	@author Matthew Moore
 */
 
@@ -107,16 +107,16 @@ namespace PocketCore::Battle
 			bool &mExecuting;
 	};
 
-	/*! @class BattleEngine Battle/battleEngine_copy.h
+	/*! @class BattleEngine Battle/battleEngine.h
 		@brief Orchestrates turns, switching, targeting, and metadata triggers for two sides of Pokemon trainers.
 		@details The engine owns only its @ref BattleState and uses registered effect metadata to apply effects. Party Pokemon, the
 	   @ref RegistryProvider, and the @ref EffectRegistry are non-owning dependencies that must outlive the engine. Switches execute before
 	   moves; moves execute by priority and effective speed. Equal ordering is resolved in favor of side A and then by active slot index to
 	   keep execution deterministic.
 		@warning Not thread-safe. The caller is responsible for synchronizing all access to the engine and its referenced Pokemon.
-		@date 11/30/2026
+		@date 12/01/2026
 		@since 0.10.3
-		@version 0.12.58
+		@version 0.12.59
 		@author Matthew Moore
 	*/
 	class BattleEngine
@@ -174,7 +174,7 @@ namespace PocketCore::Battle
 				@param[in] activePokemonPerSide Number of simultaneously active Pokemon required from each party. Must be greater than zero.
 				@return Void on success, or a validation error without starting the battle.
 				@since 0.10.3
-				@version 0.12.53
+				@version 0.12.59
 			*/
 			ATTR_NODISCARD std::expected<void, BattleEngineError> startBattle(const std::span<Pokemon *const> &partyA,
 																			  const std::span<Pokemon *const> &partyB,
