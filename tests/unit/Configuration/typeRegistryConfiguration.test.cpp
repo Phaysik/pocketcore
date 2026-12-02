@@ -2,7 +2,7 @@
 	@brief C++ file for running tests for the TypeRegistryConfiguration.
 	@date 11/30/2026
 	@since 0.2.19
-	@version 0.12.58
+	@version 0.12.59
 	@author Matthew Moore
 */
 
@@ -170,7 +170,7 @@ SCENARIO("TypeRegistryConfiguration")
 	{
 		WHEN("calling with an invalid defender name")
 		{
-			std::expected<std::span<const TypeEffectiveness>, RegistryError> result{config.getDefensiveColumn("Unknown")};
+			std::expected<std::array<TypeEffectiveness, MAX_TYPES>, RegistryError> result{config.getDefensiveColumn("Unknown")};
 
 			THEN("an error is returned")
 			{
@@ -181,7 +181,7 @@ SCENARIO("TypeRegistryConfiguration")
 
 		WHEN("calling with a valid attacker name")
 		{
-			std::expected<std::span<const TypeEffectiveness>, RegistryError> result{config.getDefensiveColumn(TYPE_NAME_FIRE)};
+			std::expected<std::array<TypeEffectiveness, MAX_TYPES>, RegistryError> result{config.getDefensiveColumn(TYPE_NAME_FIRE)};
 
 			std::array<TypeEffectiveness, MAX_TYPES> expectedMatchup{
 				NOT_DEFINED, E, NVE, SE, E, NVE, NVE, E, E, SE, E, E, NVE, SE, E, E, E, NVE, NVE, // NOLINT(readability-trailing-comma)
@@ -451,8 +451,9 @@ SCENARIO("TypeRegistryConfiguration")
 					REQUIRE(result.has_value());
 					REQUIRE(config.getDefensiveColumn(TYPE_NAME_FIRE).has_value());
 
+					const std::array<TypeEffectiveness, MAX_TYPES> defensiveColumn{config.getDefensiveColumn(TYPE_NAME_FIRE).value()};
 					const std::span<const TypeEffectiveness> column{
-						config.getDefensiveColumn(TYPE_NAME_FIRE).value() | std::views::take(config.getAmountRegistered()),
+						defensiveColumn | std::views::take(config.getAmountRegistered()),
 					};
 
 					CHECK(std::ranges::equal(column.first(shortColumn.size()), shortColumn));

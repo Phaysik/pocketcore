@@ -1,8 +1,8 @@
 /*! @file pokemonRegistry.test.cpp
 	@brief C++ file for running tests for the PokemonRegistry.
-	@date 11/30/2026
+	@date 12/01/2026
 	@since 0.12.20
-	@version 0.12.58
+	@version 0.12.59
 	@author Matthew Moore
 */
 
@@ -44,6 +44,12 @@
 #include "Pokemon/pokemonID.h"
 #include "Pokemon/pokemonInstantiationContext.h"
 #include "Pokemon/pokemonMeta.h"
+#include "Registry/abilityRegistry.h"
+#include "Registry/itemRegistry.h"
+#include "Registry/learnsetRegistry.h"
+#include "Registry/locationRegistry.h"
+#include "Registry/moveRegistry.h"
+#include "Registry/natureRegistry.h"
 #include "Registry/registryProvider.h"
 #include "Registry/registryProvider.testHelper.h"
 #include "Type/builtInTypeID.h"
@@ -97,6 +103,12 @@ using PocketCore::Pokemon::PokemonSpec;
 using PocketCore::Pokemon::SetLevelEncounter;
 using PocketCore::Pokemon::toPokemonID;
 using PocketCore::Pokemon::VariableLevelEncounter;
+using PocketCore::Registry::Ability::AbilityRegistry;
+using PocketCore::Registry::Item::ItemRegistry;
+using PocketCore::Registry::Learnset::LearnsetRegistry;
+using PocketCore::Registry::Location::LocationRegistry;
+using PocketCore::Registry::Move::MoveRegistry;
+using PocketCore::Registry::Nature::NatureRegistry;
 using PocketCore::Registry::Pokemon::PokemonInstantiationDependencies;
 using PocketCore::Registry::Pokemon::PokemonInstantiationError;
 using PocketCore::Registry::Pokemon::PokemonRegistry;
@@ -120,8 +132,48 @@ concept PubliclyStructurallyMutable = requires(Registry &registry) { registry.se
 
 static_assert(!PubliclyStructurallyMutable<PokemonRegistry>);
 
-// NOLINTBEGIN(misc-const-correctness,cppcoreguidelines-avoid-magic-numbers,readability-magic-numbers,readability-function-cognitive-complexity)
+namespace
+{
+	struct InstantiationRegistrySnapshot
+	{
+		public:
+			std::unique_ptr<const PokemonRegistry> mPokemonRegistry;
+			std::unique_ptr<const AbilityRegistry> mAbilityRegistry;
+			std::unique_ptr<const MoveRegistry> mMoveRegistry;
+			std::unique_ptr<const ItemRegistry> mItemRegistry;
+			std::unique_ptr<const NatureRegistry> mNatureRegistry;
+			std::unique_ptr<const LearnsetRegistry> mLearnsetRegistry;
+			std::unique_ptr<const LocationRegistry> mLocationRegistry;
+	};
 
+	inline InstantiationRegistrySnapshot snapshotRegistries(const PokemonRegistry &pokemonRegistry, const RegistryProvider &provider)
+	{
+		return {
+			.mPokemonRegistry = std::make_unique<const PokemonRegistry>(pokemonRegistry),
+			.mAbilityRegistry = std::make_unique<const AbilityRegistry>(*provider.mAbilityRegistry),
+			.mMoveRegistry = std::make_unique<const MoveRegistry>(*provider.mMoveRegistry),
+			.mItemRegistry = std::make_unique<const ItemRegistry>(*provider.mItemRegistry),
+			.mNatureRegistry = std::make_unique<const NatureRegistry>(*provider.mNatureRegistry),
+			.mLearnsetRegistry = std::make_unique<const LearnsetRegistry>(*provider.mLearnsetRegistry),
+			.mLocationRegistry = std::make_unique<const LocationRegistry>(*provider.mLocationRegistry),
+		};
+	}
+
+	// NOLINTNEXTLINE(readability-function-cognitive-complexity)
+	inline void checkRegistriesUnchanged(const InstantiationRegistrySnapshot &snapshot, const PokemonRegistry &pokemonRegistry,
+										 const RegistryProvider &provider)
+	{
+		CHECK((*snapshot.mPokemonRegistry == pokemonRegistry));
+		CHECK((*snapshot.mAbilityRegistry == *provider.mAbilityRegistry));
+		CHECK((*snapshot.mMoveRegistry == *provider.mMoveRegistry));
+		CHECK((*snapshot.mItemRegistry == *provider.mItemRegistry));
+		CHECK((*snapshot.mNatureRegistry == *provider.mNatureRegistry));
+		CHECK((*snapshot.mLearnsetRegistry == *provider.mLearnsetRegistry));
+		CHECK((*snapshot.mLocationRegistry == *provider.mLocationRegistry));
+	}
+} // namespace
+
+// NOLINTBEGIN(misc-const-correctness,cppcoreguidelines-avoid-magic-numbers,readability-magic-numbers,readability-function-cognitive-complexity)
 SCENARIO("PokemonRegistry")
 {
 	std::unique_ptr<PokemonRegistryConfiguration> configRegistryStorage{std::make_unique<PokemonRegistryConfiguration>()};
@@ -719,6 +771,7 @@ SCENARIO("PokemonRegistry")
 			WHEN("calling with a null ability registry")
 			{
 				instantiateDependencies.mAbilityRegistry = nullptr;
+				const InstantiationRegistrySnapshot registrySnapshot{snapshotRegistries(registry, provider)};
 
 				std::expected<Pokemon, PokemonInstantiationError> result{
 					registry.instantiate(spec, instantiateDependencies, randomSources),
@@ -729,12 +782,14 @@ SCENARIO("PokemonRegistry")
 					REQUIRE_FALSE(result.has_value());
 					REQUIRE(std::holds_alternative<RegistryError>(result.error()));
 					CHECK((std::get<RegistryError>(result.error()) == RegistryError::MissingRegistry));
+					checkRegistriesUnchanged(registrySnapshot, registry, provider);
 				}
 			}
 
 			WHEN("calling with a null item registry")
 			{
 				instantiateDependencies.mItemRegistry = nullptr;
+				const InstantiationRegistrySnapshot registrySnapshot{snapshotRegistries(registry, provider)};
 
 				std::expected<Pokemon, PokemonInstantiationError> result{
 					registry.instantiate(spec, instantiateDependencies, randomSources),
@@ -745,12 +800,14 @@ SCENARIO("PokemonRegistry")
 					REQUIRE_FALSE(result.has_value());
 					REQUIRE(std::holds_alternative<RegistryError>(result.error()));
 					CHECK((std::get<RegistryError>(result.error()) == RegistryError::MissingRegistry));
+					checkRegistriesUnchanged(registrySnapshot, registry, provider);
 				}
 			}
 
 			WHEN("calling with a null move registry")
 			{
 				instantiateDependencies.mMoveRegistry = nullptr;
+				const InstantiationRegistrySnapshot registrySnapshot{snapshotRegistries(registry, provider)};
 
 				std::expected<Pokemon, PokemonInstantiationError> result{
 					registry.instantiate(spec, instantiateDependencies, randomSources),
@@ -761,12 +818,14 @@ SCENARIO("PokemonRegistry")
 					REQUIRE_FALSE(result.has_value());
 					REQUIRE(std::holds_alternative<RegistryError>(result.error()));
 					CHECK((std::get<RegistryError>(result.error()) == RegistryError::MissingRegistry));
+					checkRegistriesUnchanged(registrySnapshot, registry, provider);
 				}
 			}
 
 			WHEN("calling with a null nature registry")
 			{
 				instantiateDependencies.mNatureRegistry = nullptr;
+				const InstantiationRegistrySnapshot registrySnapshot{snapshotRegistries(registry, provider)};
 
 				std::expected<Pokemon, PokemonInstantiationError> result{
 					registry.instantiate(spec, instantiateDependencies, randomSources),
@@ -777,12 +836,14 @@ SCENARIO("PokemonRegistry")
 					REQUIRE_FALSE(result.has_value());
 					REQUIRE(std::holds_alternative<RegistryError>(result.error()));
 					CHECK((std::get<RegistryError>(result.error()) == RegistryError::MissingRegistry));
+					checkRegistriesUnchanged(registrySnapshot, registry, provider);
 				}
 			}
 
 			WHEN("calling with a null learnset registry")
 			{
 				instantiateDependencies.mLearnsetRegistry = nullptr;
+				const InstantiationRegistrySnapshot registrySnapshot{snapshotRegistries(registry, provider)};
 
 				std::expected<Pokemon, PokemonInstantiationError> result{
 					registry.instantiate(spec, instantiateDependencies, randomSources),
@@ -793,12 +854,14 @@ SCENARIO("PokemonRegistry")
 					REQUIRE_FALSE(result.has_value());
 					REQUIRE(std::holds_alternative<RegistryError>(result.error()));
 					CHECK((std::get<RegistryError>(result.error()) == RegistryError::MissingRegistry));
+					checkRegistriesUnchanged(registrySnapshot, registry, provider);
 				}
 			}
 
 			WHEN("calling with a null location registry")
 			{
 				instantiateDependencies.mLocationRegistry = nullptr;
+				const InstantiationRegistrySnapshot registrySnapshot{snapshotRegistries(registry, provider)};
 
 				std::expected<Pokemon, PokemonInstantiationError> result{
 					registry.instantiate(spec, instantiateDependencies, randomSources),
@@ -809,6 +872,7 @@ SCENARIO("PokemonRegistry")
 					REQUIRE_FALSE(result.has_value());
 					REQUIRE(std::holds_alternative<RegistryError>(result.error()));
 					CHECK((std::get<RegistryError>(result.error()) == RegistryError::MissingRegistry));
+					checkRegistriesUnchanged(registrySnapshot, registry, provider);
 				}
 			}
 		}
@@ -816,6 +880,7 @@ SCENARIO("PokemonRegistry")
 		WHEN("calling an invalid Pokemon ID")
 		{
 			spec.mPokemonID = PokemonID{2'000};
+			const InstantiationRegistrySnapshot registrySnapshot{snapshotRegistries(registry, provider)};
 
 			std::expected<Pokemon, PokemonInstantiationError> result{
 				registry.instantiate(spec, instantiateDependencies, randomSources),
@@ -826,12 +891,14 @@ SCENARIO("PokemonRegistry")
 				REQUIRE_FALSE(result.has_value());
 				REQUIRE(std::holds_alternative<RegistryError>(result.error()));
 				CHECK((std::get<RegistryError>(result.error()) == RegistryError::PokemonNotFound));
+				checkRegistriesUnchanged(registrySnapshot, registry, provider);
 			}
 		}
 
 		WHEN("calling with PokemonID::None")
 		{
 			spec.mPokemonID = toPokemonID(BuiltinPokemonID::None);
+			const InstantiationRegistrySnapshot registrySnapshot{snapshotRegistries(registry, provider)};
 
 			std::expected<Pokemon, PokemonInstantiationError> result{
 				registry.instantiate(spec, instantiateDependencies, randomSources),
@@ -842,6 +909,7 @@ SCENARIO("PokemonRegistry")
 				REQUIRE_FALSE(result.has_value());
 				REQUIRE(std::holds_alternative<RegistryError>(result.error()));
 				CHECK((std::get<RegistryError>(result.error()) == RegistryError::PokemonNotFound));
+				checkRegistriesUnchanged(registrySnapshot, registry, provider);
 			}
 		}
 
@@ -855,6 +923,8 @@ SCENARIO("PokemonRegistry")
 
 			REQUIRE(updateResult.has_value());
 
+			const InstantiationRegistrySnapshot registrySnapshot{snapshotRegistries(registry, provider)};
+
 			std::expected<Pokemon, PokemonInstantiationError> result{
 				registry.instantiate(spec, instantiateDependencies, randomSources),
 			};
@@ -864,6 +934,7 @@ SCENARIO("PokemonRegistry")
 				REQUIRE_FALSE(result.has_value());
 				REQUIRE(std::holds_alternative<RegistryError>(result.error()));
 				CHECK((std::get<RegistryError>(result.error()) == RegistryError::LearnsetNotFound));
+				checkRegistriesUnchanged(registrySnapshot, registry, provider);
 			}
 		}
 
@@ -872,6 +943,7 @@ SCENARIO("PokemonRegistry")
 			WHEN("calling with an encounter index out of bounds")
 			{
 				spec.mEncounterIndex = 20;
+				const InstantiationRegistrySnapshot registrySnapshot{snapshotRegistries(registry, provider)};
 
 				std::expected<Pokemon, PokemonInstantiationError> result{
 					registry.instantiate(spec, instantiateDependencies, randomSources),
@@ -882,12 +954,14 @@ SCENARIO("PokemonRegistry")
 					REQUIRE_FALSE(result.has_value());
 					REQUIRE(std::holds_alternative<RegistryError>(result.error()));
 					CHECK((std::get<RegistryError>(result.error()) == RegistryError::EncounterNotFound));
+					checkRegistriesUnchanged(registrySnapshot, registry, provider);
 				}
 			}
 
 			WHEN("calling with an encounter index that points to EMPTY_LOCATION_ID")
 			{
 				spec.mEncounterIndex = 0;
+				const InstantiationRegistrySnapshot registrySnapshot{snapshotRegistries(registry, provider)};
 
 				std::expected<Pokemon, PokemonInstantiationError> result{
 					registry.instantiate(spec, instantiateDependencies, randomSources),
@@ -898,6 +972,7 @@ SCENARIO("PokemonRegistry")
 					REQUIRE_FALSE(result.has_value());
 					REQUIRE(std::holds_alternative<RegistryError>(result.error()));
 					CHECK((std::get<RegistryError>(result.error()) == RegistryError::EncounterNotFound));
+					checkRegistriesUnchanged(registrySnapshot, registry, provider);
 				}
 			}
 		}
@@ -905,6 +980,7 @@ SCENARIO("PokemonRegistry")
 		WHEN("calling with no encounter data and no level in the Pokemon Spec")
 		{
 			spec.mLevel = std::nullopt;
+			const InstantiationRegistrySnapshot registrySnapshot{snapshotRegistries(registry, provider)};
 			std::expected<Pokemon, PokemonInstantiationError> result{
 				registry.instantiate(spec, instantiateDependencies, randomSources),
 			};
@@ -914,6 +990,7 @@ SCENARIO("PokemonRegistry")
 				REQUIRE_FALSE(result.has_value());
 				REQUIRE(std::holds_alternative<PokemonError>(result.error()));
 				CHECK((std::get<PokemonError>(result.error()) == PokemonError::MISSING_LEVEL));
+				checkRegistriesUnchanged(registrySnapshot, registry, provider);
 			}
 		}
 
@@ -923,6 +1000,7 @@ SCENARIO("PokemonRegistry")
 			spec.mIDContext = {
 				.mNatureIDs = natureIDs,
 			};
+			const InstantiationRegistrySnapshot registrySnapshot{snapshotRegistries(registry, provider)};
 
 			std::expected<Pokemon, PokemonInstantiationError> result{
 				registry.instantiate(spec, instantiateDependencies, randomSources),
@@ -933,6 +1011,7 @@ SCENARIO("PokemonRegistry")
 				REQUIRE_FALSE(result.has_value());
 				REQUIRE(std::holds_alternative<NatureError>(result.error()));
 				CHECK((std::get<NatureError>(result.error()) == NatureError::MISSING_NATURE_METADATA));
+				checkRegistriesUnchanged(registrySnapshot, registry, provider);
 			}
 		}
 
@@ -942,6 +1021,7 @@ SCENARIO("PokemonRegistry")
 			spec.mIDContext = {
 				.mAbilityEntries = abilityEntries,
 			};
+			const InstantiationRegistrySnapshot registrySnapshot{snapshotRegistries(registry, provider)};
 
 			std::expected<Pokemon, PokemonInstantiationError> result{
 				registry.instantiate(spec, instantiateDependencies, randomSources),
@@ -952,6 +1032,7 @@ SCENARIO("PokemonRegistry")
 				REQUIRE_FALSE(result.has_value());
 				REQUIRE(std::holds_alternative<AbilityError>(result.error()));
 				CHECK((std::get<AbilityError>(result.error()) == AbilityError::MISSING_ABILITY_METADATA));
+				checkRegistriesUnchanged(registrySnapshot, registry, provider);
 			}
 		}
 
@@ -961,6 +1042,7 @@ SCENARIO("PokemonRegistry")
 			spec.mIDContext = {
 				.mItemIDs = itemIDs,
 			};
+			const InstantiationRegistrySnapshot registrySnapshot{snapshotRegistries(registry, provider)};
 
 			std::expected<Pokemon, PokemonInstantiationError> result{
 				registry.instantiate(spec, instantiateDependencies, randomSources),
@@ -971,6 +1053,7 @@ SCENARIO("PokemonRegistry")
 				REQUIRE_FALSE(result.has_value());
 				REQUIRE(std::holds_alternative<ItemError>(result.error()));
 				CHECK((std::get<ItemError>(result.error()) == ItemError::MISSING_ITEM_METADATA));
+				checkRegistriesUnchanged(registrySnapshot, registry, provider);
 			}
 		}
 
@@ -980,6 +1063,7 @@ SCENARIO("PokemonRegistry")
 			spec.mIDContext = {
 				.mMoveIDs = moveIDs,
 			};
+			const InstantiationRegistrySnapshot registrySnapshot{snapshotRegistries(registry, provider)};
 
 			std::expected<Pokemon, PokemonInstantiationError> result{
 				registry.instantiate(spec, instantiateDependencies, randomSources),
@@ -990,6 +1074,7 @@ SCENARIO("PokemonRegistry")
 				REQUIRE_FALSE(result.has_value());
 				REQUIRE(std::holds_alternative<MoveError>(result.error()));
 				CHECK((std::get<MoveError>(result.error()) == MoveError::MISSING_MOVE_METADATA));
+				checkRegistriesUnchanged(registrySnapshot, registry, provider);
 			}
 		}
 
@@ -999,6 +1084,7 @@ SCENARIO("PokemonRegistry")
 			spec.mIVEVContext = {
 				.mIVs = ivs,
 			};
+			const InstantiationRegistrySnapshot registrySnapshot{snapshotRegistries(registry, provider)};
 
 			std::expected<Pokemon, PokemonInstantiationError> result{
 				registry.instantiate(spec, instantiateDependencies, randomSources),
@@ -1009,6 +1095,7 @@ SCENARIO("PokemonRegistry")
 				REQUIRE_FALSE(result.has_value());
 				REQUIRE(std::holds_alternative<PokemonError>(result.error()));
 				CHECK((std::get<PokemonError>(result.error()) == PokemonError::INVALID_IV_ARRAY));
+				checkRegistriesUnchanged(registrySnapshot, registry, provider);
 			}
 		}
 
@@ -1018,6 +1105,7 @@ SCENARIO("PokemonRegistry")
 			spec.mIVEVContext = {
 				.mEVs = evs,
 			};
+			const InstantiationRegistrySnapshot registrySnapshot{snapshotRegistries(registry, provider)};
 
 			std::expected<Pokemon, PokemonInstantiationError> result{
 				registry.instantiate(spec, instantiateDependencies, randomSources),
@@ -1028,12 +1116,14 @@ SCENARIO("PokemonRegistry")
 				REQUIRE_FALSE(result.has_value());
 				REQUIRE(std::holds_alternative<PokemonError>(result.error()));
 				CHECK((std::get<PokemonError>(result.error()) == PokemonError::INVALID_EV_ARRAY));
+				checkRegistriesUnchanged(registrySnapshot, registry, provider);
 			}
 		}
 
 		WHEN("calling with an invalid level")
 		{
 			spec.mLevel = 1'000;
+			const InstantiationRegistrySnapshot registrySnapshot{snapshotRegistries(registry, provider)};
 
 			std::expected<Pokemon, PokemonInstantiationError> result{
 				registry.instantiate(spec, instantiateDependencies, randomSources),
@@ -1044,6 +1134,7 @@ SCENARIO("PokemonRegistry")
 				REQUIRE_FALSE(result.has_value());
 				REQUIRE(std::holds_alternative<PokemonError>(result.error()));
 				CHECK((std::get<PokemonError>(result.error()) == PokemonError::INVALID_LEVEL));
+				checkRegistriesUnchanged(registrySnapshot, registry, provider);
 			}
 		}
 
@@ -1058,6 +1149,8 @@ SCENARIO("PokemonRegistry")
 
 			REQUIRE(updateResult.has_value());
 
+			const InstantiationRegistrySnapshot registrySnapshot{snapshotRegistries(registry, provider)};
+
 			std::expected<Pokemon, PokemonInstantiationError> result{
 				registry.instantiate(spec, instantiateDependencies, randomSources),
 			};
@@ -1067,6 +1160,7 @@ SCENARIO("PokemonRegistry")
 				REQUIRE_FALSE(result.has_value());
 				REQUIRE(std::holds_alternative<PokemonError>(result.error()));
 				CHECK((std::get<PokemonError>(result.error()) == PokemonError::NO_VALID_GENDER_ENTRY_WEIGHTS));
+				checkRegistriesUnchanged(registrySnapshot, registry, provider);
 			}
 		}
 
@@ -1202,7 +1296,8 @@ SCENARIO("PokemonRegistry")
 				randomSources.mIndex = indexSource;
 
 				std::expected<Pokemon, PokemonInstantiationError> result{
-					registry.instantiate(newSpec, instantiateDependencies, randomSources)};
+					registry.instantiate(newSpec, instantiateDependencies, randomSources),
+				};
 
 				THEN("it returns a custom built Pokemon")
 				{

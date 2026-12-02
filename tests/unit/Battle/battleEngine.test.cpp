@@ -1,8 +1,8 @@
 /*! @file battleEngine.test.cpp
 	@brief C++ file for running tests for the BattleEngine.
-	@date 10/26/2026
+	@date 12/01/2026
 	@since 0.12.37
-	@version 0.12.53
+	@version 0.12.59
 	@author Matthew Moore
 */
 
@@ -15,10 +15,7 @@
 #include "Battle/battleAction.h"
 #include "Battle/battleRandomSources.h"
 #include "Battle/battleValidation.h"
-#include "Configuration/moveRegistryConfiguration.h"
 #include "Core/typedefs.h"
-#include "Effect/effectContext.h"
-#include "Move/builtInMoveID.h"
 #include "Move/moveID.h"
 #include "Pokemon/pokemon.h"
 #include "Pokemon/pokemon.testHelper.h"
@@ -27,7 +24,6 @@
 #include "Registry/registryProvider.testHelper.h"
 #include "Ruleset/rulesetPolicy.h"
 #include "Ruleset/rulesetPresets.h"
-#include "Utility/Random/callableRandomSource.h"
 #include "Utility/Random/defaultRandomSource.h"
 #include "Validation/Battle/battleError.h"
 
@@ -37,15 +33,9 @@ using PocketCore::Battle::BattleAction;
 using PocketCore::Battle::BattleEngine;
 using PocketCore::Battle::BattlePhase;
 using PocketCore::Battle::BattleRandomSources;
-using PocketCore::Battle::BattleTarget;
-using PocketCore::Battle::MoveAction;
-using PocketCore::Configuration::MoveRegistryConfiguration;
 using PocketCore::Core::sb;
 using PocketCore::Core::ub;
-using PocketCore::Effect::Side;
-using PocketCore::Move::BuiltinMoveID;
 using PocketCore::Move::MoveID;
-using PocketCore::Move::toMoveID;
 using PocketCore::Pokemon::Pokemon;
 using PocketCore::Registry::Effect::EffectRegistry;
 using PocketCore::Registry::RegistryProvider;
@@ -66,7 +56,6 @@ using PocketCore::Testing::getNullTerrainRegistryProvider;
 using PocketCore::Testing::getNullTypeRegistryProvider;
 using PocketCore::Testing::getNullWeatherRegistryProvider;
 using PocketCore::Testing::makePokemon;
-using PocketCore::Utility::Random::CallableRandomSource;
 using PocketCore::Utility::Random::getDefaultRandomSource;
 using PocketCore::Validation::Battle::BattleEngineError;
 
@@ -106,34 +95,6 @@ SCENARIO("BattleEngine")
 
 		WHEN("trying to start a battle with invalid metadata registries")
 		{
-			GIVEN("a null registry provider")
-			{
-				RegistryProvider *nullProvider{nullptr};
-				BattleEngine nullEngine{*nullProvider, effectRegistry};
-				std::expected<void, BattleEngineError> result{nullEngine.startBattle(pokemonA, pokemonB, ruleset)};
-
-				THEN("it will return an error")
-				{
-					REQUIRE_FALSE(result.has_value());
-					CHECK((result.error() == BattleEngineError::MissingRegistry));
-					CHECK((nullEngine.getPhase() == BattlePhase::NotStarted));
-				}
-			}
-
-			GIVEN("a null effect registry")
-			{
-				EffectRegistry *nullEffect{nullptr};
-				BattleEngine nullEngine{{}, *nullEffect};
-				std::expected<void, BattleEngineError> result{nullEngine.startBattle(pokemonA, pokemonB, ruleset)};
-
-				THEN("it will return an error")
-				{
-					REQUIRE_FALSE(result.has_value());
-					CHECK((result.error() == BattleEngineError::MissingRegistry));
-					CHECK((nullEngine.getPhase() == BattlePhase::NotStarted));
-				}
-			}
-
 			GIVEN("a null ability registry")
 			{
 				RegistryProvider nullAbilityProvider{getNullAbilityRegistryProvider()};
