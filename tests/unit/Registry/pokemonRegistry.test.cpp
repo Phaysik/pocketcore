@@ -1,8 +1,8 @@
 /*! @file pokemonRegistry.test.cpp
 	@brief C++ file for running tests for the PokemonRegistry.
-	@date 12/01/2026
+	@date 12/02/2026
 	@since 0.12.20
-	@version 0.12.59
+	@version 0.12.60
 	@author Matthew Moore
 */
 
@@ -2309,6 +2309,33 @@ SCENARIO("PokemonRegistry")
 				CHECK((signedSequence.calls() == 0));
 				CHECK((realSequence.calls() == 0));
 				CHECK((indexSequence.calls() == 0));
+			}
+		}
+
+		GIVEN("all Pokemon in the registry")
+		{
+			for (const PokemonMeta &pokemonMeta : registry.getRegisteredPokemons())
+			{
+				if (pokemonMeta.mPokemonID == EMPTY_POKEMON_ID)
+				{
+					continue;
+				}
+
+				WHEN("calling with " + pokemonMeta.mName)
+				{
+					PokemonSpec newSpec{};
+					newSpec.mPokemonID = pokemonMeta.mPokemonID;
+					newSpec.mLevel = 5;
+
+					std::expected<Pokemon, PokemonInstantiationError> result{
+						registry.instantiate(newSpec, instantiateDependencies, randomSources),
+					};
+
+					THEN("it returns a properly built " + pokemonMeta.mName)
+					{
+						REQUIRE(result.has_value());
+					}
+				}
 			}
 		}
 	}

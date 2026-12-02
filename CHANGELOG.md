@@ -4,6 +4,12 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/2.0.0/), and this project adheres to _vX.Y.Z_ versioning where _X_ represents an _edition_, _Y_ represents an _update_, and _Z_ represents an _addendum_.
 
+## [0.12.60] - 2026-12-02
+
+### Added
+
+- Added an end-to-end `PokemonRegistry::instantiate()` test that instantiates every registered species except `EMPTY_POKEMON_ID` at level 5 with all other fields generated, and requires each one to succeed.
+
 ## [0.12.59] - 2026-12-02
 
 ### Added
@@ -2475,7 +2481,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/2.0.0/),
 - Added Doxygen and Sphinx project documentation, including setup guidance and Make/dependency reference tables.
 - Added Google Test coverage for concepts, TypeRegistry, timer, contiguous sequence, logger, floating-point utilities, and overflow protection.
 
-[0.12.59]: https://github.com/Phaysik/pocketcore/commit/
+[0.12.60]: https://github.com/Phaysik/pocketcore/commit/
+[0.12.59]: https://github.com/Phaysik/pocketcore/commit/4e3e5de67e0147978717994ffb5f5639f59b6990
 [0.12.58]: https://github.com/Phaysik/pocketcore/commit/23fc57e32e293e5d6febd702cd332beae324694d
 [0.12.57]: https://github.com/Phaysik/pocketcore/commit/b114b7071e7cee86b64829cc37f855e283f3bd5a
 [0.12.56]: https://github.com/Phaysik/pocketcore/commit/c0dded35081c58d8596358bca4c964a683e92e01
