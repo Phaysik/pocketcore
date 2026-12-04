@@ -1,8 +1,8 @@
 /*! @file itemRegistry.test.cpp
 	@brief C++ file for running tests for the ItemRegistry.
-	@date 11/30/2026
+	@date 12/03/2026
 	@since 0.5.0
-	@version 0.12.58
+	@version 0.12.61
 	@author Matthew Moore
 */
 
@@ -24,6 +24,7 @@
 #include "Item/constants.h"
 #include "Item/itemID.h"
 #include "Item/itemMeta.h"
+#include "Registry/registryConcepts.testHelper.h"
 #include "Validation/Registry/registryError.h"
 
 #include <catch2/catch_test_macros.hpp>
@@ -47,10 +48,7 @@ using PocketCore::Item::toItemID;
 using PocketCore::Registry::Item::ItemRegistry;
 using PocketCore::Validation::Registry::RegistryError;
 
-template <typename Registry>
-concept PubliclyStructurallyMutable = requires(Registry &registry) { registry.setAmountRegistered(0); };
-
-static_assert(!PubliclyStructurallyMutable<ItemRegistry>);
+static_assert(!PocketCore::Testing::PubliclyStructurallyMutable<ItemRegistry>);
 
 // NOLINTBEGIN(misc-const-correctness,cppcoreguidelines-avoid-magic-numbers,readability-magic-numbers,readability-function-cognitive-complexity)
 

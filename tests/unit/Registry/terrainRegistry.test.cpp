@@ -1,8 +1,8 @@
 /*! @file terrainRegistry.test.cpp
 	@brief C++ file for running tests for the TerrainRegistry.
-	@date 11/30/2026
+	@date 12/03/2026
 	@since 0.12.20
-	@version 0.12.58
+	@version 0.12.61
 	@author Matthew Moore
 */
 
@@ -18,6 +18,7 @@
 
 #include "Configuration/terrainRegistryConfiguration.h"
 #include "Core/typedefs.h"
+#include "Registry/registryConcepts.testHelper.h"
 #include "Terrain/builtInTerrainID.h"
 #include "Terrain/constants.h"
 #include "Terrain/terrainID.h"
@@ -41,10 +42,7 @@ using PocketCore::Terrain::TerrainMeta;
 using PocketCore::Terrain::toTerrainID;
 using PocketCore::Validation::Registry::RegistryError;
 
-template <typename Registry>
-concept PubliclyStructurallyMutable = requires(Registry &registry) { registry.setAmountRegistered(0); };
-
-static_assert(!PubliclyStructurallyMutable<TerrainRegistry>);
+static_assert(!PocketCore::Testing::PubliclyStructurallyMutable<TerrainRegistry>);
 
 // NOLINTBEGIN(misc-const-correctness,cppcoreguidelines-avoid-magic-numbers,readability-magic-numbers,readability-function-cognitive-complexity)
 

@@ -3,32 +3,32 @@
 // For more documentation on how to configure debug tasks,
 // see: https://zed.dev/docs/debugger
 [
-	{
-		"label": "Debug Project",
-		"adapter": "CodeLLDB",
-		"request": "launch",
-		"program": "$ZED_WORKTREE_ROOT/build/clang-debug/dev",
-		"cwd": "$ZED_WORKTREE_ROOT",
-		"env": {
-			"ASAN_OPTIONS": "detect_leaks=0"
-		},
-		"build": {
-			"command": "export PATH=\"$HOME/.local/bin:$PATH\" && cmake --preset clang-debug && cmake --build --preset clang-debug",
-			"cwd": "$ZED_WORKTREE_ROOT"
-		}
-	},
-	{
-		"label": "Debug Tests",
-		"adapter": "CodeLLDB",
-		"request": "launch",
-		"program": "$ZED_WORKTREE_ROOT/build/clang-tests/tests",
-		"cwd": "$ZED_WORKTREE_ROOT",
-		"env": {
-			"ASAN_OPTIONS": "detect_leaks=0"
-		},
-		"build": {
-			"command": "export PATH=\"$HOME/.local/bin:$PATH\" && cmake --preset clang-tests && cmake --build --preset clang-tests",
-			"cwd": "$ZED_WORKTREE_ROOT"
-		}
-	}
+    {
+        "label": "Debug Project",
+        "adapter": "CodeLLDB",
+        "request": "launch",
+        "program": "$ZED_WORKTREE_ROOT/build/clang-debug-unity/dev",
+        "cwd": "$ZED_WORKTREE_ROOT",
+        "env": {
+            "ASAN_OPTIONS": "detect_leaks=0"
+        },
+        "build": {
+            "command": "export PATH=\"$HOME/.local/bin:$PATH\" && { if [[ ! -f build/clang-debug-unity/build.ninja || CMakePresets.json -nt build/clang-debug-unity/build.ninja || CMakeUserPresets.json -nt build/clang-debug-unity/build.ninja ]]; then cmake --preset clang-debug-unity; fi; } && cmake --build --preset clang-debug-unity",
+            "cwd": "$ZED_WORKTREE_ROOT"
+        }
+    },
+    {
+        "label": "Debug Tests",
+        "adapter": "CodeLLDB",
+        "request": "launch",
+        "program": "$ZED_WORKTREE_ROOT/build/clang-tests-unity/tests",
+        "cwd": "$ZED_WORKTREE_ROOT",
+        "env": {
+            "ASAN_OPTIONS": "detect_leaks=0"
+        },
+        "build": {
+            "command": "export PATH=\"$HOME/.local/bin:$PATH\" && { if [[ ! -f build/clang-tests-unity/build.ninja || CMakePresets.json -nt build/clang-tests-unity/build.ninja || CMakeUserPresets.json -nt build/clang-tests-unity/build.ninja ]]; then cmake --preset clang-tests-unity; fi; } && cmake --build --preset clang-tests-unity",
+            "cwd": "$ZED_WORKTREE_ROOT"
+        }
+    }
 ]

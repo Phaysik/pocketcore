@@ -1,8 +1,8 @@
 /*! @file statusRegistry.test.cpp
 	@brief C++ file for running tests for the StatusRegistry.
-	@date 11/30/2026
+	@date 12/03/2026
 	@since 0.12.20
-	@version 0.12.58
+	@version 0.12.61
 	@author Matthew Moore
 */
 
@@ -19,6 +19,7 @@
 #include "Configuration/statusRegistryConfiguration.h"
 #include "Core/typedefs.h"
 #include "Interaction/interaction.h"
+#include "Registry/registryConcepts.testHelper.h"
 #include "Status/builtInStatusID.h"
 #include "Status/constants.h"
 #include "Status/statusID.h"
@@ -48,10 +49,7 @@ using PocketCore::Status::StatusMeta;
 using PocketCore::Status::toStatusID;
 using PocketCore::Validation::Registry::RegistryError;
 
-template <typename Registry>
-concept PubliclyStructurallyMutable = requires(Registry &registry) { registry.setAmountRegistered(0); };
-
-static_assert(!PubliclyStructurallyMutable<StatusRegistry>);
+static_assert(!PocketCore::Testing::PubliclyStructurallyMutable<StatusRegistry>);
 
 // NOLINTBEGIN(misc-const-correctness,cppcoreguidelines-avoid-magic-numbers,readability-magic-numbers,readability-function-cognitive-complexity)
 

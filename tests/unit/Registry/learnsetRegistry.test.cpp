@@ -1,8 +1,8 @@
 /*! @file learnsetRegistry.test.cpp
 	@brief C++ file for running tests for the LearnsetRegistry.
-	@date 11/30/2026
+	@date 12/03/2026
 	@since 0.12.50
-	@version 0.12.58
+	@version 0.12.61
 	@author Matthew Moore
 */
 
@@ -21,6 +21,7 @@
 #include "Learnset/learnsetID.h"
 #include "Learnset/learnsetMeta.h"
 #include "Move/builtInMoveID.h"
+#include "Registry/registryConcepts.testHelper.h"
 #include "Validation/Registry/registryError.h"
 
 #include <catch2/catch_test_macros.hpp>
@@ -39,10 +40,7 @@ using PocketCore::Move::toMoveID;
 using PocketCore::Registry::Learnset::LearnsetRegistry;
 using PocketCore::Validation::Registry::RegistryError;
 
-template <typename Registry>
-concept PubliclyStructurallyMutable = requires(Registry &registry) { registry.setAmountRegistered(0); };
-
-static_assert(!PubliclyStructurallyMutable<LearnsetRegistry>);
+static_assert(!PocketCore::Testing::PubliclyStructurallyMutable<LearnsetRegistry>);
 
 // NOLINTBEGIN(misc-const-correctness,cppcoreguidelines-avoid-magic-numbers,readability-magic-numbers,readability-function-cognitive-complexity)
 

@@ -1,14 +1,15 @@
 /*! @file fixedMetadataRegistryConfiguration.h
 	@brief Provides shared validated lifecycle operations for fixed metadata registries.
-	@date 11/03/2026
+	@date 12/04/2026
 	@since 0.5.0
-	@version 0.12.53
+	@version 0.12.61
 	@author Matthew Moore
 */
 
 #ifndef INCLUDE_CONFIGURATION_FIXED_METADATA_REGISTRY_CONFIGURATION_H
 #define INCLUDE_CONFIGURATION_FIXED_METADATA_REGISTRY_CONFIGURATION_H
 
+#include <cassert>
 #include <cstddef>
 #include <expected>
 #include <functional>
@@ -22,15 +23,19 @@
 #include "Core/attributeMacros.h"
 #include "Core/concepts.h"
 #include "Core/typedefs.h"
-#include "Utility/Debug/Logging/logger.h"
 #include "Validation/Registry/registryError.h"
 
 namespace PocketCore::Configuration
 {
 	using PocketCore::Core::InvocableWithArgs;
 	using PocketCore::Core::us;
-	using PocketCore::Utility::Debug::Logging::Logger;
 	using PocketCore::Validation::Registry::RegistryError;
+
+	void warnRegistryCapacity(std::string_view configuration, std::string_view entity, std::string_view name);
+	void warnDuplicateRegistryEntry(std::string_view configuration, std::string_view entity, std::string_view name);
+	void warnRegistryBatchCapacity(std::string_view configuration, std::size_t count, std::string_view entity, us capacity);
+	void warnRegistryNameConflict(std::string_view configuration, std::string_view operation, std::string_view entity,
+								  std::string_view name);
 
 	/*! @class FixedMetadataRegistryConfiguration Configuration/fixedMetadataRegistryConfiguration.h
 		@brief Implements validated lifecycle operations shared by named metadata registry facades.
@@ -178,19 +183,14 @@ namespace PocketCore::Configuration
 
 				if (getAmountRegistered() >= Capacity || getNextID() == std::numeric_limits<us>::max())
 				{
-					const std::optional<std::string_view> logResult{
-						Logger::warn("{}::add registry capacity or ID space exhausted. Cannot add {} '{}'.", Policy::configurationName,
-									 Policy::entityName, name),
-					};
+					warnRegistryCapacity(Policy::configurationName, Policy::entityName, name);
 
 					return std::unexpected{RegistryError::MaxCapacity};
 				}
 
 				if (hasEntry(name))
 				{
-					const std::optional<std::string_view> logResult{
-						Logger::warn("{}::add duplicate {} '{}'.", Policy::configurationName, Policy::entityName, name),
-					};
+					warnDuplicateRegistryEntry(Policy::configurationName, Policy::entityName, name);
 
 					return std::unexpected{Policy::duplicateError};
 				}
@@ -214,10 +214,7 @@ namespace PocketCore::Configuration
 			{
 				if (definitions.size() > static_cast<std::size_t>(Capacity - getAmountRegistered()))
 				{
-					const std::optional<std::string_view> logResult{
-						Logger::warn("{}::addBatch cannot add {} {} entries: capacity is {}.", Policy::configurationName,
-									 definitions.size(), Policy::entityName, Capacity),
-					};
+					warnRegistryBatchCapacity(Policy::configurationName, definitions.size(), Policy::entityName, Capacity);
 
 					return std::unexpected{RegistryError::MaxCapacity};
 				}
@@ -271,10 +268,7 @@ namespace PocketCore::Configuration
 
 				if (metadata.mName != currentMetadata.mName && hasEntry(metadata.mName))
 				{
-					const std::optional<std::string_view> logResult{
-						Logger::warn("{}::{} target {} name '{}' already exists.", Policy::configurationName, callerContext,
-									 Policy::entityName, metadata.mName),
-					};
+					warnRegistryNameConflict(Policy::configurationName, callerContext, Policy::entityName, metadata.mName);
 
 					return std::unexpected{Policy::duplicateError};
 				}
@@ -309,10 +303,7 @@ namespace PocketCore::Configuration
 
 				if (metadata.mName != currentMetadata.mName && hasEntry(metadata.mName))
 				{
-					const std::optional<std::string_view> logResult{
-						Logger::warn("{}::{} target {} name '{}' already exists.", Policy::configurationName, callerContext,
-									 Policy::entityName, metadata.mName),
-					};
+					warnRegistryNameConflict(Policy::configurationName, callerContext, Policy::entityName, metadata.mName);
 
 					return std::unexpected{Policy::duplicateError};
 				}
@@ -341,10 +332,7 @@ namespace PocketCore::Configuration
 
 				if (hasEntry(newName))
 				{
-					const std::optional<std::string_view> logResult{
-						Logger::warn("{}::rename target {} name '{}' already exists.", Policy::configurationName, Policy::entityName,
-									 newName),
-					};
+					warnRegistryNameConflict(Policy::configurationName, "rename", Policy::entityName, newName);
 
 					return std::unexpected{Policy::duplicateError};
 				}

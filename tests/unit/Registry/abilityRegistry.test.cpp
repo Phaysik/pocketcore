@@ -1,8 +1,8 @@
 /*! @file abilityRegistry.test.cpp
 	@brief C++ file for running tests for the AbilityRegistry.
-	@date 11/30/2026
+	@date 12/03/2026
 	@since 0.4.0
-	@version 0.12.58
+	@version 0.12.61
 	@author Matthew Moore
 */
 
@@ -23,6 +23,7 @@
 #include "Configuration/abilityRegistryConfiguration.h"
 #include "Core/typedefs.h"
 #include "Effect/builtInEffectID.h"
+#include "Registry/registryConcepts.testHelper.h"
 #include "Validation/Registry/registryError.h"
 
 #include <catch2/catch_test_macros.hpp>
@@ -43,10 +44,7 @@ using PocketCore::Effect::toEffectID;
 using PocketCore::Registry::Ability::AbilityRegistry;
 using PocketCore::Validation::Registry::RegistryError;
 
-template <typename Registry>
-concept PubliclyStructurallyMutable = requires(Registry &registry) { registry.setAmountRegistered(0); };
-
-static_assert(!PubliclyStructurallyMutable<AbilityRegistry>);
+static_assert(!PocketCore::Testing::PubliclyStructurallyMutable<AbilityRegistry>);
 
 // NOLINTBEGIN(misc-const-correctness,cppcoreguidelines-avoid-magic-numbers,readability-magic-numbers,readability-function-cognitive-complexity)
 

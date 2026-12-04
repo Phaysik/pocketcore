@@ -1,8 +1,8 @@
 /*! @file pokemonRegistry.test.cpp
 	@brief C++ file for running tests for the PokemonRegistry.
-	@date 12/02/2026
+	@date 12/03/2026
 	@since 0.12.20
-	@version 0.12.60
+	@version 0.12.61
 	@author Matthew Moore
 */
 
@@ -50,6 +50,7 @@
 #include "Registry/locationRegistry.h"
 #include "Registry/moveRegistry.h"
 #include "Registry/natureRegistry.h"
+#include "Registry/registryConcepts.testHelper.h"
 #include "Registry/registryProvider.h"
 #include "Registry/registryProvider.testHelper.h"
 #include "Type/builtInTypeID.h"
@@ -127,10 +128,7 @@ using PocketCore::Validation::Nature::NatureError;
 using PocketCore::Validation::Pokemon::PokemonError;
 using PocketCore::Validation::Registry::RegistryError;
 
-template <typename Registry>
-concept PubliclyStructurallyMutable = requires(Registry &registry) { registry.setAmountRegistered(0); };
-
-static_assert(!PubliclyStructurallyMutable<PokemonRegistry>);
+static_assert(!PocketCore::Testing::PubliclyStructurallyMutable<PokemonRegistry>);
 
 namespace
 {

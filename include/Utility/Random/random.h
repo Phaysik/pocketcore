@@ -1,15 +1,14 @@
 /*! @file random.h
 	@brief Contains the function declarations for creating a random number generator
-	@date 11/29/2026
+	@date 12/04/2026
 	@since 0.1.0
-	@version 0.12.57
+	@version 0.12.61
 	@author Matthew Moore
 */
 
 #ifndef INCLUDE_UTILITY_RANDOM_RANDOM_H
 #define INCLUDE_UTILITY_RANDOM_RANDOM_H
 
-#include <chrono>
 #include <cmath>
 #include <concepts>
 #include <limits>
@@ -35,7 +34,7 @@ namespace PocketCore::Utility::Random
 	/*! @class Random random.h "Utility/random.h"
 		@brief Class for creating a random number generator
 		@since 0.1.0
-		@version 0.12.57
+		@version 0.12.61
 		@author Matthew Moore
 	*/
 	class Random
@@ -131,27 +130,10 @@ namespace PocketCore::Utility::Random
 			/*! @brief Creates the global random number generator
 				@retval std::mt19937 The global random number generator
 				@since 0.1.0
-				@version 0.4.0
+				@version 0.12.61
 				@author Matthew Moore
 			*/
-			ATTR_NODISCARD static std::mt19937 generate() noexcept
-			{
-				std::random_device randomDevice{};
-
-				// Create seed_seq with high-res clock and 7 random numbers from std::random_device
-				std::seed_seq seedSequence{
-					static_cast<std::seed_seq::result_type>(std::chrono::steady_clock::now().time_since_epoch().count()),
-					randomDevice(),
-					randomDevice(),
-					randomDevice(),
-					randomDevice(),
-					randomDevice(),
-					randomDevice(),
-					randomDevice(),
-				};
-
-				return std::mt19937{seedSequence};
-			}
+			ATTR_NODISCARD static std::mt19937 generate() noexcept;
 
 			static inline std::mt19937 mTwister{generate()}; /*!< The global random number generator */
 	};

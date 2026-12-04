@@ -1,8 +1,8 @@
 /*! @file moveRegistry.test.cpp
 	@brief C++ file for running tests for the MoveRegistry.
-	@date 11/30/2026
+	@date 12/03/2026
 	@since 0.6.0
-	@version 0.12.58
+	@version 0.12.61
 	@author Matthew Moore
 */
 
@@ -24,6 +24,7 @@
 #include "Move/constants.h"
 #include "Move/moveID.h"
 #include "Move/moveMeta.h"
+#include "Registry/registryConcepts.testHelper.h"
 #include "Type/builtInTypeID.h"
 #include "Validation/Registry/registryError.h"
 
@@ -49,10 +50,7 @@ using PocketCore::Type::BuiltinTypeID;
 using PocketCore::Type::toTypeID;
 using PocketCore::Validation::Registry::RegistryError;
 
-template <typename Registry>
-concept PubliclyStructurallyMutable = requires(Registry &registry) { registry.setAmountRegistered(0); };
-
-static_assert(!PubliclyStructurallyMutable<MoveRegistry>);
+static_assert(!PocketCore::Testing::PubliclyStructurallyMutable<MoveRegistry>);
 
 // NOLINTBEGIN(misc-const-correctness,cppcoreguidelines-avoid-magic-numbers,readability-magic-numbers,readability-function-cognitive-complexity)
 

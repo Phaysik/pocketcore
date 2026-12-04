@@ -1,8 +1,8 @@
 /*! @file locationRegistry.test.cpp
 	@brief C++ file for running tests for the LocationRegistry.
-	@date 11/30/2026
+	@date 12/03/2026
 	@since 0.12.51
-	@version 0.12.58
+	@version 0.12.61
 	@author Matthew Moore
 */
 
@@ -22,6 +22,7 @@
 #include "Location/constants.h"
 #include "Location/locationID.h"
 #include "Location/locationMeta.h"
+#include "Registry/registryConcepts.testHelper.h"
 #include "Validation/Registry/registryError.h"
 
 #include <catch2/catch_test_macros.hpp>
@@ -39,10 +40,7 @@ using PocketCore::Location::toLocationID;
 using PocketCore::Registry::Location::LocationRegistry;
 using PocketCore::Validation::Registry::RegistryError;
 
-template <typename Registry>
-concept PubliclyStructurallyMutable = requires(Registry &registry) { registry.setAmountRegistered(0); };
-
-static_assert(!PubliclyStructurallyMutable<LocationRegistry>);
+static_assert(!PocketCore::Testing::PubliclyStructurallyMutable<LocationRegistry>);
 
 // NOLINTBEGIN(misc-const-correctness,cppcoreguidelines-avoid-magic-numbers,readability-magic-numbers,readability-function-cognitive-complexity)
 

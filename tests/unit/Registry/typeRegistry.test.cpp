@@ -1,8 +1,8 @@
 /*! @file typeRegistry.test.cpp
 	@brief C++ file for running tests for the TypeRegistry.
-	@date 11/30/2026
+	@date 12/03/2026
 	@since 0.1.0
-	@version 0.12.58
+	@version 0.12.61
 	@author Matthew Moore
 */
 
@@ -20,6 +20,7 @@
 #include "Configuration/constants.h"
 #include "Configuration/typeRegistryConfiguration.h"
 #include "Core/typedefs.h"
+#include "Registry/registryConcepts.testHelper.h"
 #include "Type/builtInTypeID.h"
 #include "Type/constants.h"
 #include "Type/typeEffectiveness.h"
@@ -83,13 +84,8 @@ using PocketCore::Validation::Registry::RegistryError;
 
 using enum TypeEffectiveness;
 
-template <typename Registry>
-concept PubliclyStructurallyMutable = requires(Registry &registry) {
-	registry.setAmountRegistered(0);
-	registry.setTypeChartCell(0, 0, E);
-};
-
-static_assert(!PubliclyStructurallyMutable<TypeRegistry>);
+static_assert(!PocketCore::Testing::PubliclyStructurallyMutable<TypeRegistry>);
+static_assert(!PocketCore::Testing::PubliclyMutableTypeChart<TypeRegistry, E>);
 
 // NOLINTBEGIN(misc-const-correctness,cppcoreguidelines-avoid-magic-numbers,readability-magic-numbers,readability-function-cognitive-complexity)
 

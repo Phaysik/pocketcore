@@ -1,8 +1,8 @@
 /*! @file weatherRegistry.test.cpp
 	@brief C++ file for running tests for the WeatherRegistry.
-	@date 10/28/2026
+	@date 12/03/2026
 	@since 0.12.20
-	@version 0.12.53
+	@version 0.12.61
 	@author Matthew Moore
 */
 
@@ -18,6 +18,7 @@
 
 #include "Configuration/weatherRegistryConfiguration.h"
 #include "Core/typedefs.h"
+#include "Registry/registryConcepts.testHelper.h"
 #include "Validation/Registry/registryError.h"
 #include "Weather/builtInWeatherID.h"
 #include "Weather/constants.h"
@@ -47,10 +48,7 @@ using PocketCore::Weather::WEATHER_NAME_STRONG_WINDS;
 using PocketCore::Weather::WeatherID;
 using PocketCore::Weather::WeatherMeta;
 
-template <typename Registry>
-concept PubliclyStructurallyMutable = requires(Registry &registry) { registry.setAmountRegistered(0); };
-
-static_assert(!PubliclyStructurallyMutable<WeatherRegistry>);
+static_assert(!PocketCore::Testing::PubliclyStructurallyMutable<WeatherRegistry>);
 
 // NOLINTBEGIN(misc-const-correctness,cppcoreguidelines-avoid-magic-numbers,readability-magic-numbers,readability-function-cognitive-complexity)
 

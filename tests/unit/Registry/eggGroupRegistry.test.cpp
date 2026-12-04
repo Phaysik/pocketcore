@@ -1,8 +1,8 @@
 /*! @file eggGroupRegistry.test.cpp
 	@brief C++ file for running tests for the EggGroupRegistry.
-	@date 11/30/2026
+	@date 12/03/2026
 	@since 0.12.53
-	@version 0.12.58
+	@version 0.12.61
 	@author Matthew Moore
 */
 
@@ -20,6 +20,7 @@
 #include "EggGroup/constants.h"
 #include "EggGroup/eggGroupID.h"
 #include "EggGroup/eggGroupMeta.h"
+#include "Registry/registryConcepts.testHelper.h"
 #include "Validation/Registry/registryError.h"
 
 #include <catch2/catch_test_macros.hpp>
@@ -50,10 +51,7 @@ using PocketCore::EggGroup::toEggGroupID;
 using PocketCore::Registry::EggGroup::EggGroupRegistry;
 using PocketCore::Validation::Registry::RegistryError;
 
-template <typename Registry>
-concept PubliclyStructurallyMutable = requires(Registry &registry) { registry.setAmountRegistered(0); };
-
-static_assert(!PubliclyStructurallyMutable<EggGroupRegistry>);
+static_assert(!PocketCore::Testing::PubliclyStructurallyMutable<EggGroupRegistry>);
 
 // NOLINTBEGIN(misc-const-correctness,cppcoreguidelines-avoid-magic-numbers,readability-magic-numbers,readability-function-cognitive-complexity)
 

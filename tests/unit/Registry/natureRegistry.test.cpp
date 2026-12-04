@@ -1,8 +1,8 @@
 /*! @file natureRegistry.test.cpp
 	@brief C++ file for running tests for the NatureRegistry.
-	@date 11/30/2026
+	@date 12/03/2026
 	@since 0.12.20
-	@version 0.12.58
+	@version 0.12.61
 	@author Matthew Moore
 */
 
@@ -23,6 +23,7 @@
 #include "Nature/constants.h"
 #include "Nature/natureID.h"
 #include "Nature/natureMeta.h"
+#include "Registry/registryConcepts.testHelper.h"
 #include "Validation/Registry/registryError.h"
 
 #include <catch2/catch_test_macros.hpp>
@@ -66,10 +67,7 @@ using PocketCore::Nature::toNatureID;
 using PocketCore::Registry::Nature::NatureRegistry;
 using PocketCore::Validation::Registry::RegistryError;
 
-template <typename Registry>
-concept PubliclyStructurallyMutable = requires(Registry &registry) { registry.setAmountRegistered(0); };
-
-static_assert(!PubliclyStructurallyMutable<NatureRegistry>);
+static_assert(!PocketCore::Testing::PubliclyStructurallyMutable<NatureRegistry>);
 
 // NOLINTBEGIN(misc-const-correctness,cppcoreguidelines-avoid-magic-numbers,readability-magic-numbers,readability-function-cognitive-complexity)
 

@@ -1,8 +1,8 @@
 /*! @file fixedMetadataRegistry.test.cpp
 	@brief C++ file for running tests for the FixedMetadataRegistry.
-	@date 10/28/2026
+	@date 12/03/2026
 	@since 0.7.0
-	@version 0.12.53
+	@version 0.12.61
 	@author Matthew Moore
 */
 
@@ -17,6 +17,7 @@
 #include "Configuration/fixedMetadataRegistryConfiguration.testHelper.h"
 #include "Core/typedefs.h"
 #include "Registry/fixedMetadataRegistry.testHelper.h"
+#include "Registry/registryConcepts.testHelper.h"
 #include "Validation/Registry/registryError.h"
 
 #include <catch2/catch_test_macros.hpp>
@@ -37,10 +38,7 @@ using PocketCore::Testing::TEST3_NAME;
 using PocketCore::Testing::toFixedMetaDataID;
 using PocketCore::Validation::Registry::RegistryError;
 
-template <typename Registry>
-concept PubliclyStructurallyMutable = requires(Registry &registry) { registry.setAmountRegistered(0); };
-
-static_assert(!PubliclyStructurallyMutable<FixedRegistry>);
+static_assert(!PocketCore::Testing::PubliclyStructurallyMutable<FixedRegistry>);
 
 // NOLINTBEGIN(misc-const-correctness,cppcoreguidelines-avoid-magic-numbers,readability-magic-numbers,readability-function-cognitive-complexity)
 

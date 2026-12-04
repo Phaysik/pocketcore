@@ -24,6 +24,15 @@ else()
     set(CMAKE_CXX_STANDARD_REQUIRED ON)
 endif()
 
+find_program(MOLD_LINKER mold)
+find_program(LLD_LINKER ld.lld)
+
+if(MOLD_LINKER)
+    set(CMAKE_LINKER_TYPE MOLD)
+elseif(LLD_LINKER)
+    set(CMAKE_LINKER_TYPE LLD)
+endif()
+
 # CMake 4.4 auto-enables C++20 module scanning when CMAKE_CXX_STANDARD >= 20.
 # That injects -fmodules-ts / -fmodule-mapper= / -x c++ into every compile,
 # which triggers ICEs on GCC 16.1.  The project does not use modules.
@@ -53,6 +62,13 @@ option(ENABLE_COVERAGE    "Enable coverage instrumentation on tests"       OFF)
 option(ENABLE_PROFILING   "Enable gprof (-pg) on the dev target"           OFF)
 option(ENABLE_CONTRACTS   "Enable C++26 contracts"                         ON)
 option(ENABLE_REFLECTION  "Enable C++26 reflection"                        ON)
+option(ENABLE_CCACHE      "Cache C++ compilations with ccache instead of PCH" OFF)
+
+if(ENABLE_CCACHE)
+    find_program(CCACHE_EXECUTABLE NAMES ccache REQUIRED)
+    set(CMAKE_CXX_COMPILER_LAUNCHER "${CCACHE_EXECUTABLE}")
+    set(CMAKE_DISABLE_PRECOMPILE_HEADERS ON)
+endif()
 
 set(TEST_OPTION "full" CACHE STRING "Which tests to build")
 set_property(CACHE TEST_OPTION PROPERTY STRINGS full integrations mocks unit)
@@ -281,7 +297,7 @@ if(BUILD_TESTS)
     list(REMOVE_DUPLICATES _test_srcs)
     list(APPEND _test_srcs ${PROJECT_SUPPORT_SOURCES})
 
-    add_executable(test_app ${_test_srcs})
+    add_executable(test_app ${_test_srcs} "${TEST_INC_DIR}/Registry/registryProvider.testHelper.cpp")
     set_target_properties(test_app PROPERTIES OUTPUT_NAME "tests")
     target_include_directories(test_app PRIVATE "${INC_DIR}")
     if(EXISTS "${TEST_INC_DIR}")
@@ -298,6 +314,7 @@ if(BUILD_TESTS)
         find_package(Catch2 CONFIG REQUIRED)
         target_link_libraries(test_app PRIVATE Catch2::Catch2)
         target_compile_definitions(test_app PRIVATE catch2)
+        target_precompile_headers(test_app PRIVATE <catch2/catch_test_macros.hpp>)
     elseif(TEST_STANDARD STREQUAL "googletest")
         find_package(GTest REQUIRED)
         target_link_libraries(test_app PRIVATE GTest::gtest)
@@ -315,6 +332,9 @@ if(BUILD_TESTS)
         target_compile_options(test_app PRIVATE /Od /Zi)
     else()
         target_compile_options(test_app PRIVATE -O0 -g)
+        if(CMAKE_CXX_COMPILER_ID STREQUAL "GNU" AND CMAKE_SYSTEM_NAME STREQUAL "Linux" AND NOT CMAKE_UNITY_BUILD)
+            target_compile_options(test_app PRIVATE -gsplit-dwarf)
+        endif()
     endif()
 
     if(ENABLE_SANITIZERS AND NOT ENABLE_COVERAGE)
@@ -333,6 +353,15 @@ if(BUILD_TESTS)
         catch_discover_tests(test_app)
     endif()
 endif()
+
+# ----------------------------------------------------------------------------
+#  Precompiled standard headers for release, dev, valgrind, and test builds
+# ----------------------------------------------------------------------------
+foreach(_target IN ITEMS main_app dev_app valgrind_app test_app)
+    if(TARGET ${_target})
+        target_precompile_headers(${_target} PRIVATE <algorithm> <array> <memory> <optional> <ranges> <span> <string> <string_view> <vector>)
+    endif()
+endforeach()
 
 # ----------------------------------------------------------------------------
 #  Tracy profiling target

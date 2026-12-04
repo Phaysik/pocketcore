@@ -1,8 +1,8 @@
 /*! @file multiplierRegistry.test.cpp
 	@brief C++ file for running tests for the MultiplierRegistry.
-	@date 11/30/2026
+	@date 12/03/2026
 	@since 0.12.20
-	@version 0.12.58
+	@version 0.12.61
 	@author Matthew Moore
 */
 
@@ -22,6 +22,7 @@
 #include "Multiplier/constants.h"
 #include "Multiplier/multiplierID.h"
 #include "Multiplier/multiplierMeta.h"
+#include "Registry/registryConcepts.testHelper.h"
 #include "Validation/Registry/registryError.h"
 
 #include <catch2/catch_test_macros.hpp>
@@ -48,10 +49,7 @@ using PocketCore::Multiplier::toMultiplierID;
 using PocketCore::Registry::Multiplier::MultiplierRegistry;
 using PocketCore::Validation::Registry::RegistryError;
 
-template <typename Registry>
-concept PubliclyStructurallyMutable = requires(Registry &registry) { registry.setAmountRegistered(0); };
-
-static_assert(!PubliclyStructurallyMutable<MultiplierRegistry>);
+static_assert(!PocketCore::Testing::PubliclyStructurallyMutable<MultiplierRegistry>);
 
 // NOLINTBEGIN(misc-const-correctness,cppcoreguidelines-avoid-magic-numbers,readability-magic-numbers,readability-function-cognitive-complexity)
 
