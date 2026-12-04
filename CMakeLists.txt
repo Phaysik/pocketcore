@@ -63,6 +63,7 @@ option(ENABLE_PROFILING   "Enable gprof (-pg) on the dev target"           OFF)
 option(ENABLE_CONTRACTS   "Enable C++26 contracts"                         ON)
 option(ENABLE_REFLECTION  "Enable C++26 reflection"                        ON)
 option(ENABLE_CCACHE      "Cache C++ compilations with ccache instead of PCH" OFF)
+option(CMAKE_UNITY_BUILD  "Compile project sources in unity batches"       ON)
 
 if(ENABLE_CCACHE)
     find_program(CCACHE_EXECUTABLE NAMES ccache REQUIRED)
